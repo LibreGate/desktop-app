@@ -17,20 +17,4 @@ const config = {
   plugins: { updater: { pubkey } },
 }
 
-if (process.platform === 'win32') {
-  const certificateThumbprint = process.env.WINDOWS_SIGNING_THUMBPRINT
-  if (!/^[0-9a-f]{40}$/i.test(certificateThumbprint ?? '')) {
-    throw new Error('Missing Windows signing certificate thumbprint')
-  }
-  config.bundle.windows = {
-    certificateThumbprint,
-    timestampUrl: 'http://timestamp.digicert.com',
-    tsp: true,
-  }
-}
-
-if (process.platform === 'darwin') {
-  config.bundle.macOS = { signingIdentity: null, hardenedRuntime: true }
-}
-
 writeFileSync('src-tauri/tauri.release.generated.json', JSON.stringify(config))

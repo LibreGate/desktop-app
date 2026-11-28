@@ -75,19 +75,15 @@
 | Secret | `LIBREGATE_UPDATER_PRIVATE_KEY` | Содержимое файла `.key` из той же пары |
 | Secret | `LIBREGATE_UPDATER_KEY_PASSWORD` | Пароль ключа |
 | Variable | `LIBREGATE_RELEASE_INPUTS` | Версии ядер и утверждённые SHA-256 загружаемых файлов |
-| Secret | `WINDOWS_CERTIFICATE`, `WINDOWS_CERTIFICATE_PASSWORD` | PFX с закрытым ключом, закодированный в Base64, и пароль |
-| Secret | `APPLE_CERTIFICATE`, `APPLE_CERTIFICATE_PASSWORD` | Developer ID Application, экспортированный как Base64 P12, и пароль |
-| Variable | `APPLE_SIGNING_IDENTITY`, `APPLE_TEAM_ID` | Идентификатор Developer ID Application и Team ID |
-| Secret | `APPLE_ID`, `APPLE_PASSWORD` | Apple ID и пароль приложения для нотарификации |
 
 Сгенерируйте пару командой `pnpm tauri signer generate -w /путь/вне/репозитория/libregate.key`.
 Храните приватный ключ вне репозитория. Потеря или замена пары потребует ручной
 переустановки для клиентов, которые доверяют прежнему ключу. В локальной сборке
 без публичного ключа проверка обновлений выключена. [Tauri Updater](https://v2.tauri.app/plugin/updater/).
 
-На Windows workflow импортирует PFX и проверяет подпись NSIS-установщика.
-На macOS проверяет подпись приложения и прикреплённый результат нотарификации.
-Артефакты Tauri Updater подписываются общей парой LibreGate. [Tauri Windows](https://v2.tauri.app/distribute/sign/windows/) · [Tauri macOS](https://v2.tauri.app/distribute/sign/macos/).
+Установщик Windows выпускается без Authenticode. На macOS сборка использует
+локальную подпись ad hoc и проверяет целостность приложения через `codesign`.
+Для автообновлений артефакты подписываются парой ключей Tauri Updater.
 
 ### Хеши входных артефактов
 
