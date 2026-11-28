@@ -36,6 +36,19 @@ fn extract_subscription_info(link_parsed: &Url) -> Option<(std::string::String, 
         return None;
     }
 
+    if link_parsed.scheme() == "libregate" {
+        let mut params = link_parsed.query_pairs();
+        if link_parsed.host_str() != Some("install-config") || !link_parsed.path().is_empty() {
+            return None;
+        }
+        let url = params.find(|(key, _)| key == "url")?.1.into_owned();
+        let name = link_parsed
+            .query_pairs()
+            .find(|(key, _)| key == "name")
+            .map(|(_, value)| value.into_owned().into());
+        return is_importable_url(&url).then_some((url, name));
+    }
+
     let name = link_parsed
         .query_pairs()
         .find(|(key, _)| key == "name")
@@ -127,8 +140,8 @@ mod tests {
     #[test]
     fn ordinary_links_still_import() {
         assert_eq!(
-            subscription_url("clodclash://install-config?url=https://panel.example/sub/token"),
-            Some("https://panel.example/sub/token".into())
+            subscription_url("libregate://install-config?url=https%3A%2F%2Fpanel.example%2Fsub%2Ftoken%3Fx%3D1%26y%3D2&name=LibreGate"),
+            Some("https://panel.example/sub/token?x=1&y=2".into())
         );
 
         assert_eq!(
@@ -146,7 +159,7 @@ mod tests {
             "clash://install-config?url=file:///etc/passwd",
             "clash://install-config?url=file%3A%2F%2F%2Fetc%2Fpasswd",
             "clash://install-config?url=javascript:alert(1)",
-            "clash://install-config?url=clodclash://install-config?url=x",
+            "clash://install-config?url=libregate://install-config?url=x",
             "clash://install-config?url=data:text/yaml;base64,cHJveGllczoge30=",
             "clash://install-config?url=https://",
         ] {

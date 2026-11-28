@@ -19,7 +19,7 @@ pub async fn export_logs(app: AppHandle) -> CmdResult<Option<usize>> {
     let dialog = app
         .dialog()
         .file()
-        .set_file_name(format!("clodclash-logs-{stamp}.zip"))
+        .set_file_name(format!("libregate-connect-logs-{stamp}.zip"))
         .add_filter("ZIP", &["zip"]);
     let Some(target) = tokio::task::spawn_blocking(move || dialog.blocking_save_file())
         .await

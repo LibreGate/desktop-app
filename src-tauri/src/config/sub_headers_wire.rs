@@ -115,7 +115,7 @@ mod tests {
         // koala-style plain `name/version` — no `(Mihomo; os)` suffix anymore,
         // so the panel's device list shows the client version cleanly.
         assert!(
-            request.contains(&format!("user-agent: clodclash/{}", env!("CARGO_PKG_VERSION"))),
+            request.contains(&format!("user-agent: libregateconnect/{}", env!("CARGO_PKG_VERSION"))),
             "{request}"
         );
         assert!(!request.contains("(mihomo"), "{request}");

@@ -562,13 +562,13 @@ mod tests {
         use super::handover_dir_for;
         use std::path::Path;
         let local = Path::new("/home/u/.local/share");
-        let stick = Path::new("/media/stick/Clod Clash/.config/io.clodclash.app");
-        let installed = Path::new("/home/u/.config/io.clodclash.app");
+        let stick = Path::new("/media/stick/LibreGate Connect/.config/com.libregate.connect");
+        let installed = Path::new("/home/u/.config/com.libregate.connect");
 
         let met = handover_dir_for(installed, Some(local));
         assert_eq!(handover_dir_for(stick, Some(local)), met);
         assert_eq!(
-            handover_dir_for(Path::new("/media/other/.config/io.clodclash.app"), Some(local)),
+            handover_dir_for(Path::new("/media/other/.config/com.libregate.connect"), Some(local)),
             met
         );
         assert!(!met.starts_with(stick), "{met:?}");
@@ -579,7 +579,7 @@ mod tests {
     #[test]
     fn only_our_schemes_are_links() {
         use super::is_scheme_link;
-        for link in ["clodclash://install-config?url=x", "clash://a"] {
+        for link in ["libregate://install-config?url=x", "clash://a"] {
             assert!(is_scheme_link(link), "{link}");
         }
         for other in [
@@ -597,15 +597,15 @@ mod tests {
     fn the_next_copy_does_not_get_the_links_again() {
         use std::ffi::OsString;
         let args = [
-            "C:\\Program Files\\Clod Clash\\clod-clash.exe",
-            "clodclash://install-config?url=https%3A%2F%2Fsub.example.com%2Fa",
+            "C:\\Program Files\\LibreGate Connect\\libregate-connect.exe",
+            "libregate://install-config?url=https%3A%2F%2Fsub.example.com%2Fa",
             "--minimized",
             "clash://install-config?url=https://sub.example.com/b",
         ]
         .map(OsString::from);
         assert_eq!(
             super::without_links(args),
-            ["C:\\Program Files\\Clod Clash\\clod-clash.exe", "--minimized"].map(OsString::from)
+            ["C:\\Program Files\\LibreGate Connect\\libregate-connect.exe", "--minimized"].map(OsString::from)
         );
     }
 
@@ -653,7 +653,7 @@ mod tests {
     #[tokio::test]
     async fn a_left_link_is_claimed_once_and_leaves_no_trace() {
         let path = std::env::temp_dir().join(format!("clod-pending-{}", std::process::id()));
-        let link = "clodclash://install-config?url=https://example.com/sub";
+        let link = "libregate://install-config?url=https://example.com/sub";
         assert!(std::fs::write(&path, link).is_ok());
 
         assert_eq!(super::claim_the_link_at(&path).await.as_deref(), Some(link));

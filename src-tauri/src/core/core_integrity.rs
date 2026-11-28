@@ -186,11 +186,11 @@ mod tests {
     fn a_protected_folder_is_recognised_by_the_beginning_of_the_path() {
         let roots = sample_roots();
         for dir in [
-            r"C:\Program Files\Clod Clash",
-            r"C:\Program Files (x86)\Clod Clash",
+            r"C:\Program Files\LibreGate Connect",
+            r"C:\Program Files (x86)\LibreGate Connect",
             r"C:\ProgramData\clod-clash",
             r"C:\Windows\System32\clod",
-            "/Applications/Clod Clash.app/Contents/Resources",
+            "/Applications/LibreGate Connect.app/Contents/Resources",
             "/usr/lib/clod-clash",
             "/opt",
         ] {
@@ -209,10 +209,10 @@ mod tests {
             r"D:\portable\clod-clash",
             "/home/alex/.local/share/clod-clash",
             // Своя папка с тем же именем на другом диске.
-            r"D:\Program Files\Clod Clash",
+            r"D:\Program Files\LibreGate Connect",
             // Пользовательские Library и Applications на macOS.
             "/Users/alex/Library/Application Support/clod-clash",
-            "/Users/alex/Applications/Clod Clash.app/Contents/MacOS",
+            "/Users/alex/Applications/LibreGate Connect.app/Contents/MacOS",
             // Своя opt в домашнем каталоге.
             "/home/alex/opt/clod-clash",
             // Похожее имя, но другой каталог.

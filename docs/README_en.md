@@ -1,11 +1,15 @@
+<p align="center">
+  <img src="../src/assets/image/libregate-logo.png" alt="LibreGate" width="144">
+</p>
+
 <h1 align="center">
-  Clod Clash
+  🗽 LibreGate Connect
 </h1>
 
 <p align="center">
   A client for Remnawave subscriptions on Windows, macOS and Linux.
   <br>
-  The core is <a href="https://github.com/Mrvibecodic/clod-core">Clod Core</a>, our patched fork of Mihomo;
+  The core is <a href="https://github.com/Mrvibecodic/clod-core">Clod Core</a>, a patched fork of Mihomo;
   stock <a href="https://github.com/MetaCubeX/mihomo">Mihomo</a> is built in as the spare core.
   <br>
   A fork of <a href="https://github.com/clash-verge-rev/clash-verge-rev">Clash Verge Rev</a>.
@@ -14,30 +18,11 @@
 <p align="center">
   Languages: <a href="../README.md">Русский</a> · <b>English</b>
   ·
-  <a href="https://mrvibecodic.github.io/clod-clash/en/docs/">Docs</a>
+  <a href="./REMNAWAVE.md">Docs</a>
   ·
-  <a href="https://mrvibecodic.github.io/clod-clash/en/download/">Download</a>
+  <a href="https://github.com/LibreGate/desktop-app/releases">Download</a>
   ·
   <a href="../PRIVACY_POLICY.md">Privacy</a>
-</p>
-
-<p align="center">
-  <a href="https://t.me/+2lmP1yhxpCE3MDcy">
-    <img alt="Telegram group — news and releases" src="https://img.shields.io/badge/Telegram-Group%20%E2%80%94%20news-2AABEE?style=for-the-badge&logo=telegram&logoColor=white">
-  </a>
-  &nbsp;
-  <a href="https://t.me/+8BJQXYXYLqM4YWYy">
-    <img alt="Telegram chat — help and discussion" src="https://img.shields.io/badge/Telegram-Chat%20%E2%80%94%20help-229ED9?style=for-the-badge&logo=telegram&logoColor=white">
-  </a>
-</p>
-
-<p align="center">
-  <b><a href="https://t.me/+2lmP1yhxpCE3MDcy">Group</a></b> — news and releases
-  · <b><a href="https://t.me/+8BJQXYXYLqM4YWYy">Chat</a></b> — questions, help and discussion
-</p>
-
-<p align="center">
-  <img src="../website/public/screenshots/og.png" alt="Clod Clash" width="800">
 </p>
 
 ---
@@ -95,15 +80,15 @@ there: it lives in the advanced mode and the advanced settings.
 
 ## Installation
 
-Every build is on the [download page](https://mrvibecodic.github.io/clod-clash/en/download/).
+Every build is on the [download page](https://github.com/LibreGate/desktop-app/releases).
 
 | System | What to download |
 | --- | --- |
 | Windows x64 | the `.exe` installer — installs the app, the TUN service and a firewall rule for the cores. There is also a portable `.zip`: it runs without installing but does not update itself — get new versions from the download page |
-| macOS 11+ (Apple Silicon and Intel) | `.dmg`. The build has no Apple certificate: allow the first launch in "System Settings → Privacy & Security". Or run one command in Terminal: `curl -fsSL https://mrvibecodic.github.io/clod-clash/install-macos.sh \| bash` |
+| macOS 11+ (Apple Silicon and Intel) | `.dmg` |
 | Linux x86_64 | `.deb` or `.rpm`. On systemd systems the package registers the TUN service right away |
 
-Details are in the ["Installation"](https://mrvibecodic.github.io/clod-clash/en/docs/user/install/) section
+
 (Russian).
 
 ## For providers
@@ -145,8 +130,8 @@ Every header in detail, plus the full list of standard ones, is in [HEADERS_en.m
 
 ## Documentation
 
-* [Documentation site](https://mrvibecodic.github.io/clod-clash/en/docs/) — for users (installation,
-  subscription, settings, common errors) and for providers (panel and headers).
+
+
 * [HEADERS_en.md](./HEADERS_en.md) — every subscription header: what the client sends and what it
   understands.
 * [REMNAWAVE.md](./REMNAWAVE.md) (Russian) — setting up the panel and the MIHOMO template.
@@ -160,13 +145,15 @@ In short: `pnpm install`, `pnpm prebuild`, `pnpm dev`. Details are in
 
 ## Acknowledgements
 
-Clod Clash would not exist without these projects:
+LibreGate Connect is based on [Clod Clash](https://github.com/Mrvibecodic/clod-clash).
+
+LibreGate Connect would not exist without these projects:
 
 * [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo) — the core everything runs on.
-  [Clod Core](https://github.com/Mrvibecodic/clod-core), our patched fork of Mihomo, runs by
+  [Clod Core](https://github.com/Mrvibecodic/clod-core), a patched fork of Mihomo, runs by
   default; the official binary is built in unchanged as the spare core.
 * [clash-verge-rev/clash-verge-rev](https://github.com/clash-verge-rev/clash-verge-rev) —
-  the application Clod Clash forks. The entire interface, profile handling, system proxy,
+  the application LibreGate Connect forks. The entire interface, profile handling, system proxy,
   TUN, service and tray are their work.
 * [zzzgydi/clash-verge](https://github.com/zzzgydi/clash-verge) — the original Clash Verge
   this line of clients started from.
@@ -210,7 +197,7 @@ render on Windows, and a client that runs on a hostile network must not fetch th
 
 GPL-3.0, same as Clash Verge Rev. See [LICENSE](../LICENSE).
 
-Clod Clash is a modified version of
+LibreGate Connect is a modified version of
 [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev) `v2.5.2`. The modifications
 were made in 2026; in the sources they carry a `clod:` marker, so what differs from upstream is
 visible at a glance.

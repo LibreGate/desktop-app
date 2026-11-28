@@ -259,7 +259,7 @@ fn verify_minisign(pubkey_b64: &str, signature_b64: &str, bytes: &[u8]) -> Resul
 }
 
 const PRERELEASE_UPDATER_ENDPOINT: &str =
-    "https://github.com/Mrvibecodic/clod-clash/releases/download/updater-prerelease/latest.json";
+    "https://github.com/LibreGate/desktop-app/releases/download/updater-prerelease/latest.json";
 
 fn configured_endpoints(app_handle: &tauri::AppHandle) -> Vec<String> {
     app_handle
@@ -302,6 +302,7 @@ fn updater_pubkey(app_handle: &tauri::AppHandle) -> Result<String> {
         .get("updater")
         .and_then(|cfg| cfg.get("pubkey"))
         .and_then(serde_json::Value::as_str)
+        .filter(|key| !key.trim().is_empty())
         .map(str::to_owned)
         .ok_or_else(|| anyhow!("tauri.conf.json has no plugins.updater.pubkey"))
 }
@@ -841,6 +842,10 @@ async fn check_update_on_channel(
     receive_prereleases: bool,
     proxy: Option<&tauri::Url>,
 ) -> Result<Option<Update>> {
+    if updater_pubkey(app_handle).is_err() {
+        return Ok(None);
+    }
+
     if receive_prereleases {
         // Только манифест канала пре-релизов: релиз кладёт туда любую свежую версию,
         // стабильную тоже. Запасной стабильный манифест при сбое этого подсунул бы

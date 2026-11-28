@@ -15,9 +15,9 @@ REPO="$GITHUB_REPOSITORY"
 # Версию ищем по форме имени, а не по строке версии: в имени rpm сборщик может
 # записать версию с дефисом иначе (rpm не допускает «-» в version).
 unversioned() {
-  if [[ "$1" =~ ^(Clod\.Clash)_[0-9][^_]*_(.+)$ ]]; then
+  if [[ "$1" =~ ^(LibreGate\.Connect)_[0-9][^_]*_(.+)$ ]]; then
     echo "${BASH_REMATCH[1]}_${BASH_REMATCH[2]}"
-  elif [[ "$1" =~ ^(Clod\.Clash)-[0-9][^-]*-.+\.([^.]+\.rpm.*)$ ]]; then
+  elif [[ "$1" =~ ^(LibreGate\.Connect)-[0-9][^-]*-.+\.([^.]+\.rpm.*)$ ]]; then
     echo "${BASH_REMATCH[1]}-${BASH_REMATCH[2]}"
   else
     echo "$1"
@@ -35,9 +35,9 @@ check() {
 
   missing=0
   for file in latest.json \
-    Clod.Clash_x64-setup.exe Clod.Clash_x64_portable.zip \
-    Clod.Clash_aarch64.dmg Clod.Clash_x64.dmg \
-    Clod.Clash_amd64.deb Clod.Clash-x86_64.rpm; do
+    LibreGate.Connect_x64-setup.exe LibreGate.Connect_x64_portable.zip \
+    LibreGate.Connect_aarch64.dmg LibreGate.Connect_x64.dmg \
+    LibreGate.Connect_amd64.deb LibreGate.Connect-x86_64.rpm; do
     if ! grep -qxF -- "$file" <<< "$names"; then
       echo "::error::Release $RELEASE_ID has no $file — сборка не закончилась?"
       missing=1

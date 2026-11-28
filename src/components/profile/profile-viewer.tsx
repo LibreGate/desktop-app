@@ -678,7 +678,7 @@ export function ProfileViewer({ onChange, ref }: ProfileViewerProps) {
               <TextField
                 {...text}
                 {...field}
-                placeholder={`ClodClash/${version}`}
+                placeholder={`LibreGateConnect/${version}`}
                 label="User Agent"
               />
             )}

@@ -35,7 +35,7 @@ async function resolvePortable() {
 
   // clod:branding — the binary follows mainBinaryName from tauri.conf.json;
   // fall back to the cargo bin name in case the toolchain leaves it as is.
-  const mainExe = ['clod-clash.exe', 'clash-verge.exe']
+  const mainExe = ['libregate-connect.exe', 'clash-verge.exe']
     .map((name) => path.join(releaseDir, name))
     .find((file) => fs.existsSync(file))
   if (!mainExe) {
@@ -51,7 +51,7 @@ async function resolvePortable() {
   const packageJson = require('../package.json')
   const { version } = packageJson
   // clod:branding — the portable zip carries the fork's name
-  const zipFile = `Clod.Clash_${version}_${arch}_portable.zip`
+  const zipFile = `LibreGate.Connect_${version}_${arch}_portable.zip`
   zip.writeZip(zipFile)
   console.log('[INFO]: create portable zip successfully')
 }

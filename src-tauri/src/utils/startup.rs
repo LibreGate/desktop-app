@@ -16,17 +16,17 @@ pub fn report_failure(error: &anyhow::Error) {
     let detail = format!("{error:#}");
     let safe_detail = safe_for_the_local_log(&detail, home_prefix().as_deref());
     let mut stderr = std::io::stderr();
-    let _ = writeln!(stderr, "[clod-clash] startup failed: {safe_detail}");
+    let _ = writeln!(stderr, "[libregate-connect] startup failed: {safe_detail}");
 
     match startup_log_path().and_then(|path| {
         append_failure(&path, &detail)?;
         Ok(path)
     }) {
         Ok(path) => {
-            let _ = writeln!(stderr, "[clod-clash] diagnostic log: {}", path.display());
+            let _ = writeln!(stderr, "[libregate-connect] diagnostic log: {}", path.display());
         }
         Err(log_error) => {
-            let _ = writeln!(stderr, "[clod-clash] failed to write the startup log: {log_error:#}");
+            let _ = writeln!(stderr, "[libregate-connect] failed to write the startup log: {log_error:#}");
         }
     }
 }

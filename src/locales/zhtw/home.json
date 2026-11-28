@@ -151,6 +151,7 @@
     "simple": {
       "welcome": "Add your subscription",
       "welcomeHint": "Paste the link your provider gave you. You can connect right after that.",
+      "renewSubscription": "續訂訂閱",
       "subscriptionPlaceholder": "https://…",
       "toAdvanced": "Advanced mode →"
     },

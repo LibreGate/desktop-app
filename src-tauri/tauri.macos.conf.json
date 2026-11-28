@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "identifier": "io.clodclash.app",
-  "productName": "Clod Clash",
+  "identifier": "com.libregate.connect",
+  "productName": "LibreGate Connect",
   "bundle": {
     "targets": ["app", "dmg"],
     "macOS": {

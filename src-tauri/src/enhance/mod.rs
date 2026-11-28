@@ -2415,7 +2415,7 @@ pub async fn enhance(sources: &Resolved) -> Result<IRuntime> {
                 info,
                 Type::Config,
                 "no serverDescription in the subscription: the panel serves it only to clients \
-                 matched by additionalExtendedClientsRegex (^ClodClash/)"
+                 matched by additionalExtendedClientsRegex (^LibreGateConnect/)"
             );
         } else {
             logging!(info, Type::Config, "server descriptions in the config: {}", described);

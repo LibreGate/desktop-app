@@ -1,10 +1,10 @@
 [package]
 name = "clash-verge"
 version = "0.1.16-alpha.2"
-description = "Clod Clash"
+description = "LibreGate Connect"
 authors = ["Mrvibecodic"]
 license = "GPL-3.0-only"
-repository = "https://github.com/Mrvibecodic/clod-clash"
+repository = "https://github.com/LibreGate/desktop-app"
 default-run = "clash-verge"
 build = "build.rs"
 edition = "2024"

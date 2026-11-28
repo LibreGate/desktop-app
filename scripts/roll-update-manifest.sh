@@ -107,7 +107,11 @@ jq --arg notes "$notes" --slurpfile assets assets.json '
         end
       )
     )' latest.json > latest.patched.json
-jq -e .version latest.patched.json
+tag=$(gh api "repos/$REPO/releases/$RELEASE_ID" --jq .tag_name)
+jq -e --arg version "$VERSION" --arg prefix "https://github.com/$REPO/releases/download/$tag/" '
+  .version == $version and
+  (.platforms | length > 0 and all(.[]; (.url | startswith($prefix)) and (.signature | length > 0)))
+' latest.patched.json > /dev/null
 mv latest.patched.json latest.json
 echo "patched latest.json:"
 jq '{version, notes, url_sample: (.platforms | to_entries | .[0].value.url)}' latest.json

@@ -41,7 +41,7 @@ pub const fn device_os() -> &'static str {
 /// case-sensitive regexes in their subscription-response rules, so it is never
 /// derived from the display name at runtime.
 ///
-/// clod: формат `ClodClash/x.y.z` — как у koala-clash (`koala-clash/1.x.x`):
+/// clod: формат `LibreGateConnect/x.y.z` — как у koala-clash (`koala-clash/1.x.x`):
 /// панель Remnawave показывает User-Agent запроса с `x-hwid` в списке
 /// устройств, и по чистой паре «имя/версия» видно версию клиента без мусора.
 pub fn user_agent() -> String {
@@ -392,8 +392,8 @@ mod tests {
         // koala-style `name/version`: панель показывает UA в списке устройств,
         // и версия клиента должна читаться без дополнительного мусора.
         let ua = user_agent();
-        assert!(ua.starts_with("ClodClash/"), "unexpected UA: {ua}");
-        assert_eq!(ua.as_str(), format!("ClodClash/{}", env!("CARGO_PKG_VERSION")));
+        assert!(ua.starts_with("LibreGateConnect/"), "unexpected UA: {ua}");
+        assert_eq!(ua.as_str(), format!("LibreGateConnect/{}", env!("CARGO_PKG_VERSION")));
     }
 
     #[test]

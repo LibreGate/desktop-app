@@ -237,6 +237,7 @@ export interface TranslationResources {
           toSimple: string
         }
         simple: {
+          renewSubscription: string
           subscriptionPlaceholder: string
           toAdvanced: string
           welcome: string

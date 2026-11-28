@@ -107,7 +107,7 @@
         "chanAbsent": "The provider does not support the secure connection",
         "chanSilent": "The provider's server is not responding",
         "subscriptionHttpsOnly": "The subscription address must start with https — tell your provider, or add the subscription again with an https link",
-        "subscriptionLinkList": "The provider returned a link list instead of a configuration — its panel did not recognise the client. Tell your provider: a rule for the client ^ClodClash/ with the MIHOMO format is needed",
+        "subscriptionLinkList": "The provider returned a link list instead of a configuration — its panel did not recognise the client. Tell your provider: a rule for the client ^LibreGateConnect/ with the MIHOMO format is needed",
         "subscriptionWebPage": "이 주소에서는 구독이 아니라 웹 페이지가 열렸습니다 — 제공자 계정에서 링크를 확인하세요",
         "subscriptionEmpty": "The provider answered with an empty body — no subscription arrived; try again later or contact your provider",
         "subscriptionBudget": "구독 주소가 제한 시간 내에 응답하지 않았습니다 — 연결을 확인하고 다시 시도하세요",

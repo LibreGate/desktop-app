@@ -150,7 +150,8 @@
   "pages": {
     "simple": {
       "welcome": "Добавьте подписку",
-      "welcomeHint": "Вставьте ссылку, которую дал провайдер. Сразу после этого можно подключаться.",
+      "welcomeHint": "Вставьте ссылку на подписку из личного кабинета LibreGate или Telegram-бота.",
+      "renewSubscription": "Продлить подписку",
       "subscriptionPlaceholder": "https://…",
       "toAdvanced": "Расширенный режим →"
     },

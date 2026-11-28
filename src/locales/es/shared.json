@@ -107,7 +107,7 @@
         "chanAbsent": "The provider does not support the secure connection",
         "chanSilent": "The provider's server is not responding",
         "subscriptionHttpsOnly": "The subscription address must start with https — tell your provider, or add the subscription again with an https link",
-        "subscriptionLinkList": "The provider returned a link list instead of a configuration — its panel did not recognise the client. Tell your provider: a rule for the client ^ClodClash/ with the MIHOMO format is needed",
+        "subscriptionLinkList": "The provider returned a link list instead of a configuration — its panel did not recognise the client. Tell your provider: a rule for the client ^LibreGateConnect/ with the MIHOMO format is needed",
         "subscriptionWebPage": "En esta dirección se abrió una página web, no una suscripción: revise el enlace en su área personal",
         "subscriptionEmpty": "The provider answered with an empty body — no subscription arrived; try again later or contact your provider",
         "subscriptionBudget": "La dirección de la suscripción no respondió a tiempo: revise la conexión e inténtelo de nuevo",

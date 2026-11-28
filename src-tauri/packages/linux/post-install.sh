@@ -31,10 +31,10 @@ forget_our_core_in_legacy_service() {
     # Путь к ядру у обоих пакетов одинаковый (/usr/bin/verge-mihomo): наше узнаётся
     # по записи службы о том, из какой папки данных пришёл последний запуск.
     key=""
-    if grep -qs 'io.clodclash.app' "$state/active-owner.json"; then
+    if grep -qs 'com.libregate.connect' "$state/active-owner.json"; then
         key=$(sed -n 's/.*"owner_key"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$state/active-owner.json" | head -n 1)
     fi
-    ours=$(find "$state" -name desired-state.json -type f -exec grep -l 'io.clodclash.app' {} + 2>/dev/null)
+    ours=$(find "$state" -name desired-state.json -type f -exec grep -l 'com.libregate.connect' {} + 2>/dev/null)
     if [ -n "$key" ]; then
         ours=$(printf '%s\n%s\n%s\n' "$ours" "$state/active-owner.json" "$state/users/$key/desired-state.json" | grep . | sort -u)
     fi
@@ -47,7 +47,7 @@ forget_our_core_in_legacy_service() {
         [ -n "$parent" ] || continue
         [ "$(ps -o comm= -p "$parent" 2>/dev/null)" = clash-verge-ser ] || continue
         cmd=$(tr '\0' ' ' <"/proc/$pid/cmdline" 2>/dev/null)
-        case "$cmd" in *io.clodclash.app*) held=1 ;; esac
+        case "$cmd" in *com.libregate.connect*) held=1 ;; esac
         if [ -n "$key" ]; then
             case "$cmd" in *"$state/users/$key/"*) held=1 ;; esac
         fi

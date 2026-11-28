@@ -25,3 +25,5 @@ AGENTS.md
 *.pfx
 *.keystore
 *.jks
+
+/src-tauri/tauri.release.generated.json

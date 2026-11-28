@@ -28,7 +28,7 @@ address.
 
 | Header | Value | Why |
 | --- | --- | --- |
-| `User-Agent` | `ClodClash/<version>`, e.g. `ClodClash/0.1.11-alpha.3` | the panel recognises the client by it and picks the answer format. If the user typed their own User-Agent in the subscription properties, that string is sent instead |
+| `User-Agent` | `LibreGateConnect/<version>`, e.g. `LibreGateConnect/0.1.11-alpha.3` | the panel recognises the client by it and picks the answer format. If the user typed their own User-Agent in the subscription properties, that string is sent instead |
 | `Accept` | `*/*` | so the panel does not return an HTML page instead of a config |
 | `x-hwid` | device id, usually 32 hex characters | for the device limit |
 | `x-device-os` | `Windows`, `macOS` or `Linux` | for the panel's device list |
@@ -39,7 +39,7 @@ address.
   on by default). Switched off — none of them is sent.
 * The computer name is never sent. The id is derived from the system's machine id (salted and
   hashed); the machine id itself never leaves the device.
-* The version may carry a suffix (`-alpha.3`), so panel rules should match the `^ClodClash`
+* The version may carry a suffix (`-alpha.3`), so panel rules should match the `^LibreGateConnect`
   prefix, not an exact version.
 * Over the secure channel (the app tries it on its own when a subscription is added; it can be
   turned off in the subscription properties) all these values travel inside the encrypted

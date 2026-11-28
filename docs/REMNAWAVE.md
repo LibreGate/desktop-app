@@ -1,4 +1,4 @@
-# Настройка Remnawave под Clod Clash
+# Настройка Remnawave под LibreGate Connect
 
 Что сделать в панели, чтобы клиент работал целиком: правило формата ответа, шаблон MIHOMO,
 заголовки. И что из шаблона клиент возьмёт как есть, а что заменит своим.
@@ -9,23 +9,39 @@
 * **Subscription templates** — шаблоны форматов, нам нужен **MIHOMO**;
 * **customResponseHeaders** — дополнительные заголовки ответа (в настройках подписки).
 
-Вопросы и помощь — в [Telegram-чате](https://t.me/+8BJQXYXYLqM4YWYy),
-новости и релизы — в [Telegram-группе](https://t.me/+2lmP1yhxpCE3MDcy).
+## Импорт из личного кабинета и Telegram
 
----
+Показывайте пользователю его персональную HTTPS-ссылку Remnawave. Её можно
+вставить на главном экране или в разделе «Подписки».
+
+Для кнопки «Открыть в LibreGate Connect» передайте ту же ссылку как URL-кодированный
+параметр `url`.
+
+```js
+const openInLibreGate =
+  `libregate://install-config?url=${encodeURIComponent(subscriptionUrl)}`
+```
+
+В Telegram оставьте кнопку копирования HTTPS-ссылки или HTTPS-кнопку,
+которая открывает страницу личного кабинета с кнопкой запуска приложения.
+
+Кнопка «Продлить подписку» берёт адрес из заголовка `clod-portal-url`.
+Укажите HTTPS-адрес кабинета LibreGate, где пользователь может продлить подписку.
+Срок и квоту клиент читает из `subscription-userinfo`. Для поддержки и бота
+используйте `support-url` и `clod-bot-url`.
 
 ## 1. Правило User-Agent — обязательно
 
-Клиент представляется как `ClodClash/<версия>`, например `ClodClash/0.1.11-alpha.3`.
+Клиент представляется как `LibreGateConnect/<версия>`, например `LibreGateConnect/0.1.11-alpha.3`.
 Стандартные правила Remnawave его не знают. Без своего правила панель отдаст ответ по умолчанию,
 и клиент подписку не примет (если это список ссылок в base64 — покажет «Провайдер прислал список
 ссылок вместо конфигурации — его панель не узнала клиент…»).
 
-В **Subscription response rules** добавьте правило:
+В **Subscription response rules** добавьте правило выше правила по умолчанию.
 
 | Поле | Значение |
 | --- | --- |
-| Регулярное выражение для `User-Agent` | `^ClodClash` (или `^clodclash` с `"caseSensitive": false`) |
+| Регулярное выражение для `User-Agent` | `^LibreGateConnect` (или `^libregateconnect` с `"caseSensitive": false`) |
 | Формат ответа | **MIHOMO** |
 
 * Ловите именно начало строки: версия бывает с суффиксом (`-alpha.3`), и точное совпадение с
@@ -33,10 +49,10 @@
 * Если пользователь вписал свой User-Agent в свойствах подписки, уходит его строка, и правило
   может не сработать.
 * По защищённому каналу (клиент пробует его сам при добавлении подписки) открыто виден только
-  нейтральный браузерный `User-Agent`, а `ClodClash/…` идёт внутри шифрованного запроса.
+  нейтральный браузерный `User-Agent`, а `LibreGateConnect/…` идёт внутри шифрованного запроса.
   Правила по UA на прокси перед прослойкой его не увидят.
 
-Готовый пример правила — в [разделе 7](#7-описание-сервера-необязательно).
+Готовый пример правила — в [разделе 7](#7-описание-сервера-необязательно). [Документация Remnawave](https://docs.rw/learn-en/routing-rules/).
 
 ## 2. Шаблон MIHOMO
 
@@ -309,20 +325,20 @@ DNS создаются из текущего блока `dns` подписки �
     {
       "headerName": "user-agent",
       "operator": "REGEX",
-      "value": "^(?:FlClash|FlClashX|Flowvy|[Cc]lash-[Vv]erge|[Kk]oala-[Cc]lash|[Cc]lash-?[Mm]eta|[Mm]urge|[Cc]lashX [Mm]eta|[Mm]ihomo|[Cc]lash-nyanpasu|clash.meta|prizrak-box|[Cc]lod[Cc]lash)",
+      "value": "^(?:FlClash|FlClashX|Flowvy|[Cc]lash-[Vv]erge|[Kk]oala-[Cc]lash|[Cc]lash-?[Mm]eta|[Mm]urge|[Cc]lashX [Mm]eta|[Mm]ihomo|[Cc]lash-nyanpasu|clash.meta|prizrak-box|LibreGateConnect)",
       "caseSensitive": false
     }
   ],
   "responseType": "MIHOMO",
   "responseModifications": {
     "additionalExtendedClientsRegex": [
-      "^ClodClash/"
+      "^LibreGateConnect/"
     ]
   }
 }
 ```
 
-Проверка: запросите ссылку подписки с `User-Agent: ClodClash/0.0.1` — у узлов должно появиться
+Проверка: запросите ссылку подписки с `User-Agent: LibreGateConnect/0.0.1` — у узлов должно появиться
 `serverDescription`:
 
 ```yaml
@@ -340,7 +356,7 @@ proxies:
 
 ## 8. Чек-лист
 
-1. В Subscription response rules есть правило `^ClodClash` → **MIHOMO**.
+1. В Subscription response rules есть правило `^LibreGateConnect` → **MIHOMO**.
 2. В шаблоне на месте маркер `# LEAVE THIS LINE!` в основной группе.
 3. У `rule-providers` указан `proxy:` на основную группу (не на группу `include-all`).
 4. Ссылки в заголовках — `https://`; кириллица — через `base64:`.
@@ -352,7 +368,7 @@ proxies:
    расписанию.
 9. При лимите устройств клиент регистрируется: в ответе есть `x-hwid-active: true` и нет
    `x-hwid-not-supported`, `x-hwid-max-devices-reached`, `x-hwid-limit`.
-10. Для описаний серверов в правиле есть `additionalExtendedClientsRegex: ["^ClodClash/"]`, а у
+10. Для описаний серверов в правиле есть `additionalExtendedClientsRegex: ["^LibreGateConnect/"]`, а у
     хостов заполнено Server description.
 11. Адрес подписки — `https://` без редиректа на `http`; ответ — YAML с `proxies` или
     `proxy-providers`, без групп `type: smart`.

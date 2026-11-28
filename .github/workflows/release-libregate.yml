@@ -1,9 +1,9 @@
-name: Release Clod Clash
+name: Release LibreGate Connect
 
 on:
   push:
     tags:
-      - 'clod-v*'
+      - 'libregate-v*'
 
 permissions:
   contents: write
@@ -41,7 +41,7 @@ jobs:
           failed=0
           for file in package.json src-tauri/tauri.conf.json src-tauri/Cargo.toml Cargo.lock; do
             echo "tag: $TAG_REF, $file: ${VERSIONS[$file]}"
-            if [[ "$TAG_REF" != "clod-v${VERSIONS[$file]}" ]]; then
+            if [[ "$TAG_REF" != "libregate-v${VERSIONS[$file]}" ]]; then
               echo "::error::Tag $TAG_REF does not match the version in $file (${VERSIONS[$file]:-not found})"
               failed=1
             fi
@@ -62,7 +62,7 @@ jobs:
         run: |
           TAG="${GITHUB_REF_NAME}"
           PRERELEASE=false
-          case "${TAG#clod-v}" in *-*) PRERELEASE=true ;; esac
+          case "${TAG#libregate-v}" in *-*) PRERELEASE=true ;; esac
           existing=$(gh api "repos/${{ github.repository }}/releases?per_page=100" \
             --jq ".[] | select(.tag_name==\"$TAG\") | \"\(.id) \(.draft)\"" | head -1)
           if [ -n "$existing" ]; then
@@ -78,7 +78,7 @@ jobs:
           fi
           id=$(gh api -X POST "repos/${{ github.repository }}/releases" \
             -f tag_name="$TAG" \
-            -f name="Clod Clash $TAG" \
+            -f name="LibreGate Connect $TAG" \
             -f body="Черновик — наполняется сборкой." \
             -F draft=true -F prerelease="$PRERELEASE" --jq .id)
           echo "created draft $id"
@@ -100,6 +100,7 @@ jobs:
           - os: ubuntu-22.04
             target: x86_64-unknown-linux-gnu
 
+    environment: release
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     steps:
@@ -115,7 +116,7 @@ jobs:
       - name: Rust cache
         uses: Swatinem/rust-cache@v2
         with:
-          prefix-key: 'v1-rust-clod'
+          prefix-key: 'v1-rust-libregate'
           key: 'rust-1.95.0-${{ matrix.os }}-${{ matrix.target }}'
           cache-on-failure: true
           workspaces: |
@@ -158,25 +159,76 @@ jobs:
           cache: 'pnpm'
           cache-dependency-path: pnpm-lock.yaml
 
-      - name: Pnpm install and prebuild
+      - name: Install dependencies and verify release inputs
+        env:
+          LIBREGATE_VERIFY_RELEASE: '1'
+          LIBREGATE_RELEASE_INPUTS: ${{ vars.LIBREGATE_RELEASE_INPUTS }}
         run: |
-          pnpm i
+          pnpm install --frozen-lockfile
           pnpm run prebuild ${{ matrix.target }}
+
+      - name: Import Windows signing certificate
+        if: runner.os == 'Windows'
+        env:
+          WINDOWS_CERTIFICATE: ${{ secrets.WINDOWS_CERTIFICATE }}
+          WINDOWS_CERTIFICATE_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
+        shell: pwsh
+        run: |
+          $certificate = Join-Path $env:RUNNER_TEMP 'libregate-signing.pfx'
+          try {
+            [IO.File]::WriteAllBytes($certificate, [Convert]::FromBase64String($env:WINDOWS_CERTIFICATE))
+            $password = ConvertTo-SecureString $env:WINDOWS_CERTIFICATE_PASSWORD -AsPlainText -Force
+            $cert = Import-PfxCertificate -FilePath $certificate -Password $password -CertStoreLocation Cert:\CurrentUser\My |
+              Where-Object HasPrivateKey | Select-Object -First 1
+            if (-not $cert) { throw 'Missing Windows signing certificate with private key' }
+            "WINDOWS_SIGNING_THUMBPRINT=$($cert.Thumbprint)" >> $env:GITHUB_ENV
+          } finally {
+            Remove-Item $certificate -ErrorAction SilentlyContinue
+          }
+
+      - name: Prepare Tauri signing configuration
+        env:
+          LIBREGATE_UPDATER_PUBLIC_KEY: ${{ vars.LIBREGATE_UPDATER_PUBLIC_KEY }}
+        run: node scripts/release-signing-config.mjs
 
       - name: Tauri build
         uses: tauri-apps/tauri-action@v1.0.0
         env:
           NODE_OPTIONS: '--max_old_space_size=4096'
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_PRIVATE_KEY }}
-          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_KEY_PASSWORD }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.LIBREGATE_UPDATER_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.LIBREGATE_UPDATER_KEY_PASSWORD }}
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ vars.APPLE_SIGNING_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
         with:
           releaseId: ${{ needs.prepare_release.outputs.release_id }}
-          args: --target ${{ matrix.target }}
+          tagName: ${{ github.ref_name }}
+          updaterJsonPreferNsis: true
+          args: --target ${{ matrix.target }} --config src-tauri/tauri.release.generated.json
 
       - name: Verify app bundle seal (macos only)
         if: matrix.os == 'macos-latest'
-        run: codesign --verify --deep --strict --verbose=2 "target/${{ matrix.target }}/release/bundle/macos/Clod Clash.app"
+        run: |
+          app="target/${{ matrix.target }}/release/bundle/macos/LibreGate Connect.app"
+          codesign --verify --deep --strict --verbose=2 "$app"
+          xcrun stapler validate "$app"
+
+      - name: Verify Windows installer signature
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $installers = @(Get-ChildItem "target/${{ matrix.target }}/release/bundle/nsis" -Filter '*.exe')
+          if ($installers.Count -eq 0) { throw 'NSIS installer missing' }
+          foreach ($installer in $installers) {
+            $sig = Get-AuthenticodeSignature $installer.FullName
+            if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Thumbprint -ne $env:WINDOWS_SIGNING_THUMBPRINT) {
+              throw "Invalid signature on $($installer.Name)"
+            }
+          }
 
       - name: Portable bundle (windows only)
         if: matrix.os == 'windows-latest'
@@ -189,7 +241,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           shopt -s nullglob
-          files=(Clod.Clash_*_portable.zip)
+          files=(LibreGate.Connect_*_portable.zip)
           if [ ${#files[@]} -eq 0 ]; then
             echo "::error::portable zip not found"
             exit 1
@@ -215,7 +267,7 @@ jobs:
   # parallel, and only publishing needs them green. A tag on a commit whose
   # checks never ran (not the tip of a push to main) is not published either.
   # Dependency Audit is left out: fresh advisories in other people's crates
-  # turn it red, not code. The same gate guards publish-clod.yml.
+  # turn it red, not code. The same gate guards publish-libregate.yml.
   ci_green:
     name: Wait for the checks of this commit
     runs-on: ubuntu-latest
@@ -249,7 +301,7 @@ jobs:
           RELEASE_ID="${{ needs.prepare_release.outputs.release_id }}"
           echo "release tag: $RELEASE_TAG (id=$RELEASE_ID)"
 
-          VERSION="${RELEASE_TAG#clod-v}"
+          VERSION="${RELEASE_TAG#libregate-v}"
           bash scripts/release-assets.sh check "$RELEASE_ID"
 
           PRERELEASE=false
@@ -272,15 +324,9 @@ jobs:
               -F draft=false -F prerelease="$PRERELEASE" --jq .html_url
           fi
 
-      - name: Drop the version from asset names
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          bash scripts/release-assets.sh unversion "${{ needs.prepare_release.outputs.release_id }}"
-
       - name: Roll latest.json into the updater release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           bash scripts/roll-update-manifest.sh \
-            "${{ needs.prepare_release.outputs.release_id }}" "${GITHUB_REF_NAME#clod-v}"
+            "${{ needs.prepare_release.outputs.release_id }}" "${GITHUB_REF_NAME#libregate-v}"

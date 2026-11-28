@@ -536,7 +536,7 @@ async fn sentinel_section(out: &mut std::string::String) {
         out,
         "- узлов с описанием (serverDescription): {described}{}",
         if described == 0 {
-            " — панель отдаёт его только клиентам из additionalExtendedClientsRegex (^ClodClash/)"
+            " — панель отдаёт его только клиентам из additionalExtendedClientsRegex (^LibreGateConnect/)"
         } else {
             ""
         }
@@ -633,7 +633,7 @@ async fn logs_section(out: &mut std::string::String, lines: usize) {
 pub async fn build() -> Result<std::string::String> {
     let mut out = std::string::String::with_capacity(64 * 1024);
 
-    let _ = writeln!(out, "# Clod Clash — отчёт для поддержки");
+    let _ = writeln!(out, "# LibreGate Connect — отчёт для поддержки");
     let _ = writeln!(
         out,
         "В адресе подписки и в логах адреса, домены, токены и пароли заменены на `***`;\n\

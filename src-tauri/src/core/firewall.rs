@@ -79,7 +79,7 @@ pub async fn allow_inbound() -> Result<()> {
             .file_name()
             .map_or_else(|| String::from("core"), |name| name.to_string_lossy().into_owned());
         let program = ps_single_quote(&format!("program={}", path.to_string_lossy()));
-        let rule_name = ps_single_quote(&format!("name=Clod Clash core ({file_name})"));
+        let rule_name = ps_single_quote(&format!("name=LibreGate Connect core ({file_name})"));
         // Окно Windows «Разрешить доступ» оставляет для неотмеченных сетей
         // правила «Блокировать», и блок сильнее нашего разрешения: их снимаем.
         let path = ps_single_quote(&path.to_string_lossy());

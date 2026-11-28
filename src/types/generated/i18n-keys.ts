@@ -151,6 +151,7 @@ export const translationKeys = [
   'home.components.banners.announceTitle',
   'home.pages.simple.welcome',
   'home.pages.simple.welcomeHint',
+  'home.pages.simple.renewSubscription',
   'home.pages.simple.subscriptionPlaceholder',
   'home.pages.simple.toAdvanced',
   'home.pages.advanced.toSimple',

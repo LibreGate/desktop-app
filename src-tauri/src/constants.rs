@@ -4,24 +4,24 @@ use std::time::Duration;
 /// Fork identity. Kept in one place so rebranding never leaks into feature code.
 pub mod branding {
     /// Human readable product name (window titles, notifications).
-    pub const APP_NAME: &str = "Clod Clash";
+    pub const APP_NAME: &str = "LibreGate Connect";
 
     /// Token used in the subscription `User-Agent`. Panels match it case
     /// sensitively in their SRR rules, so it must never be built at runtime
     /// from `APP_NAME`.
-    pub const UA_TOKEN: &str = "ClodClash";
+    pub const UA_TOKEN: &str = "LibreGateConnect";
 
     /// Salt mixed into the raw machine id before hashing (see `utils::hwid`).
-    pub const HWID_SALT: &str = "clod-clash";
+    pub const HWID_SALT: &str = "libregate-connect";
 
     /// Short slug used for file names / desktop entries. Only the Linux
     /// scheme handler consumes it, so the cfg keeps mac/windows clippy
     /// (`-D dead-code`) quiet.
     #[cfg(target_os = "linux")]
-    pub const APP_SLUG: &str = "clod-clash";
+    pub const APP_SLUG: &str = "libregate-connect";
 
     /// Схемы ссылок, которые приложение принимает.
-    pub const DEEP_LINK_SCHEMES: &[&str] = &["clash", "clodclash"];
+    pub const DEEP_LINK_SCHEMES: &[&str] = &["libregate", "clash"];
 }
 // clod:branding end
 

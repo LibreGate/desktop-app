@@ -1398,8 +1398,8 @@ mod tests {
     #[test]
     fn the_link_handler_takes_the_whole_path_with_spaces() {
         assert_eq!(
-            super::scheme_open_command(r"C:\Program Files\Clod Clash\clod-clash.exe"),
-            r#""C:\Program Files\Clod Clash\clod-clash.exe" "%1""#
+            super::scheme_open_command(r"C:\Program Files\LibreGate Connect\libregate-connect.exe"),
+            r#""C:\Program Files\LibreGate Connect\libregate-connect.exe" "%1""#
         );
     }
 }

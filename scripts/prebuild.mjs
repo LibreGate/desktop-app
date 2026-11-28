@@ -21,7 +21,24 @@ import { log_debug, log_error, log_info, log_success } from './utils.mjs'
 
 const cwd = process.cwd()
 const TEMP_DIR = path.join(cwd, 'node_modules/.verge')
-const FORCE = process.argv.includes('--force') || process.argv.includes('-f')
+const verifyRelease = process.env.LIBREGATE_VERIFY_RELEASE === '1'
+const releaseInputs = verifyRelease
+  ? JSON.parse(process.env.LIBREGATE_RELEASE_INPUTS || '{}')
+  : undefined
+if (
+  verifyRelease &&
+  (!releaseInputs?.hashes ||
+    !/^v[0-9][0-9A-Za-z.+-]*$/.test(releaseInputs.mihomoVersion ?? '') ||
+    !/^v[0-9][0-9A-Za-z.+-]*$/.test(releaseInputs.clodCoreVersion ?? ''))
+) {
+  throw new Error(
+    'Release inputs must pin both core versions and artifact SHA-256 hashes',
+  )
+}
+const FORCE =
+  verifyRelease ||
+  process.argv.includes('--force') ||
+  process.argv.includes('-f')
 const VERSION_CACHE_FILE = path.join(TEMP_DIR, '.version_cache.json')
 const HASH_CACHE_FILE = path.join(TEMP_DIR, '.hash_cache.json')
 
@@ -258,7 +275,11 @@ async function keepFailedDownload(outPath, body) {
   log_error(`server response saved to ${errorPath}`)
 }
 
-async function downloadFile(url, outPath) {
+async function downloadFile(url, outPath, pinnedSha256) {
+  const expected = pinnedSha256 ?? releaseInputs?.hashes[url]
+  if (verifyRelease && !/^[0-9a-f]{64}$/i.test(expected ?? '')) {
+    throw new Error(`Missing approved SHA-256 for ${url}`)
+  }
   const response = await fetch(url, {
     headers: { 'Content-Type': 'application/octet-stream' },
   })
@@ -269,6 +290,15 @@ async function downloadFile(url, outPath) {
   }
 
   const buf = Buffer.from(await response.arrayBuffer())
+
+  if (expected) {
+    const actual = createHash('sha256').update(buf).digest('hex')
+    if (actual !== expected.toLowerCase()) {
+      throw new Error(
+        `Checksum mismatch for ${url}: expected ${expected}, got ${actual}`,
+      )
+    }
+  }
 
   // Простая проверка magic bytes
   if (url.endsWith('.gz')) {
@@ -327,7 +357,7 @@ async function resolveSidecar(binInfo) {
   await fsp.mkdir(tempDir, { recursive: true })
 
   try {
-    if (!fs.existsSync(tempZip)) {
+    if (FORCE || !fs.existsSync(tempZip)) {
       await downloadFile(downloadURL, tempZip)
     }
 
@@ -471,17 +501,7 @@ const resolvePlugin = async () => {
   await fsp.mkdir(tempDir, { recursive: true })
   if (!FORCE && fs.existsSync(pluginPath)) return
   try {
-    if (!fs.existsSync(tempZip)) {
-      await downloadFile(url, tempZip)
-    }
-    const actual = createHash('sha256')
-      .update(await fsp.readFile(tempZip))
-      .digest('hex')
-    if (actual !== sha256) {
-      throw new Error(
-        `Checksum mismatch for ${url}: expected ${sha256}, got ${actual}`,
-      )
-    }
+    await downloadFile(url, tempZip, sha256)
     const zip = new AdmZip(tempZip)
     zip
       .getEntries()
@@ -662,17 +682,19 @@ const tasks = [
   {
     name: 'verge-mihomo',
     func: () =>
-      getLatestVersion('META_VERSION', META_VERSION_URL, 'mihomo').then(
-        (version) => resolveSidecar(clashMeta(version)),
-      ),
+      (releaseInputs
+        ? Promise.resolve(releaseInputs.mihomoVersion)
+        : getLatestVersion('META_VERSION', META_VERSION_URL, 'mihomo')
+      ).then((version) => resolveSidecar(clashMeta(version))),
     retry: 5,
   },
   {
     name: 'verge-mihomo-alpha',
     func: () =>
-      getLatestVersion('CLOD_VERSION', CLOD_VERSION_URL, 'Clod Core').then(
-        (version) => resolveSidecar(clodCore(version)),
-      ),
+      (releaseInputs
+        ? Promise.resolve(releaseInputs.clodCoreVersion)
+        : getLatestVersion('CLOD_VERSION', CLOD_VERSION_URL, 'Clod Core')
+      ).then((version) => resolveSidecar(clodCore(version))),
     retry: 5,
   },
   { name: 'plugin', func: resolvePlugin, retry: 5, winOnly: true },

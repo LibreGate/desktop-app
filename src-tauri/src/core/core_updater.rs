@@ -979,14 +979,14 @@ mod tests {
 
     #[test]
     fn the_new_and_old_files_live_next_to_the_core() {
-        let target = Path::new("/Applications/Clod Clash.app/Contents/MacOS/verge-mihomo-alpha");
+        let target = Path::new("/Applications/LibreGate Connect.app/Contents/MacOS/verge-mihomo-alpha");
         assert_eq!(
             beside(target, "new").expect("name"),
-            Path::new("/Applications/Clod Clash.app/Contents/MacOS/verge-mihomo-alpha.new")
+            Path::new("/Applications/LibreGate Connect.app/Contents/MacOS/verge-mihomo-alpha.new")
         );
         assert_eq!(
             beside(target, "old").expect("name"),
-            Path::new("/Applications/Clod Clash.app/Contents/MacOS/verge-mihomo-alpha.old")
+            Path::new("/Applications/LibreGate Connect.app/Contents/MacOS/verge-mihomo-alpha.old")
         );
     }
 

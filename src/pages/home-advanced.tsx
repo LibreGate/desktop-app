@@ -23,6 +23,7 @@ import { ProviderHeader } from '@/components/home/provider-header'
 import { ProviderLinksCard } from '@/components/home/provider-links'
 import { QuickActions } from '@/components/home/quick-actions'
 import { ServerSelect, ServerSelectRow } from '@/components/home/server-select'
+import { SessionTraffic } from '@/components/home/session-traffic'
 import { SubscriptionCard } from '@/components/home/subscription-card'
 import { useConnectButton } from '@/hooks/use-connect-button'
 import { useNow } from '@/hooks/use-now'
@@ -211,6 +212,8 @@ const HomeAdvancedPage = () => {
               showTargets={false}
             />
           </Box>
+
+          <SessionTraffic />
 
           <CoreStatus />
 

@@ -2317,7 +2317,7 @@ mod secure_fetch_tests {
             url,
             ProxyType::None,
             5,
-            Some("ClodClash/test".into()),
+            Some("LibreGateConnect/test".into()),
             false,
             &reqwest::header::HeaderMap::new(),
             Some(option),
@@ -3330,7 +3330,7 @@ mod tests {
             "javascript:alert(1)",
             "data:text/yaml,proxies: []",
             "ftp://panel.example/sub",
-            "clodclash://install-config?url=x",
+            "libregate://install-config?url=x",
         ] {
             let error = fix_dirty_url(hostile).expect_err(hostile).to_string();
             assert!(error.contains("must use https"), "{hostile} -> {error}");

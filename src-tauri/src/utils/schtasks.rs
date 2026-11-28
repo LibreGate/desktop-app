@@ -8,8 +8,8 @@ use std::process::{Command, Output};
 use windows_sys::Win32::Globalization::{GetACP, GetOEMCP, MultiByteToWideChar};
 
 const CREATE_NO_WINDOW: u32 = 0x08000000;
-const TASK_NAME_USER: &str = "Clod Clash";
-const TASK_NAME_ADMIN: &str = "Clod Clash (Admin)";
+const TASK_NAME_USER: &str = "LibreGate Connect";
+const TASK_NAME_ADMIN: &str = "LibreGate Connect (Admin)";
 /// Прежние имена задач — те же, что у Clash Verge Rev: убираем только задачу,
 /// которая запускает именно наш exe.
 const LEGACY_ADMIN_TASK_NAME: &str = "Clash Verge (Admin)";
@@ -436,7 +436,7 @@ mod tests {
 
     #[test]
     fn a_legacy_task_counts_as_ours_only_when_it_launches_our_exe() {
-        let xml = "<Task><Actions><Exec><Command>C:\\Program Files\\Clod Clash\\clod-clash.exe</Command></Exec></Actions></Task>";
+        let xml = "<Task><Actions><Exec><Command>C:\\Program Files\\LibreGate Connect\\libregate-connect.exe</Command></Exec></Actions></Task>";
         let command = task_command(xml).unwrap_or_default();
         assert!(launches(
             &command,

@@ -150,7 +150,8 @@
   "pages": {
     "simple": {
       "welcome": "Add your subscription",
-      "welcomeHint": "Paste the link your provider gave you. You can connect right after that.",
+      "welcomeHint": "Paste your subscription link from the LibreGate account page or Telegram bot.",
+      "renewSubscription": "Renew subscription",
       "subscriptionPlaceholder": "https://…",
       "toAdvanced": "Advanced mode →"
     },

@@ -7,14 +7,14 @@ use std::{fs, path::PathBuf, sync::OnceLock};
 use tauri::Manager as _;
 
 #[cfg(not(feature = "verge-dev"))]
-pub static APP_ID: &str = "io.clodclash.app";
+pub static APP_ID: &str = "com.libregate.connect";
 #[cfg(not(feature = "verge-dev"))]
-pub static BACKUP_DIR: &str = "clod-clash-backup";
+pub static BACKUP_DIR: &str = "libregate-connect-backup";
 
 #[cfg(feature = "verge-dev")]
-pub static APP_ID: &str = "io.clodclash.app.dev";
+pub static APP_ID: &str = "com.libregate.connect.dev";
 #[cfg(feature = "verge-dev")]
-pub static BACKUP_DIR: &str = "clod-clash-backup-dev";
+pub static BACKUP_DIR: &str = "libregate-connect-backup-dev";
 
 pub static PORTABLE_FLAG: OnceLock<bool> = OnceLock::new();
 

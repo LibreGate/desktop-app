@@ -46,11 +46,11 @@ export const CARD_SURFACE = {
 } as const
 
 export const defaultTheme = {
-  primary_color: '#2E7CF6',
+  primary_color: '#08776F',
   secondary_color: '#D97706',
   primary_text: '#1A2130',
   secondary_text: '#5A6478',
-  info_color: '#2E7CF6',
+  info_color: '#08776F',
   error_color: '#EF4444',
   warning_color: '#F59E0B',
   success_color: '#22C55E',
@@ -62,19 +62,19 @@ export const defaultTheme = {
 
 export const defaultDarkTheme = {
   ...defaultTheme,
-  primary_color: '#4287F5',
+  primary_color: '#4DD7BE',
   secondary_color: '#EA580C',
   primary_text: '#EBEEF5',
   background_color: '#0E1116',
   secondary_text: '#9AA3B5',
-  info_color: '#4287F5',
+  info_color: '#4DD7BE',
   error_color: '#F87171',
   warning_color: '#FBBF24',
   success_color: '#4ADE80',
 }
 
 export const ACCENT_PRESETS = [
-  '#2E7CF6',
+  '#08776F',
   '#14B8A6',
   '#8B5CF6',
   '#22C55E',

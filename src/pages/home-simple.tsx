@@ -11,20 +11,20 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 
+import libregateLogo from '@/assets/image/libregate-logo.png'
 import { CONNECT_RING, ConnectButton } from '@/components/home/connect-button'
 import { CoreStatus } from '@/components/home/core-status'
 import { FirewallStatus } from '@/components/home/firewall-status'
-import { ModeStatus } from '@/components/home/mode-status'
 import { ProviderBanners } from '@/components/home/provider-banners'
 import { ProviderHeader } from '@/components/home/provider-header'
 import { ProviderLinksCard } from '@/components/home/provider-links'
 import { ServerSelect, ServerSelectRow } from '@/components/home/server-select'
-import { SessionTraffic } from '@/components/home/session-traffic'
 import { SubscriptionCard } from '@/components/home/subscription-card'
 import { TunStatus } from '@/components/home/tun-status'
 import { addStageText, useAddStage } from '@/hooks/use-add-stage'
 import { useConnectButton } from '@/hooks/use-connect-button'
 import { useProfiles } from '@/hooks/use-profiles'
+import { openProviderLink } from '@/hooks/use-provider-links'
 import { useSimpleMode } from '@/hooks/use-simple-mode'
 import { useFitWindowToContent } from '@/hooks/use-window-fit'
 import { importProfile } from '@/services/cmds'
@@ -85,6 +85,12 @@ const HomeSimplePage = () => {
           px: 4,
         }}
       >
+        <Box
+          component="img"
+          src={libregateLogo}
+          alt=""
+          sx={{ width: 80, height: 80, borderRadius: '50%' }}
+        />
         <Typography variant="h5">{t('home.pages.simple.welcome')}</Typography>
         <Typography color="text.secondary" sx={{ textAlign: 'center' }}>
           {t('home.pages.simple.welcomeHint')}
@@ -92,6 +98,11 @@ const HomeSimplePage = () => {
         <Stack sx={{ gap: 0.5, width: '100%', maxWidth: 480 }}>
           <Stack direction="row" sx={{ gap: 1 }}>
             <TextField
+              slotProps={{
+                htmlInput: {
+                  'aria-label': t('home.pages.simple.subscriptionPlaceholder'),
+                },
+              }}
               fullWidth
               size="small"
               value={subUrl}
@@ -168,9 +179,6 @@ const HomeSimplePage = () => {
 
         <ProviderBanners profile={current} onChanged={mutateProfiles} />
 
-        {/* Кнопка, режим и трафик — одна группа. Сверху место под ореол
-            кнопки, чтобы шаг до шапки считался от ореола и кнопка не
-            прыгала при подключении. */}
         <Stack sx={{ alignItems: 'center', pt: `${CONNECT_RING}px` }}>
           <ConnectButton
             state={state}
@@ -178,15 +186,6 @@ const HomeSimplePage = () => {
             compact={compact}
             onToggle={() => void toggle()}
           />
-          <Box sx={{ mt: 0.5 }}>
-            <ModeStatus
-              locked={Boolean(current.lock_mode)}
-              permanent={current.lock_permanent === true}
-            />
-          </Box>
-          <Box sx={{ mt: 0.5 }}>
-            <SessionTraffic />
-          </Box>
         </Stack>
 
         {/* Без обёрток: пустой блок не должен добавлять шаг. */}
@@ -201,6 +200,15 @@ const HomeSimplePage = () => {
         <ServerSelect open={serverOpen} onClose={() => setServerOpen(false)} />
 
         <SubscriptionCard profile={current} />
+
+        {current.portal_url && (
+          <Button
+            variant="contained"
+            onClick={() => void openProviderLink(current.portal_url)}
+          >
+            {t('home.pages.simple.renewSubscription')}
+          </Button>
+        )}
 
         <ProviderLinksCard profile={current} compact={compact} />
 

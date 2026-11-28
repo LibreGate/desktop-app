@@ -291,7 +291,7 @@ fn macos_unquarantine_shell(install_path: &Path) -> String {
 }
 
 /// `pkill -f` сравнивает по расширенному регулярному выражению: путь с
-/// `(`, `+`, `[` (`Clod Clash (1).app`) иначе не совпал бы сам с собой.
+/// `(`, `+`, `[` (`LibreGate Connect (1).app`) иначе не совпал бы сам с собой.
 #[cfg(any(target_os = "macos", test))]
 fn ere_literal(text: &str) -> String {
     let mut escaped = String::with_capacity(text.len());
@@ -314,12 +314,12 @@ fn ere_literal(text: &str) -> String {
 const fn macos_retire_legacy_service_shell() -> &'static str {
     "legacy=io.github.clash-verge-rev.clash-verge-rev.service; \
 plist=\"/Library/LaunchDaemons/$legacy.plist\"; \
-ours='/Clod Clash.app/Contents/MacOS/verge-mihomo'; \
+ours='/LibreGate Connect.app/Contents/MacOS/verge-mihomo'; \
 cvr=0; for d in '/Applications/Clash Verge.app' /Users/*/'Applications/Clash Verge.app'; do if [ -d \"$d\" ]; then cvr=1; fi; done; \
 if [ \"$cvr\" = 1 ]; then \
 held=0; if /usr/bin/pgrep -U root -f \"$ours\" >/dev/null 2>&1; then held=1; /bin/launchctl bootout system \"$plist\" 2>/dev/null || true; fi; \
-/usr/bin/find '/Library/Application Support/clash-verge-service' '/var/root/.local/state/clash-verge-service' -name desired-state.json -type f -exec /usr/bin/grep -l -e 'Clod Clash.app' -e 'io.clodclash.app' {} + 2>/dev/null \
-| while IFS= read -r f; do /bin/mv -f \"$f\" \"$f.clodclash.bak\"; done; \
+/usr/bin/find '/Library/Application Support/clash-verge-service' '/var/root/.local/state/clash-verge-service' -name desired-state.json -type f -exec /usr/bin/grep -l -e 'LibreGate Connect.app' -e 'com.libregate.connect' {} + 2>/dev/null \
+| while IFS= read -r f; do /bin/mv -f \"$f\" \"$f.libregate.bak\"; done; \
 /usr/bin/pkill -U root -f \"$ours\" 2>/dev/null || true; \
 if [ \"$held\" = 1 ] && [ -f \"$plist\" ]; then for _ in 1 2 3 4 5; do /bin/launchctl bootstrap system \"$plist\" 2>/dev/null && break; /bin/sleep 1; done; fi; \
 else \
@@ -1940,8 +1940,8 @@ mod probe_service_tests {
     #[test]
     fn a_core_path_is_matched_by_pkill_literally() {
         assert_eq!(
-            ere_literal("/Applications/Clod Clash (1).app/Contents/MacOS/verge-mihomo"),
-            r"/Applications/Clod Clash \(1\)\.app/Contents/MacOS/verge-mihomo"
+            ere_literal("/Applications/LibreGate Connect (1).app/Contents/MacOS/verge-mihomo"),
+            r"/Applications/LibreGate Connect \(1\)\.app/Contents/MacOS/verge-mihomo"
         );
         assert_eq!(ere_literal(r"a+b[c]$^|?*{}\"), r"a\+b\[c\]\$\^\|\?\*\{\}\\");
     }
@@ -2260,7 +2260,7 @@ mod stopped_service_tests {
 
     fn sc_qc(start_type: &str) -> String {
         format!(
-            "[SC] QueryServiceConfig SUCCESS\r\n\r\nSERVICE_NAME: clod_clash_service\r\n        TYPE               : 10  WIN32_OWN_PROCESS\r\n        START_TYPE         : {start_type}\r\n        ERROR_CONTROL      : 1   NORMAL\r\n        BINARY_PATH_NAME   : \"C:\\Program Files\\Clod Clash\\clod-clash-service.exe\"\r\n"
+            "[SC] QueryServiceConfig SUCCESS\r\n\r\nSERVICE_NAME: clod_clash_service\r\n        TYPE               : 10  WIN32_OWN_PROCESS\r\n        START_TYPE         : {start_type}\r\n        ERROR_CONTROL      : 1   NORMAL\r\n        BINARY_PATH_NAME   : \"C:\\Program Files\\LibreGate Connect\\clod-clash-service.exe\"\r\n"
         )
     }
 

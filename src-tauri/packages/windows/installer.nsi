@@ -836,11 +836,11 @@ Section Install
 
   nsExec::Exec 'netsh advfirewall firewall delete rule name=all dir=in program="$INSTDIR\verge-mihomo.exe"'
   Pop $0
-  nsExec::Exec 'netsh advfirewall firewall add rule name="Clod Clash core (verge-mihomo.exe)" dir=in action=allow program="$INSTDIR\verge-mihomo.exe" enable=yes'
+  nsExec::Exec 'netsh advfirewall firewall add rule name="LibreGate Connect core (verge-mihomo.exe)" dir=in action=allow program="$INSTDIR\verge-mihomo.exe" enable=yes'
   Pop $0
   nsExec::Exec 'netsh advfirewall firewall delete rule name=all dir=in program="$INSTDIR\verge-mihomo-alpha.exe"'
   Pop $0
-  nsExec::Exec 'netsh advfirewall firewall add rule name="Clod Clash core (verge-mihomo-alpha.exe)" dir=in action=allow program="$INSTDIR\verge-mihomo-alpha.exe" enable=yes'
+  nsExec::Exec 'netsh advfirewall firewall add rule name="LibreGate Connect core (verge-mihomo-alpha.exe)" dir=in action=allow program="$INSTDIR\verge-mihomo-alpha.exe" enable=yes'
   Pop $0
 
   !insertmacro CheckIfAppIsRunning "${MAINBINARYNAME}.exe" "${PRODUCTNAME}"
