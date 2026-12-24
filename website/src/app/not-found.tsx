@@ -4,8 +4,7 @@ import { basePath } from '@/lib/shared'
 
 const home = `${basePath}/${i18n.defaultLanguage}/`
 
-// Адреса до перехода сайта на два языка и деления документации на
-// «Пользователю» и «Провайдеру»
+// Адреса до перехода сайта на два языка
 const moved: Record<string, string> = {
   'docs': 'ru/docs/',
   'download': 'ru/download/',
@@ -17,9 +16,6 @@ const moved: Record<string, string> = {
   'docs/troubleshooting': 'ru/docs/user/errors/',
   'docs/support': 'ru/docs/user/support/',
   'docs/community': 'ru/docs/user/help/',
-  'docs/providers': 'ru/docs/provider/panel/',
-  'docs/providers/headers': 'ru/docs/provider/headers/',
-  'docs/providers/clod-headers': 'ru/docs/provider/clod-headers/',
 }
 
 const redirect = `(function(){var m=${JSON.stringify(moved)};var b=${JSON.stringify(basePath)};var p=location.pathname;if(p.indexOf(b)===0)p=p.slice(b.length);p=p.replace(/^\\/+|\\/+$/g,'');if(m[p])location.replace(b+'/'+m[p]+location.hash);})();`

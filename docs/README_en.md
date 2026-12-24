@@ -7,7 +7,7 @@
 </h1>
 
 <p align="center">
-  A client for Remnawave subscriptions on Windows, macOS and Linux.
+  LibreGate client for Windows, macOS and Linux.
   <br>
   The core is <a href="https://github.com/Mrvibecodic/clod-core">Clod Core</a>, a patched fork of Mihomo;
   stock <a href="https://github.com/MetaCubeX/mihomo">Mihomo</a> is built in as the spare core.
@@ -17,8 +17,6 @@
 
 <p align="center">
   Languages: <a href="../README.md">Русский</a> · <b>English</b>
-  ·
-  <a href="./REMNAWAVE.md">Docs</a>
   ·
   <a href="https://github.com/LibreGate/desktop-app/releases">Download</a>
   ·
@@ -88,53 +86,8 @@ Every build is on the [download page](https://github.com/LibreGate/desktop-app/r
 | macOS 11+ (Apple Silicon and Intel) | `.dmg` |
 | Linux x86_64 | `.deb` or `.rpm`. On systemd systems the package registers the TUN service right away |
 
-
-(Russian).
-
-## For providers
-
-**Required:** in the panel's Subscription response rules add a rule for `User-Agent` matching
-`^ClodClash` with the **MIHOMO** response format. Without it the panel sends its default answer
-and the client will not accept the subscription. Everything about the panel and the template is
-in [REMNAWAVE.md](./REMNAWAVE.md) (Russian).
-
-**`clod-*` headers** are our own response headers. The panel does not send them by itself: they
-go into `customResponseHeaders`. Each one applies only to its own subscription.
-
-| Header | Value | What it does | Platforms |
-| --- | --- | --- | --- |
-| `clod-portal-url` | an `https://` link | the "Account" button — the page where the plan is renewed | PC and Android |
-| `clod-bot-url` | an `https://`, `tg:` or `mailto:` link | the "Bot" button | PC and Android |
-| `clod-monitor-url` | an `https://` link | the "Status" button — server status page | PC and Android |
-| `clod-guide-url` | an `https://` link | the "Guide" button | PC and Android |
-| `clod-announce` | text | a permanent announcement; if `announce` came too, `clod-announce` is shown | PC and Android |
-| `clod-promo` | text | a promo banner the user can close | PC and Android |
-| `clod-promo-url` | an `https://` link | where a click on the promo leads | PC and Android |
-| `clod-lock-mode` | `true` / `lock` / `false` | locks the routing mode to `mode` from the template: `true` — while the panel keeps confirming it, `lock` — for good, `false` — no lock | PC and Android |
-| `clod-ping` | `A/B` in ms, e.g. `150/300` | ping colour bounds: green below `A`, yellow below `B`, red above. Without the header — `200/400` | PC and Android |
-| `clod-disable-ping` | `true` only | a tick or a cross instead of milliseconds | PC and Android |
-| `clod-show-0hosts` | `true` / `false` | show the panel's placeholder nodes as they are instead of the client's reason screen | PC and Android |
-| `clod-16-20-check` | `true` only | the 16–20 check: whether a download through a server is cut off on the user's network; the snowflake mark | PC and Android |
-| `clod-new-sub` | a bare domain, e.g. `sub2.example.com` | spare subscription address: the same address on this domain over `https`, used when the main one does not answer | PC and Android |
-| `clod-move-sub` | only `true` | together with `clod-new-sub`: move the subscription to the spare address for good | PC and Android |
-| `clod-connect-mode` | `tun` / `proxy` / `both` | what the connect button turns on. Without the header — the system proxy | PC only |
-| `clod-simple-mode` | `true` / `false` | simple or advanced view by default. Without the header — simple | PC only |
-| `clod-latency-style` | `bars` / `dot` / `number` | how the selected server's ping is drawn: bars, a dot or a number. Without the header — bars | PC only |
-| `clod-hide-badges` | `true` only | hide the servers' protocol, transport and security badges (`VLESS`, `gRPC`, `Reality`) and the `TFO`, `MPTCP`, `SMUX` marks; name, ping, description and the type of groups stay | PC and Android |
-| `clod-theme` | `accent=#RRGGBB; mode=light\|dark; background=https://…` | accent colour, light or dark theme and window background | PC only |
-
-Instead of `true` / `false` you can send `1` / `0`, `yes` / `no`, `on` / `off` (except
-`clod-disable-ping`, `clod-16-20-check`, `clod-hide-badges` and `clod-move-sub`). Send non-ASCII text as `base64:<base64 text>`. A value the client does not
-understand counts as a missing header.
-Every header in detail, plus the full list of standard ones, is in [HEADERS_en.md](./HEADERS_en.md).
-
 ## Documentation
 
-
-
-* [HEADERS_en.md](./HEADERS_en.md) — every subscription header: what the client sends and what it
-  understands.
-* [REMNAWAVE.md](./REMNAWAVE.md) (Russian) — setting up the panel and the MIHOMO template.
 * [BUILDING_en.md](./BUILDING_en.md) — building from source.
 * [RELEASING.md](./RELEASING.md) (Russian) — cutting a release.
 
