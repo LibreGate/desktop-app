@@ -7,7 +7,7 @@
 </h1>
 
 <p align="center">
-  Клиент для подписок Remnawave на Windows, macOS и Linux.
+  Клиент LibreGate для Windows, macOS и Linux.
   <br>
   Ядро — <a href="https://github.com/Mrvibecodic/clod-core">Clod Core</a>, форк Mihomo с патчами;
   запасным встроенным ядром идёт стоковый <a href="https://github.com/MetaCubeX/mihomo">Mihomo</a>.
@@ -17,8 +17,6 @@
 
 <p align="center">
   Languages: <b>Русский</b> · <a href="./docs/README_en.md">English</a>
-  ·
-  <a href="./docs/REMNAWAVE.md">Документация</a>
   ·
   <a href="https://github.com/LibreGate/desktop-app/releases">Скачать</a>
   ·
@@ -87,51 +85,8 @@
 | macOS 11+ (Apple Silicon и Intel) | `.dmg` |
 | Linux x86_64 | `.deb` или `.rpm`. На системах с systemd пакет сразу регистрирует службу для TUN |
 
-
-
-## Провайдерам
-
-**Обязательно:** в панели в Subscription response rules добавьте правило для `User-Agent`
-по регулярке `^ClodClash` с форматом ответа **MIHOMO**. Без него панель отдаст ответ по
-умолчанию, и клиент подписку не примет. Всё про панель и шаблон — в
-[docs/REMNAWAVE.md](./docs/REMNAWAVE.md).
-
-**Заголовки `clod-*`** — наши собственные заголовки ответа. Панель их сама не шлёт: их
-вписывают в `customResponseHeaders`. Каждый действует только в своей подписке.
-
-| Заголовок | Значение | Что делает | Где работает |
-| --- | --- | --- | --- |
-| `clod-portal-url` | ссылка `https://` | кнопка «Кабинет» — личный кабинет, где продлевают тариф | ПК и Android |
-| `clod-bot-url` | ссылка `https://`, `tg:` или `mailto:` | кнопка «Бот» | ПК и Android |
-| `clod-monitor-url` | ссылка `https://` | кнопка «Мониторинг» — состояние серверов | ПК и Android |
-| `clod-guide-url` | ссылка `https://` | кнопка «Инструкция» | ПК и Android |
-| `clod-announce` | текст | постоянное объявление; если пришёл и `announce`, показывается `clod-announce` | ПК и Android |
-| `clod-promo` | текст | промо-баннер, который можно закрыть | ПК и Android |
-| `clod-promo-url` | ссылка `https://` | куда ведёт нажатие на промо | ПК и Android |
-| `clod-lock-mode` | `true` / `lock` / `false` | запирает режим маршрутизации на `mode` из шаблона: `true` — пока панель это подтверждает, `lock` — навсегда, `false` — не запирать | ПК и Android |
-| `clod-ping` | `A/B` в мс, например `150/300` | границы цвета пинга: до `A` зелёный, до `B` жёлтый, дальше красный. Без заголовка — `200/400` | ПК и Android |
-| `clod-disable-ping` | только `true` | галочка или крестик вместо миллисекунд | ПК и Android |
-| `clod-show-0hosts` | `true` / `false` | показывать узлы-заглушки панели как есть вместо экрана клиента с причиной | ПК и Android |
-| `clod-16-20-check` | только `true` | проверка 16–20: обрывается ли скачивание через сервер в сети пользователя; значок-снежинка | ПК и Android |
-| `clod-new-sub` | только домен, например `sub2.example.com` | запасной адрес подписки: тот же адрес на этом домене по `https`, если основной не ответил | ПК и Android |
-| `clod-move-sub` | только `true` | вместе с `clod-new-sub`: перевести подписку на запасной адрес насовсем | ПК и Android |
-| `clod-connect-mode` | `tun` / `proxy` / `both` | что включает кнопка подключения. Без заголовка — системный прокси | только ПК |
-| `clod-simple-mode` | `true` / `false` | простой или расширенный вид по умолчанию. Без заголовка — простой | только ПК |
-| `clod-latency-style` | `bars` / `dot` / `number` | как рисовать пинг выбранного сервера: полоски, точка или число. Без заголовка — полоски | только ПК |
-| `clod-hide-badges` | только `true` | спрятать у серверов плашки протокола, транспорта и защиты (`VLESS`, `gRPC`, `Reality`) и пометки `TFO`, `MPTCP`, `SMUX`; имя, пинг, описание и тип групп остаются | ПК и Android |
-| `clod-theme` | `accent=#RRGGBB; mode=light\|dark; background=https://…` | акцентный цвет, светлая или тёмная тема и фон окна | только ПК |
-
-Вместо `true` / `false` подходят `1` / `0`, `yes` / `no`, `on` / `off` (кроме
-`clod-disable-ping`, `clod-16-20-check`, `clod-hide-badges` и `clod-move-sub`). Текст с кириллицей отдавайте как `base64:<текст в base64>`. Непонятое
-значение клиент считает отсутствием заголовка.
-Подробно о каждом заголовке и полный список стандартных — в [docs/HEADERS.md](./docs/HEADERS.md).
-
 ## Документация
 
-
-
-* [docs/HEADERS.md](./docs/HEADERS.md) — все заголовки подписки: что клиент шлёт и что понимает.
-* [docs/REMNAWAVE.md](./docs/REMNAWAVE.md) — настройка панели и шаблона MIHOMO.
 * [docs/BUILDING.md](./docs/BUILDING.md) — сборка из исходников.
 * [docs/RELEASING.md](./docs/RELEASING.md) — выпуск релиза.
 

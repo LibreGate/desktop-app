@@ -22,12 +22,12 @@ export const siteMeta = {
   ru: {
     title: 'Clod Clash — клиент для Windows, macOS и Linux',
     description:
-      'Клиент для подписок Remnawave на ядре Mihomo: вставьте ссылку на подписку и подключайтесь. Windows, macOS и Linux.',
+      'Клиент LibreGate на ядре Mihomo: вставьте ссылку на подписку и подключайтесь. Windows, macOS и Linux.',
   },
   en: {
     title: 'Clod Clash — a client for Windows, macOS and Linux',
     description:
-      'A Remnawave subscription client on the Mihomo core: paste your subscription link and connect. Windows, macOS and Linux.',
+      'LibreGate client on the Mihomo core: paste your subscription link and connect. Windows, macOS and Linux.',
   },
 } as const
 
