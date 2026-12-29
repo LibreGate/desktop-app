@@ -605,7 +605,11 @@ mod tests {
         .map(OsString::from);
         assert_eq!(
             super::without_links(args),
-            ["C:\\Program Files\\LibreGate Connect\\libregate-connect.exe", "--minimized"].map(OsString::from)
+            [
+                "C:\\Program Files\\LibreGate Connect\\libregate-connect.exe",
+                "--minimized"
+            ]
+            .map(OsString::from)
         );
     }
 

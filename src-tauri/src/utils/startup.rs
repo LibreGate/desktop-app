@@ -26,7 +26,10 @@ pub fn report_failure(error: &anyhow::Error) {
             let _ = writeln!(stderr, "[libregate-connect] diagnostic log: {}", path.display());
         }
         Err(log_error) => {
-            let _ = writeln!(stderr, "[libregate-connect] failed to write the startup log: {log_error:#}");
+            let _ = writeln!(
+                stderr,
+                "[libregate-connect] failed to write the startup log: {log_error:#}"
+            );
         }
     }
 }
