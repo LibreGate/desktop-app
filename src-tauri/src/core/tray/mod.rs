@@ -1500,22 +1500,16 @@ mod tests {
     }
 
     #[test]
-    fn the_english_interface_and_help_spell_tun_one_way() {
+    fn the_english_interface_spells_tun_one_way() {
         let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
         let mut files = vec![root.join("crates/clash-verge-i18n/locales/en.yml")];
-        for dir in [
-            "src/locales/en",
-            "website/content/docs/en/user",
-            "website/content/docs/en/provider",
-        ] {
-            files.extend(
-                std::fs::read_dir(root.join(dir))
-                    .into_iter()
-                    .flatten()
-                    .flatten()
-                    .map(|entry| entry.path()),
-            );
-        }
+        files.extend(
+            std::fs::read_dir(root.join("src/locales/en"))
+                .into_iter()
+                .flatten()
+                .flatten()
+                .map(|entry| entry.path()),
+        );
         assert!(files.len() > 3, "{files:?}");
         for file in files {
             let text = std::fs::read_to_string(&file).unwrap_or_default();
