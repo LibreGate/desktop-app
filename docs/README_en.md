@@ -18,7 +18,7 @@
 <p align="center">
   Languages: <a href="../README.md">Русский</a> · <b>English</b>
   ·
-  <a href="https://github.com/LibreGate/desktop-app/releases">Download</a>
+  <a href="https://github.com/LibreGate/releases/releases">Download</a>
   ·
   <a href="../PRIVACY_POLICY.md">Privacy</a>
 </p>
@@ -71,14 +71,14 @@ there: it lives in the advanced mode and the advanced settings.
   node loses to a stable one. Switched only by hand in Settings → Advanced settings → Clash Setting → "Clash
   Core"; each core updates from its own releases.
 * **Updates itself.** The "Pre-release builds" switch in Settings → General adds alpha and beta
-  versions; without it only stable releases arrive.
+  versions; without it only stable releases arrive. It is on by default in pre-release builds.
 * **Does not decide for the user.** The user's own settings beat the panel's hints; someone
   else's system proxy is left alone; an empty server group rejects traffic instead of letting it
   bypass the tunnel.
 
 ## Installation
 
-Every build is on the [download page](https://github.com/LibreGate/desktop-app/releases).
+Every build is on the [download page](https://github.com/LibreGate/releases/releases).
 
 | System | What to download |
 | --- | --- |
