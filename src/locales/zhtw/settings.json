@@ -142,6 +142,7 @@
           "clashCore": "Clash 內核",
           "openUwpTool": "UWP 工具",
           "updateGeoData": "更新 GeoData",
+          "flushDnsCache": "Clear the DNS cache",
           "tunnels": {
             "title": "流量隧道管理",
             "localAddr": "本地監聽位址",
@@ -228,7 +229,8 @@
           "advancedMode": "Advanced mode",
           "subNotifications": "Subscription notifications",
           "deviceIdentity": "Device identification",
-          "windowFitContent": "視窗自動符合內容"
+          "windowFitContent": "視窗自動符合內容",
+          "newYearDecor": "New Year decorations"
         },
         "options": {
           "sysproxy": "System proxy",
@@ -237,7 +239,8 @@
         "hints": {
           "subNotifications": "Warn about the subscription running out of traffic or time. Off silences these alerts regardless of the provider settings.",
           "deviceIdentity": "Sends a hashed device id (x-hwid) with every subscription request so the provider can enforce its device limit. The raw machine id never leaves the device. Turning it off may make the provider refuse the subscription.",
-          "windowFitContent": "視窗會依內容自動調整高度，避免內容被捲軸擋住。手動調整視窗大小後此功能會關閉，並保留你設定的大小。"
+          "windowFitContent": "視窗會依內容自動調整高度，避免內容被捲軸擋住。手動調整視窗大小後此功能會關閉，並保留你設定的大小。",
+          "newYearDecor": "From December 1 to January 31: tray icon, loading screen and home screen decorations"
         }
       },
       "advanced": {
@@ -369,6 +372,7 @@
     "clashCore": {
       "upgradeHint": "Each core updates from its own source: Mihomo from MetaCubeX, Clod Core from the clod-core releases. When the program folder is writable (usually macOS), the app downloads the core itself, checks its checksum and swaps the file, bringing the previous one back if the new core does not start. Otherwise the core updates through the service; without the service it updates together with the app.",
       "startCoreFirst": "Start the core first: only a running core can be updated.",
+      "serviceNeeded": "Here the core is updated through the background service of TUN mode. Without the service the core is updated together with the app.",
       "variants": {
         "release": "MetaCubeX, unpatched",
         "alpha": "Ours, with patches"
@@ -565,7 +569,7 @@
         "invalidRouteExcludeAddress": "請輸入有效的 CIDR 網段",
         "routeExcludeAddressHint": "僅支援 IPv4/IPv6 CIDR，例如 192.168.0.0/16 或 fd00::/8",
         "activeStack": "目前生效的堆疊: {{stack}}",
-        "subscriptionStackCapped": "服務商要求 {{stack}} 堆疊；在 Windows 上需要手動在防火牆放行核心，因此改用 gvisor。",
+        "subscriptionStackCapped": "服務商要求 {{stack}} 堆疊；在 Windows 上需要手動在防火牆放行核心，因此改用 {{used}}。",
         "windowsStackFirewall": "在 Windows 上，system 與 mixed 堆疊需要在防火牆中允許核心的入站連線，否則通道流量無法通行",
         "emptyFollowsSubscription": "An empty field follows the subscription, or the core's default when the subscription is silent (MTU 9000, name Meta, utunN on macOS)."
       },
@@ -726,7 +730,8 @@
         "upgradeNoAnswer": "The core did not answer within {{seconds}} s after the update. If it does not come back by itself, press Restart.",
         "changeSuccess": "內核切換成功",
         "changeFailed": "無法切換內核",
-        "geoDataUpdated": "核心已接受 GeoData 更新請求"
+        "geoDataUpdated": "核心已接受 GeoData 更新請求",
+        "dnsCacheFlushed": "DNS cache cleared"
       },
       "clashService": {
         "uninstallSuccess": "已成功解除安裝服務",

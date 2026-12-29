@@ -22,8 +22,13 @@ use clash_verge_signal;
 
 pub mod dns;
 pub mod manual_resize;
+#[cfg(any(target_os = "windows", test))]
+pub mod page_repair;
+pub mod page_watch;
 pub mod scheme;
 pub use scheme::resolve_scheme;
+#[cfg(target_os = "windows")]
+pub mod webview_runtime;
 pub mod window;
 pub mod window_script;
 
@@ -59,7 +64,7 @@ pub fn resolve_setup_async() {
         init_startup_script().await;
         let config_initialized = init_verge_config_before_window().await;
         init_launch_connect_state().await;
-        init_window().await;
+        let window = AsyncHandler::spawn(|| async { init_window().await });
         init_resources().await;
         if let Err(e) = init::init_dns_config().await {
             logging!(warn, Type::Setup, "DNS config initialization failed: {}", e);
@@ -112,15 +117,19 @@ pub fn resolve_setup_async() {
         });
 
         init_background_modules();
+        AsyncHandler::spawn(|| async { init_auto_launch_resync().await });
 
         let _ = futures::join!(
             core_init,
             init_tray(),
             init_timer(),
             init_hotkey(),
-            init_auto_lightweight_boot(),
+            // Лёгкому режиму нужно готовое окно.
+            async {
+                logging_error!(Type::Setup, window.await);
+                init_auto_lightweight_boot().await;
+            },
             init_auto_backup(),
-            init_auto_launch_resync(),
         );
 
         crate::core::traffic_estimate::init().await;
@@ -188,7 +197,7 @@ async fn init_auto_backup() {
 async fn init_auto_launch_resync() {
     let enabled = Config::verge().await.latest_arc().enable_auto_launch.unwrap_or(false);
     if enabled {
-        logging_error!(Type::Setup, crate::core::autostart::update_launch().await);
+        logging_error!(Type::Setup, crate::core::autostart::update_launch(false).await);
     }
 }
 

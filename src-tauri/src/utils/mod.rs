@@ -1,3 +1,4 @@
+pub mod ask;
 #[cfg(target_os = "macos")]
 pub mod connections_stream;
 pub mod dirs;
@@ -7,6 +8,7 @@ pub mod init;
 #[cfg(target_os = "linux")]
 pub mod linux;
 pub mod network;
+pub mod new_year;
 pub mod notification;
 pub mod public_url;
 pub mod redact;

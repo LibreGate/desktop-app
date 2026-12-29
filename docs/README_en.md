@@ -35,9 +35,9 @@ The technical side of Clash Verge Rev — rules, connections, logs, config edito
 there: it lives in the advanced mode and the advanced settings.
 
 <p align="center">
-  <img src="../website/public/screenshots/ru/home-simple.png" alt="Simple mode" width="260">
-  <img src="../website/public/screenshots/ru/servers.png" alt="Server selection" width="260">
-  <img src="../website/public/screenshots/ru/home-dark.png" alt="Dark theme" width="260">
+  <img src="./screenshots/home-simple.png" alt="Simple mode" width="260">
+  <img src="./screenshots/servers.png" alt="Server selection" width="260">
+  <img src="./screenshots/home-dark.png" alt="Dark theme" width="260">
 </p>
 
 ## Features

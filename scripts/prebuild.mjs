@@ -198,8 +198,8 @@ const CLOD_MAP = {
 const META_MAP = {
   'win32-x64': 'mihomo-windows-amd64-v2',
   'win32-arm64': 'mihomo-windows-arm64',
-  'darwin-x64': 'mihomo-darwin-amd64-v2-go122',
-  'darwin-arm64': 'mihomo-darwin-arm64-go122',
+  'darwin-x64': 'mihomo-darwin-amd64-v2',
+  'darwin-arm64': 'mihomo-darwin-arm64',
   'linux-x64': 'mihomo-linux-amd64-v2',
   'linux-arm64': 'mihomo-linux-arm64',
 }
@@ -530,7 +530,7 @@ const resolvePlugin = async () => {
 }
 
 // =======================
-// Other resource resolvers (service, mmdb, geosite, geoip, enableLoopback)
+// Other resource resolvers (service, mmdb, geosite, geoip, enableLoopback, WebView2)
 // =======================
 const SERVICE_URL_PREFIX =
   'https://github.com/Mrvibecodic/clod-service/releases/download'
@@ -664,6 +664,14 @@ const resolveEnableLoopback = () =>
     downloadURL: `https://github.com/Kuingsmile/uwp-tool/releases/download/latest/enableLoopback.exe`,
   })
 
+// Тот же загрузчик WebView2, что кладёт в установщик Tauri: приложение ставит им
+// недостающий WebView2 само. Подходит для любой архитектуры.
+const resolveWebView2Setup = () =>
+  resolveResource({
+    file: 'MicrosoftEdgeWebview2Setup.exe',
+    downloadURL: 'https://go.microsoft.com/fwlink/p/?LinkId=2124703',
+  })
+
 const resolveSetDnsScript = () =>
   resolveResource({
     file: 'set_dns.sh',
@@ -705,6 +713,12 @@ const tasks = [
   {
     name: 'enableLoopback',
     func: resolveEnableLoopback,
+    retry: 5,
+    winOnly: true,
+  },
+  {
+    name: 'webview2-setup',
+    func: resolveWebView2Setup,
     retry: 5,
     winOnly: true,
   },

@@ -4,7 +4,15 @@
       "title": "Rule sets"
     },
     "title": "Кагыйдәләр",
-    "loadFailed": "Could not read the core's rules"
+    "loadFailed": "Could not read the core's rules",
+    "actions": {
+      "myRules": "My rules"
+    },
+    "list": {
+      "own": "mine",
+      "ownHint": "Your rule — click to edit",
+      "setSize": "Rules in the set"
+    }
   },
   "feedback": {
     "notifications": {
@@ -27,13 +35,17 @@
           "noResolve": "Резолвсыз"
         },
         "actions": {
-          "add": "Кагыйдә өстәү"
+          "add": "Кагыйдә өстәү",
+          "saveEdit": "Save rule",
+          "cancelEdit": "Cancel editing"
         },
         "validation": {
           "conditionRequired": "Кагыйдә шарты кирәк",
           "invalidRule": "Яраксыз кагыйдә",
           "invalidPort": "A port, a range (8000-9000) or several separated by “/” (80/443)",
-          "duplicate": "Мондый кагыйдә сезнең кагыйдәләрдә бар инде"
+          "duplicate": "Мондый кагыйдә сезнең кагыйдәләрдә бар инде",
+          "subRuleTarget": "Pick a sub-rule from the subscription",
+          "noSubRules": "The subscription has no sub-rules"
         },
         "position": {
           "prepend": "Башына",
@@ -43,11 +55,14 @@
         },
         "example": "Мисал: {{example}}",
         "preview": "Өстәләчәк",
+        "previewEdit": "Will become",
         "previewValue": "кыйммәт",
         "policyGroups": {
           "groups": "Язылу төркемнәре",
           "builtin": "Эчке",
-          "group": "төркем"
+          "subRules": "Subscription sub-rules",
+          "group": "төркем",
+          "subRule": "sub-rule"
         }
       },
       "ruleGroups": {
@@ -156,7 +171,8 @@
         "actions": {
           "remove": "Алу",
           "delete": "Язылудан бетерү",
-          "restore": "Кайтару"
+          "restore": "Кайтару",
+          "edit": "Edit"
         }
       },
       "footer": {

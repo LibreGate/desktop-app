@@ -68,6 +68,13 @@ pub fn is_in_lightweight_mode() -> bool {
     get_state() == LightweightState::In
 }
 
+/// Окна нет намеренно: убрано в лёгкий режим или сейчас строится заново.
+/// Последнее закрытое окно в это время — не просьба завершить приложение.
+#[inline]
+pub fn is_the_window_away() -> bool {
+    get_state() != LightweightState::Normal
+}
+
 async fn refresh_lightweight_tray_state() {
     if let Err(err) = Tray::global().update_menu().await {
         logging!(
@@ -122,10 +129,13 @@ pub async fn entry_lightweight_mode() -> bool {
 }
 
 /// Открыть окно: выйти из лёгкого режима, а если в нём не были — показать.
+/// Меню трея — после окна: его сборка ждёт ответа ядра.
 pub async fn wake_or_show() {
-    if !exit_lightweight_mode().await {
-        WindowManager::show_main_window().await;
+    if is_in_lightweight_mode() && exit_lightweight_mode().await {
+        return;
     }
+    WindowManager::show_main_window().await;
+    refresh_lightweight_tray_state().await;
 }
 
 pub async fn exit_lightweight_mode() -> bool {
@@ -140,6 +150,15 @@ pub async fn exit_lightweight_mode() -> bool {
     }
     record_state_and_log(LightweightState::Exiting);
     WindowManager::show_main_window().await;
+    listen_to_the_new_window().await;
+    cancel_light_weight_timer();
+    record_state_and_log(LightweightState::Normal);
+    refresh_lightweight_tray_state().await;
+    true
+}
+
+/// Слушатели автоматического лёгкого режима живут у окна и с ним пропадают.
+pub async fn listen_to_the_new_window() {
     let enable_auto_light_weight_mode = Config::verge()
         .await
         .data_arc()
@@ -149,9 +168,20 @@ pub async fn exit_lightweight_mode() -> bool {
         setup_window_close_listener();
         setup_webview_focus_listener();
     }
-    cancel_light_weight_timer();
-    record_state_and_log(LightweightState::Normal);
-    refresh_lightweight_tray_state().await;
+}
+
+/// Убрать окно, в каком бы состоянии режим ни застали: окно бывает и в самом
+/// лёгком режиме, если его строили, когда режим включали. `false` — окно как раз
+/// открывают, и оно не тронуто.
+#[cfg(target_os = "windows")]
+pub async fn put_the_window_away() -> bool {
+    if entry_lightweight_mode().await {
+        return true;
+    }
+    if !is_in_lightweight_mode() {
+        return false;
+    }
+    WindowManager::destroy_main_window();
     true
 }
 

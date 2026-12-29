@@ -1,7 +1,12 @@
 use crate::enhance::Sources;
 use crate::{
     config::{Config, IVerge},
-    core::{CoreManager, autostart, handle, hotkey, logger::Logger, manager::Delivery, sysopt, tray},
+    core::{
+        CoreManager, autostart, handle, hotkey,
+        logger::Logger,
+        manager::{Delivery, IfUnchanged},
+        sysopt, tray,
+    },
     module::{auto_backup::AutoBackupManager, lightweight},
 };
 use anyhow::Result;
@@ -49,7 +54,7 @@ pub async fn patch_clash(patch: &Mapping) -> Result<()> {
     // Перезапуск ради адреса, секрета или CORS контроллера решает доставка —
     // по собранному конфигу, в своей очереди.
     let delivered = CoreManager::global()
-        .update_config_committing(sources, Delivery::Reload, async || {
+        .update_config_committing(sources, IfUnchanged::Skip, Delivery::Reload, async || {
             clash.replace_shared(std::sync::Arc::clone(&candidate));
             if word_on_sharing.is_some() {
                 verge.apply();
@@ -198,6 +203,7 @@ fn determine_update_flags(patch: &IVerge) -> UpdateFlags {
         || tun_tray_icon.is_some()
         || tray_icon.is_some()
         || enable_tray_speed.is_some()
+        || patch.enable_new_year_decor.is_some()
     {
         update_flags.insert(UpdateFlags::SYSTRAY_ICON);
     }
@@ -240,7 +246,7 @@ async fn hand_the_settings_to_the_core(delivery: Delivery) -> Result<()> {
     let verge = Config::verge().await;
     let sources = Sources::default().with_verge(verge.latest_arc());
     CoreManager::global()
-        .update_config_committing(sources, delivery, async || {
+        .update_config_committing(sources, IfUnchanged::Deliver, delivery, async || {
             verge.apply();
             Ok(())
         })
@@ -282,7 +288,11 @@ const fn the_way_to_connect_after_a_refusal(
 }
 
 #[allow(clippy::cognitive_complexity)]
-async fn process_terminated_flags(update_flags: UpdateFlags, patch: &IVerge) -> Result<()> {
+async fn process_terminated_flags(
+    update_flags: UpdateFlags,
+    patch: &IVerge,
+    autostart_switched_on: bool,
+) -> Result<()> {
     #[cfg(target_os = "macos")]
     if patch.enable_dns_override == Some(false) {
         // clod:dns-applied — выключение тумблера пересборки конфига не вызывает,
@@ -321,7 +331,7 @@ async fn process_terminated_flags(update_flags: UpdateFlags, patch: &IVerge) -> 
         handle::Handle::refresh_verge();
     }
     if update_flags.contains(UpdateFlags::LAUNCH) {
-        autostart::update_launch().await?;
+        autostart::update_launch(autostart_switched_on).await?;
     }
     if update_flags.contains(UpdateFlags::LANGUAGE)
         && let Some(language) = &patch.language
@@ -449,6 +459,12 @@ pub async fn patch_verge(patch: &IVerge, not_save_file: bool) -> Result<()> {
     patch_verge_locked(patch, not_save_file).await
 }
 
+/// Включение — переход из выключенного: возврат копии и повтор того же значения
+/// включением не считаются.
+const fn switches_autostart_on(before: Option<bool>, patched: Option<bool>) -> bool {
+    matches!(patched, Some(true)) && !matches!(before, Some(true))
+}
+
 /// Тело `patch_verge` для того, кто уже держит его замок.
 pub(crate) async fn patch_verge_locked(patch: &IVerge, not_save_file: bool) -> Result<()> {
     let verge = Config::verge().await;
@@ -492,7 +508,8 @@ pub(crate) async fn patch_verge_locked(patch: &IVerge, not_save_file: bool) -> R
         false
     };
 
-    let flags_result = process_terminated_flags(update_flags, patch).await;
+    let autostart_switched_on = switches_autostart_on(before.enable_auto_launch, patch.enable_auto_launch);
+    let flags_result = process_terminated_flags(update_flags, patch, autostart_switched_on).await;
     if let Err(err) = flags_result {
         if !core_accepted {
             verge.discard();
@@ -571,6 +588,25 @@ pub async fn fetch_verge_config() -> Result<SharedDraft<IVerge>> {
 #[cfg(test)]
 mod tests {
     use super::{SysProxyStep, how_to_serve_the_sys_proxy_flag, the_way_to_connect_after_a_refusal};
+
+    /// Возврат резервной копии и повтор включённого автозапуска не снимают его
+    /// отключение в Диспетчере задач — это делает только включение человеком.
+    #[test]
+    fn only_turning_autostart_on_counts_as_switching_it_on() {
+        use super::switches_autostart_on;
+        assert!(switches_autostart_on(Some(false), Some(true)));
+        assert!(switches_autostart_on(None, Some(true)));
+        for (before, patched) in [
+            (Some(true), Some(true)),
+            (Some(true), Some(false)),
+            (Some(false), Some(false)),
+            (None, None),
+            (Some(false), None),
+            (Some(true), None),
+        ] {
+            assert!(!switches_autostart_on(before, patched), "{before:?} -> {patched:?}");
+        }
+    }
 
     #[test]
     fn without_a_core_nothing_puts_the_proxy_into_the_system() {
@@ -673,6 +709,21 @@ mod tests {
         ] {
             assert!(
                 super::determine_update_flags(&patch).contains(super::UpdateFlags::GROUP_SYS_TRAY),
+                "{patch:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn the_new_year_switch_redraws_the_tray_icon() {
+        use crate::config::IVerge;
+        for enabled in [true, false] {
+            let patch = IVerge {
+                enable_new_year_decor: Some(enabled),
+                ..IVerge::default()
+            };
+            assert!(
+                super::determine_update_flags(&patch).contains(super::UpdateFlags::SYSTRAY_ICON),
                 "{patch:?}"
             );
         }

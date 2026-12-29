@@ -142,6 +142,7 @@
           "clashCore": "Clash 코어",
           "openUwpTool": "UWP 도구 열기",
           "updateGeoData": "GeoData 업데이트",
+          "flushDnsCache": "Clear the DNS cache",
           "tunnels": {
             "title": "터널 관리",
             "localAddr": "로컬 수신 주소",
@@ -228,7 +229,8 @@
           "advancedMode": "Advanced mode",
           "subNotifications": "Subscription notifications",
           "deviceIdentity": "Device identification",
-          "windowFitContent": "창을 내용에 맞추기"
+          "windowFitContent": "창을 내용에 맞추기",
+          "newYearDecor": "New Year decorations"
         },
         "options": {
           "sysproxy": "System proxy",
@@ -237,7 +239,8 @@
         "hints": {
           "subNotifications": "Warn about the subscription running out of traffic or time. Off silences these alerts regardless of the provider settings.",
           "deviceIdentity": "Sends a hashed device id (x-hwid) with every subscription request so the provider can enforce its device limit. The raw machine id never leaves the device. Turning it off may make the provider refuse the subscription.",
-          "windowFitContent": "내용 높이에 맞춰 창 크기를 조절해 스크롤 뒤에 가려지는 부분이 없도록 합니다. 창 크기를 직접 조절하면 이 기능이 꺼지고 지정한 크기가 유지됩니다."
+          "windowFitContent": "내용 높이에 맞춰 창 크기를 조절해 스크롤 뒤에 가려지는 부분이 없도록 합니다. 창 크기를 직접 조절하면 이 기능이 꺼지고 지정한 크기가 유지됩니다.",
+          "newYearDecor": "From December 1 to January 31: tray icon, loading screen and home screen decorations"
         }
       },
       "advanced": {
@@ -369,6 +372,7 @@
     "clashCore": {
       "upgradeHint": "Each core updates from its own source: Mihomo from MetaCubeX, Clod Core from the clod-core releases. When the program folder is writable (usually macOS), the app downloads the core itself, checks its checksum and swaps the file, bringing the previous one back if the new core does not start. Otherwise the core updates through the service; without the service it updates together with the app.",
       "startCoreFirst": "Start the core first: only a running core can be updated.",
+      "serviceNeeded": "Here the core is updated through the background service of TUN mode. Without the service the core is updated together with the app.",
       "variants": {
         "release": "MetaCubeX, unpatched",
         "alpha": "Ours, with patches"
@@ -565,7 +569,7 @@
         "invalidRouteExcludeAddress": "유효한 CIDR 대역을 입력하세요",
         "routeExcludeAddressHint": "IPv4/IPv6 CIDR만 지원합니다. 예: 192.168.0.0/16 또는 fd00::/8",
         "activeStack": "적용된 스택: {{stack}}",
-        "subscriptionStackCapped": "제공자가 {{stack}} 스택을 요청했지만, Windows에서는 방화벽에서 코어를 수동으로 허용해야 하므로 gvisor를 사용합니다.",
+        "subscriptionStackCapped": "제공자가 {{stack}} 스택을 요청했지만, Windows에서는 방화벽에서 코어를 수동으로 허용해야 하므로 {{used}}를 사용합니다.",
         "windowsStackFirewall": "Windows에서 system 및 mixed 스택은 방화벽에서 코어의 인바운드 연결을 허용해야 합니다. 허용하지 않으면 터널 트래픽이 흐르지 않습니다",
         "emptyFollowsSubscription": "An empty field follows the subscription, or the core's default when the subscription is silent (MTU 9000, name Meta, utunN on macOS)."
       },
@@ -726,7 +730,8 @@
         "upgradeNoAnswer": "The core did not answer within {{seconds}} s after the update. If it does not come back by itself, press Restart.",
         "changeSuccess": "코어 변경 성공",
         "changeFailed": "코어 변경 실패",
-        "geoDataUpdated": "코어가 GeoData 업데이트 요청을 접수했습니다"
+        "geoDataUpdated": "코어가 GeoData 업데이트 요청을 접수했습니다",
+        "dnsCacheFlushed": "DNS cache cleared"
       },
       "clashService": {
         "uninstallSuccess": "서비스가 제거되었습니다",

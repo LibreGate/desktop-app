@@ -38,8 +38,15 @@ export const CARD_VALUE = {
   fontVariantNumeric: 'tabular-nums',
 } as const
 
+export const SURFACE = {
+  bgcolor: (theme: Theme) =>
+    `var(--clod-surface, ${theme.palette.background.paper})`,
+  backdropFilter: 'var(--clod-surface-blur, none)',
+  WebkitBackdropFilter: 'var(--clod-surface-blur, none)',
+} as const
+
 export const CARD_SURFACE = {
-  bgcolor: 'background.paper',
+  ...SURFACE,
   borderRadius: SHAPE.surface,
   border: '1px solid var(--card-line)',
   boxShadow: 'var(--card-shadow)',

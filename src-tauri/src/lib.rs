@@ -165,6 +165,7 @@ mod app_init {
             cmd::take_pending_notices,
             cmd::take_unseen_device_refusals,
             cmd::stop_listening_notices,
+            cmd::page_is_up,
             cmd::entry_lightweight_mode,
             cmd::uninstall_service,
             cmd::is_service_available,
@@ -259,6 +260,9 @@ pub fn run() {
     utils::linux::workarounds::apply_nvidia_dmabuf_renderer_workaround();
     #[cfg(target_os = "linux")]
     utils::linux::workarounds::apply_wayland_webkit_fix();
+
+    #[cfg(target_os = "windows")]
+    resolve::webview_runtime::look_at_start();
 
     let builder = app_init::setup_plugins(tauri::Builder::default())
         .setup(|app| {
@@ -472,7 +476,7 @@ pub fn run() {
             logging!(info, Type::System, "Application exited");
         }),
         tauri::RunEvent::ExitRequested { api, code, .. } => {
-            if module::lightweight::is_in_lightweight_mode() && !handle::Handle::global().is_exiting() {
+            if module::lightweight::is_the_window_away() && !handle::Handle::global().is_exiting() {
                 api.prevent_exit();
             } else if code.is_none() {
                 api.prevent_exit();
