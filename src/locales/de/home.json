@@ -145,6 +145,10 @@
       "showFull": "Vollständig anzeigen",
       "promoTitle": "Aktion",
       "announceTitle": "Mitteilung"
+    },
+    "balance": {
+      "title": "Guthaben",
+      "topUp": "Aufladen"
     }
   },
   "pages": {

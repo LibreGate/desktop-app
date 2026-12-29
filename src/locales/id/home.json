@@ -145,6 +145,10 @@
       "showFull": "Tampilkan selengkapnya",
       "promoTitle": "Promo",
       "announceTitle": "Pengumuman"
+    },
+    "balance": {
+      "title": "Saldo",
+      "topUp": "Isi saldo"
     }
   },
   "pages": {

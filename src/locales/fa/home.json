@@ -145,6 +145,10 @@
       "showFull": "نمایش کامل",
       "promoTitle": "پیشنهاد ویژه",
       "announceTitle": "اطلاعیه"
+    },
+    "balance": {
+      "title": "موجودی",
+      "topUp": "افزایش موجودی"
     }
   },
   "pages": {

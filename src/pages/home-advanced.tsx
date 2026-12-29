@@ -14,6 +14,7 @@ import { type ReactNode, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 
+import { BalanceCard } from '@/components/home/balance-card'
 import { ConnectButton } from '@/components/home/connect-button'
 import { CoreStatus } from '@/components/home/core-status'
 import { ModeStatus } from '@/components/home/mode-status'
@@ -256,6 +257,8 @@ const HomeAdvancedPage = () => {
           <ProviderBanners profile={current} onChanged={mutateProfiles} />
 
           <SubscriptionCard profile={current} />
+
+          <BalanceCard profile={current} />
 
           <NetCard />
 

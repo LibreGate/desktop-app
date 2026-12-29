@@ -145,6 +145,10 @@
       "showFull": "Show in full",
       "promoTitle": "Offer",
       "announceTitle": "Announcement"
+    },
+    "balance": {
+      "title": "Balance",
+      "topUp": "Top up"
     }
   },
   "pages": {

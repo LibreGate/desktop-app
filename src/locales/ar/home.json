@@ -145,6 +145,10 @@
       "showFull": "عرض النص كاملاً",
       "promoTitle": "عرض ترويجي",
       "announceTitle": "إعلان"
+    },
+    "balance": {
+      "title": "الرصيد",
+      "topUp": "شحن الرصيد"
     }
   },
   "pages": {

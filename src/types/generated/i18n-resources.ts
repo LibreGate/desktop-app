@@ -80,6 +80,10 @@ export interface TranslationResources {
     }
     home: {
       components: {
+        balance: {
+          title: string
+          topUp: string
+        }
         banners: {
           announceTitle: string
           promoTitle: string

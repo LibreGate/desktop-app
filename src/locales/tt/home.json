@@ -145,6 +145,10 @@
       "showFull": "Тулысынча күрсәтү",
       "promoTitle": "Акция",
       "announceTitle": "Белдерү"
+    },
+    "balance": {
+      "title": "Баланс",
+      "topUp": "Тулыландыру"
     }
   },
   "pages": {

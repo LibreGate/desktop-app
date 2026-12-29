@@ -145,6 +145,10 @@
       "showFull": "Показать полностью",
       "promoTitle": "Акция",
       "announceTitle": "Объявление"
+    },
+    "balance": {
+      "title": "Баланс",
+      "topUp": "Пополнить"
     }
   },
   "pages": {

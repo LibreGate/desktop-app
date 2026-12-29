@@ -145,6 +145,10 @@
       "showFull": "전체 보기",
       "promoTitle": "프로모션",
       "announceTitle": "공지"
+    },
+    "balance": {
+      "title": "잔액",
+      "topUp": "충전"
     }
   },
   "pages": {

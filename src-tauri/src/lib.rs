@@ -228,6 +228,7 @@ mod app_init {
             cmd::account_login,
             cmd::account_telegram_start,
             cmd::account_telegram_poll,
+            cmd::account_balance,
             cmd::set_secure_channel,
             cmd::reorder_profile,
             cmd::update_profile,
