@@ -3,8 +3,6 @@ name: Clippy Lint
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - 'website/**'
   pull_request:
   workflow_dispatch:
 env:
