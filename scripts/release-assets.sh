@@ -5,12 +5,12 @@
 # постоянные ссылки /releases/latest/download/<файл>.
 #
 # Вызов: release-assets.sh check|unversion <id релиза>
-# Окружение: GH_TOKEN, GITHUB_REPOSITORY. Запускать из корня репозитория.
+# Окружение: GH_TOKEN, RELEASES_REPO. Запускать из корня репозитория.
 set -euo pipefail
 
 COMMAND="$1"
 RELEASE_ID="$2"
-REPO="$GITHUB_REPOSITORY"
+REPO="$RELEASES_REPO"
 
 # Версию ищем по форме имени, а не по строке версии: в имени rpm сборщик может
 # записать версию с дефисом иначе (rpm не допускает «-» в version).
@@ -37,7 +37,8 @@ check() {
   for file in latest.json \
     LibreGate.Connect_x64-setup.exe LibreGate.Connect_x64_portable.zip \
     LibreGate.Connect_aarch64.dmg LibreGate.Connect_x64.dmg \
-    LibreGate.Connect_amd64.deb LibreGate.Connect-x86_64.rpm; do
+    LibreGate.Connect_amd64.deb LibreGate.Connect-x86_64.rpm \
+    LibreGate.Connect_source.tar.gz; do
     if ! grep -qxF -- "$file" <<< "$names"; then
       echo "::error::Release $RELEASE_ID has no $file — сборка не закончилась?"
       missing=1

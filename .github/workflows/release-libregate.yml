@@ -3,12 +3,14 @@ name: Release LibreGate Connect
 on:
   push:
     tags:
-      - 'libregate-v*'
+      - 'v*'
 
 permissions:
-  contents: write
+  contents: read
 
 env:
+  # Installers and update manifests live in a public repository: this one is private.
+  RELEASES_REPO: LibreGate/releases
   CARGO_INCREMENTAL: 0
   RUST_BACKTRACE: short
   HUSKY: 0
@@ -41,7 +43,7 @@ jobs:
           failed=0
           for file in package.json src-tauri/tauri.conf.json src-tauri/Cargo.toml Cargo.lock; do
             echo "tag: $TAG_REF, $file: ${VERSIONS[$file]}"
-            if [[ "$TAG_REF" != "libregate-v${VERSIONS[$file]}" ]]; then
+            if [[ "$TAG_REF" != "v${VERSIONS[$file]}" ]]; then
               echo "::error::Tag $TAG_REF does not match the version in $file (${VERSIONS[$file]:-not found})"
               failed=1
             fi
@@ -51,6 +53,7 @@ jobs:
   prepare_release:
     name: Prepare draft release
     needs: [check_version]
+    environment: release
     runs-on: ubuntu-latest
     outputs:
       release_id: ${{ steps.ensure.outputs.release_id }}
@@ -58,25 +61,25 @@ jobs:
       - name: Find or create the draft
         id: ensure
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
         run: |
           TAG="${GITHUB_REF_NAME}"
           PRERELEASE=false
-          case "${TAG#libregate-v}" in *-*) PRERELEASE=true ;; esac
-          existing=$(gh api "repos/${{ github.repository }}/releases?per_page=100" \
+          case "${TAG#v}" in *-*) PRERELEASE=true ;; esac
+          existing=$(gh api "repos/$RELEASES_REPO/releases?per_page=100" \
             --jq ".[] | select(.tag_name==\"$TAG\") | \"\(.id) \(.draft)\"" | head -1)
           if [ -n "$existing" ]; then
             old_id="${existing% *}"
             is_draft="${existing#* }"
             if [ "$is_draft" = "true" ]; then
-              gh api -X DELETE "repos/${{ github.repository }}/releases/$old_id"
+              gh api -X DELETE "repos/$RELEASES_REPO/releases/$old_id"
               echo "dropped stale draft $old_id"
             else
               echo "::error::Release $TAG is already published — bump the version or delete the release first"
               exit 1
             fi
           fi
-          id=$(gh api -X POST "repos/${{ github.repository }}/releases" \
+          id=$(gh api -X POST "repos/$RELEASES_REPO/releases" \
             -f tag_name="$TAG" \
             -f name="LibreGate Connect $TAG" \
             -f body="Черновик — наполняется сборкой." \
@@ -176,10 +179,12 @@ jobs:
         uses: tauri-apps/tauri-action@v1.0.0
         env:
           NODE_OPTIONS: '--max_old_space_size=4096'
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.RELEASES_TOKEN }}
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.LIBREGATE_UPDATER_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.LIBREGATE_UPDATER_KEY_PASSWORD }}
         with:
+          owner: LibreGate
+          repo: releases
           releaseId: ${{ needs.prepare_release.outputs.release_id }}
           tagName: ${{ github.ref_name }}
           updaterJsonPreferNsis: true
@@ -199,7 +204,7 @@ jobs:
         if: matrix.os == 'windows-latest'
         shell: bash
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
         run: |
           shopt -s nullglob
           files=(LibreGate.Connect_*_portable.zip)
@@ -208,16 +213,16 @@ jobs:
             exit 1
           fi
           for f in "${files[@]}"; do
-            dup=$(gh api "repos/${{ github.repository }}/releases/${{ needs.prepare_release.outputs.release_id }}/assets" \
+            dup=$(gh api "repos/$RELEASES_REPO/releases/${{ needs.prepare_release.outputs.release_id }}/assets" \
               --jq ".[] | select(.name==\"$f\") | .id")
             for id in $dup; do
-              gh api -X DELETE "repos/${{ github.repository }}/releases/assets/$id"
+              gh api -X DELETE "repos/$RELEASES_REPO/releases/assets/$id"
               echo "removed previous $f ($id)"
             done
             gh api -X POST \
               -H "Content-Type: application/zip" \
               --input "$f" \
-              "https://uploads.github.com/repos/${{ github.repository }}/releases/${{ needs.prepare_release.outputs.release_id }}/assets?name=$f" \
+              "https://uploads.github.com/repos/$RELEASES_REPO/releases/${{ needs.prepare_release.outputs.release_id }}/assets?name=$f" \
               --jq .state
             echo "uploaded $f"
           done
@@ -248,21 +253,31 @@ jobs:
   publish_release:
     name: Publish the release and roll the updater tag
     needs: [prepare_release, release, ci_green]
+    environment: release
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
 
+      # GPL-3.0: whoever gets the builds must be able to get their source, and this repository is private.
+      - name: Upload the source archive
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+        run: |
+          name="LibreGate.Connect_${GITHUB_REF_NAME#v}_source"
+          git archive --format=tar.gz --prefix="$name/" -o "$name.tar.gz" "$GITHUB_SHA"
+          gh release upload "$GITHUB_REF_NAME" "$name.tar.gz" --repo "$RELEASES_REPO" --clobber
+
       - name: Publish the draft as a release
         id: publish
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
         run: |
           RELEASE_TAG="${GITHUB_REF_NAME}"
           RELEASE_ID="${{ needs.prepare_release.outputs.release_id }}"
           echo "release tag: $RELEASE_TAG (id=$RELEASE_ID)"
 
-          VERSION="${RELEASE_TAG#libregate-v}"
+          VERSION="${RELEASE_TAG#v}"
           bash scripts/release-assets.sh check "$RELEASE_ID"
 
           PRERELEASE=false
@@ -278,16 +293,16 @@ jobs:
             NOTES=$(git tag -l --format='%(contents)' "$RELEASE_TAG")
           fi
           if [ -n "$NOTES" ]; then
-            gh api -X PATCH "repos/${{ github.repository }}/releases/$RELEASE_ID" \
+            gh api -X PATCH "repos/$RELEASES_REPO/releases/$RELEASE_ID" \
               -F draft=false -F prerelease="$PRERELEASE" -f body="$NOTES" --jq .html_url
           else
-            gh api -X PATCH "repos/${{ github.repository }}/releases/$RELEASE_ID" \
+            gh api -X PATCH "repos/$RELEASES_REPO/releases/$RELEASE_ID" \
               -F draft=false -F prerelease="$PRERELEASE" --jq .html_url
           fi
 
       - name: Roll latest.json into the updater release
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
         run: |
           bash scripts/roll-update-manifest.sh \
-            "${{ needs.prepare_release.outputs.release_id }}" "${GITHUB_REF_NAME#libregate-v}"
+            "${{ needs.prepare_release.outputs.release_id }}" "${GITHUB_REF_NAME#v}"

@@ -1,6 +1,6 @@
 [package]
 name = "clash-verge"
-version = "1.0.0"
+version = "1.0.0-beta.1"
 description = "LibreGate Connect"
 authors = ["Mrvibecodic"]
 license = "GPL-3.0-only"

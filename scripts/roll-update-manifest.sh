@@ -4,12 +4,12 @@
 # Манифест канала, где уже лежит версия новее, не трогается.
 #
 # Вызов: roll-update-manifest.sh <id релиза> <версия>
-# Окружение: GH_TOKEN, GITHUB_REPOSITORY. Запускать из корня репозитория.
+# Окружение: GH_TOKEN, RELEASES_REPO. Запускать из корня репозитория.
 set -euo pipefail
 
 RELEASE_ID="$1"
 VERSION="${2#v}"
-REPO="$GITHUB_REPOSITORY"
+REPO="$RELEASES_REPO"
 
 # Истина, когда версия $1 старше версии $2.
 older_than() {
