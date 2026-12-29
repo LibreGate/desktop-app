@@ -145,6 +145,10 @@
       "showFull": "Mostrar completo",
       "promoTitle": "Promoción",
       "announceTitle": "Aviso"
+    },
+    "balance": {
+      "title": "Saldo",
+      "topUp": "Recargar"
     }
   },
   "pages": {

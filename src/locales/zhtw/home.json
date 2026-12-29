@@ -145,6 +145,10 @@
       "showFull": "查看全文",
       "promoTitle": "活動",
       "announceTitle": "公告"
+    },
+    "balance": {
+      "title": "餘額",
+      "topUp": "儲值"
     }
   },
   "pages": {

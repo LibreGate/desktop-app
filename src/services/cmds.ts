@@ -103,6 +103,11 @@ export async function accountTelegramPoll(token: string, pollSecret: string) {
   return invoke<AccountSignIn>('account_telegram_poll', { token, pollSecret })
 }
 
+/** Kopeks; `null` — the server does not know this subscription. */
+export async function accountBalance(uid: string) {
+  return invoke<number | null>('account_balance', { uid })
+}
+
 /** clod:chan — включить (с пробой) или выключить защищённый канал подписки. */
 export async function setSecureChannel(index: string, on: boolean) {
   return invoke<void>('set_secure_channel', { index, on })

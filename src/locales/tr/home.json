@@ -145,6 +145,10 @@
       "showFull": "Tamamını göster",
       "promoTitle": "Kampanya",
       "announceTitle": "Duyuru"
+    },
+    "balance": {
+      "title": "Bakiye",
+      "topUp": "Bakiye yükle"
     }
   },
   "pages": {

@@ -145,6 +145,10 @@
       "showFull": "全文を表示",
       "promoTitle": "キャンペーン",
       "announceTitle": "お知らせ"
+    },
+    "balance": {
+      "title": "残高",
+      "topUp": "チャージ"
     }
   },
   "pages": {

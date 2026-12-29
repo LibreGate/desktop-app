@@ -16,6 +16,7 @@ import { useNavigate } from 'react-router'
 
 import libregateLogo from '@/assets/image/libregate-logo.png'
 import { AccountLogin } from '@/components/account/account-login'
+import { BalanceCard } from '@/components/home/balance-card'
 import { CONNECT_RING, ConnectButton } from '@/components/home/connect-button'
 import { CoreStatus } from '@/components/home/core-status'
 import { FirewallStatus } from '@/components/home/firewall-status'
@@ -242,6 +243,8 @@ const HomeSimplePage = () => {
         <ServerSelect open={serverOpen} onClose={() => setServerOpen(false)} />
 
         <SubscriptionCard profile={current} />
+
+        <BalanceCard profile={current} />
 
         {current.portal_url && (
           <Button

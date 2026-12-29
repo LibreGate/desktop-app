@@ -1,8 +1,8 @@
 //! One-time sign-in to a LibreGate account: read the subscription links and
 //! revoke the session right away. Neither the password nor the tokens are
-//! stored or logged.
+//! stored or logged. The balance is asked by subscription, without signing in.
 
-use crate::constants::branding::ACCOUNT_API;
+use crate::constants::branding::{ACCOUNT_API, SERVICE_DOMAIN};
 use crate::utils::network::{HttpResponse, NetworkManager, ProxyType};
 use clash_verge_logging::{Type, logging};
 use parking_lot::Mutex;
@@ -103,6 +103,11 @@ struct DeepLink {
     poll_secret: String,
     bot_username: String,
     expires_in: u64,
+}
+
+#[derive(Deserialize)]
+struct Balance {
+    balance_kopeks: i64,
 }
 
 struct Answer {
@@ -271,6 +276,17 @@ impl Api {
             _ => SignIn::Failed { fault: Fault::Refused },
         }
     }
+
+    async fn balance(&mut self, short_uuid: &str) -> Result<Option<i64>, Fault> {
+        let answer = self
+            .post("/balance/by-subscription", &json!({ "short_uuid": short_uuid }))
+            .await?;
+        match answer.status {
+            StatusCode::NOT_FOUND => Ok(None),
+            status if status.is_success() => Ok(Some(answer.read::<Balance>()?.balance_kopeks)),
+            status => Err(fault_of(status)),
+        }
+    }
 }
 
 async fn request(
@@ -334,6 +350,30 @@ fn is_link_word(word: &str) -> bool {
         && word
             .bytes()
             .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'_' | b'-'))
+}
+
+/// The identifier in a link of our service. Links of other providers give none:
+/// nothing about them may reach our server.
+fn short_uuid(link: &str) -> Option<String> {
+    let link = reqwest::Url::parse(link).ok()?;
+    let host = link.host_str()?;
+    let ours = host
+        .strip_suffix(SERVICE_DOMAIN)
+        .is_some_and(|rest| rest.is_empty() || rest.ends_with('.'));
+    if link.scheme() != "https" || !ours {
+        return None;
+    }
+    let word = link.path_segments()?.rfind(|part| !part.is_empty())?;
+    is_link_word(word).then(|| word.to_owned())
+}
+
+/// Balance in kopeks of the account that owns the subscription; `None` when the
+/// server does not know the subscription or it is not ours.
+pub async fn balance(link: &str) -> Result<Option<i64>, Fault> {
+    let Some(short_uuid) = short_uuid(link) else {
+        return Ok(None);
+    };
+    Api::new().await.balance(&short_uuid).await
 }
 
 pub async fn login(email: &str, password: &str) -> SignIn {
@@ -554,6 +594,47 @@ mod tests {
             withheld: false,
         };
         assert_eq!(api.telegram_poll("t", "s").await, empty);
+    }
+
+    #[test]
+    fn only_links_of_our_service_give_an_identifier() {
+        for (link, expected) in [
+            ("https://start.libregate.xyz/Ab3_dE-9", Some("Ab3_dE-9")),
+            ("https://libregate.xyz/sub/Ab3_dE-9/?x=1#y", Some("Ab3_dE-9")),
+            ("http://start.libregate.xyz/Ab3_dE-9", None),
+            ("https://start.libregate.xyz/", None),
+            ("https://start.libregate.xyz/a%2Fb", None),
+            ("https://libregate.xyz.evil.com/Ab3_dE-9", None),
+            ("https://notlibregate.xyz/Ab3_dE-9", None),
+            ("https://libregate.xyz@evil.com/Ab3_dE-9", None),
+            ("not a link", None),
+        ] {
+            assert_eq!(short_uuid(link).as_deref(), expected, "{link}");
+        }
+    }
+
+    #[tokio::test]
+    async fn the_balance_is_asked_by_the_identifier_alone() {
+        let (mut api, seen) = api(&[(200, r#"{"balance_kopeks":-35050}"#)]).await;
+        assert_eq!(api.balance("Ab3").await, Ok(Some(-35050)));
+        let seen = seen.lock().unwrap().clone();
+        assert!(seen[0].starts_with("POST /cabinet/balance/by-subscription "));
+        assert!(seen[0].ends_with(r#"{"short_uuid":"Ab3"}"#));
+        assert!(!seen[0].to_lowercase().contains("authorization:"));
+    }
+
+    #[tokio::test]
+    async fn an_unknown_subscription_is_not_a_failure() {
+        for (code, body, expected) in [
+            (404, r#"{"detail":"Subscription not found"}"#, Ok(None)),
+            (429, "{}", Err(Fault::TooManyAttempts)),
+            (503, "{}", Err(Fault::Server)),
+            (200, "{}", Err(Fault::Server)),
+            (200, "<html>blocked</html>", Err(Fault::Unreachable)),
+        ] {
+            let (mut api, _) = api(&[(code, body)]).await;
+            assert_eq!(api.balance("Ab3").await, expected, "{code} {body}");
+        }
     }
 
     #[test]

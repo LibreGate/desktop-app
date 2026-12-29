@@ -153,6 +153,8 @@ export const translationKeys = [
   'home.components.banners.showFull',
   'home.components.banners.promoTitle',
   'home.components.banners.announceTitle',
+  'home.components.balance.title',
+  'home.components.balance.topUp',
   'home.pages.simple.welcome',
   'home.pages.simple.welcomeHint',
   'home.pages.simple.renewSubscription',
