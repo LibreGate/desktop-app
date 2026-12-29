@@ -429,6 +429,14 @@ fn route_plan(chosen: Route, system: SystemProxy) -> Vec<Route> {
         })
 }
 
+/// Routes for a request that belongs to no subscription yet.
+pub(crate) async fn default_routes() -> Vec<ProxyType> {
+    route_plan(Route::Direct, system_proxy_now().await)
+        .into_iter()
+        .map(Route::proxy_type)
+        .collect()
+}
+
 /// Любой запрос может быть повторён с запасными корнями TLS
 /// (`utils/network.rs`, `should_retry_with_static_webpki_roots`).
 const TLS_FALLBACK_ATTEMPTS: u64 = 2;

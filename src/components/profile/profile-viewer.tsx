@@ -27,6 +27,7 @@ import {
 import { Controller, useForm, useFormState } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
+import { AccountLogin } from '@/components/account/account-login'
 import { BaseDialog, Switch } from '@/components/base'
 import { addStageText, useAddStage } from '@/hooks/use-add-stage'
 import { useProfiles } from '@/hooks/use-profiles'
@@ -106,6 +107,7 @@ export function ProfileViewer({ onChange, ref }: ProfileViewerProps) {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   const [openType, setOpenType] = useState<'new' | 'edit'>('new')
+  const [viaAccount, setViaAccount] = useState(false)
   const [loading, setLoading] = useState(false)
   const [loadingLine, setLoadingLine] = useState<
     (typeof LOADING_LINES)[number]
@@ -163,6 +165,7 @@ export function ProfileViewer({ onChange, ref }: ProfileViewerProps) {
 
   const resetState = () => {
     setAdded(undefined)
+    setViaAccount(false)
     setFormError(undefined)
     setIntervalError(undefined)
     setNewGroup('')
@@ -450,6 +453,7 @@ export function ProfileViewer({ onChange, ref }: ProfileViewerProps) {
   const isRemote = formType === 'remote'
   const isLocal = formType === 'local'
   const isNew = openType === 'new'
+  const showAccount = isNew && viaAccount && !added
   const needFile = isLocal && isNew && !added && !fileName
 
   const title = added
@@ -754,6 +758,8 @@ export function ProfileViewer({ onChange, ref }: ProfileViewerProps) {
       onClose={handleClose}
       onCancel={handleClose}
       onOk={handleOk}
+      // Signing in has its own button.
+      disableOk={showAccount}
       loading={loading || chanBusy}
       // Свой файл без файла добавлять нечего.
       changes={needFile ? 0 : undefined}
@@ -835,7 +841,19 @@ export function ProfileViewer({ onChange, ref }: ProfileViewerProps) {
         </Box>
       ) : (
         <>
-          {isRemote && (
+          {showAccount && (
+            <Box sx={{ pt: 1 }}>
+              <AccountLogin
+                adding={loading}
+                onSubscription={async (url) => {
+                  setValue('url', url)
+                  await handleOk()
+                }}
+              />
+            </Box>
+          )}
+
+          {isRemote && !showAccount && (
             <Controller
               name="url"
               control={control}
@@ -913,7 +931,7 @@ export function ProfileViewer({ onChange, ref }: ProfileViewerProps) {
             </Box>
           )}
 
-          {isNew && isRemote && !loading && !formError && (
+          {isNew && isRemote && !showAccount && !loading && !formError && (
             <Typography
               variant="caption"
               color="text.secondary"
@@ -923,7 +941,7 @@ export function ProfileViewer({ onChange, ref }: ProfileViewerProps) {
             </Typography>
           )}
 
-          {isNew ? (
+          {showAccount ? null : isNew ? (
             <Accordion
               disableGutters
               elevation={0}
@@ -954,7 +972,25 @@ export function ProfileViewer({ onChange, ref }: ProfileViewerProps) {
               <Button
                 size="small"
                 sx={{ ml: -1.25 }}
+                disabled={loading}
                 onClick={() => {
+                  setViaAccount(!showAccount)
+                  setValue('type', 'remote')
+                  setValue('url', '')
+                  setFormError(undefined)
+                }}
+              >
+                {t(
+                  showAccount
+                    ? 'profiles.modals.profileForm.actions.useLink'
+                    : 'shared.account.useAccount',
+                )}
+              </Button>
+              <Button
+                size="small"
+                disabled={loading}
+                onClick={() => {
+                  setViaAccount(false)
                   setValue('type', isLocal ? 'remote' : 'local')
                   setFormError(undefined)
                 }}

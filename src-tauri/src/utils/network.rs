@@ -351,11 +351,14 @@ impl NetworkManager {
             )
             .await?;
 
+        if body.is_some() {
+            extra_headers
+                .entry(reqwest::header::CONTENT_TYPE)
+                .or_insert(HeaderValue::from_static("text/plain"));
+        }
+
         let mut request_builder = match body {
-            Some(body) => client
-                .post(parsed)
-                .header(reqwest::header::CONTENT_TYPE, "text/plain")
-                .body(body.to_owned()),
+            Some(body) => client.post(parsed).body(body.to_owned()),
             None => client.get(parsed),
         };
 

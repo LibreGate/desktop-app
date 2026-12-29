@@ -1571,6 +1571,41 @@ export interface TranslationResources {
       }
     }
     shared: {
+      account: {
+        back: string
+        choose: string
+        email: string
+        forgotPassword: string
+        hidePassword: string
+        inactive: string
+        login: string
+        loginTelegram: string
+        noAccount: string
+        openTelegramApp: string
+        openTelegramWeb: string
+        or: string
+        password: string
+        problems: {
+          credentials: string
+          emailFormat: string
+          empty: string
+          expired: string
+          refused: string
+          server: string
+          tooManyAttempts: string
+          unreachable: string
+          unverified: string
+          withheld: string
+        }
+        registerBot: string
+        registerWeb: string
+        showPassword: string
+        telegramWaiting: string
+        unnamed: string
+        until: string
+        useAccount: string
+        useLink: string
+      }
       actions: {
         add: string
         cancel: string

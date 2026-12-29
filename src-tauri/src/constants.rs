@@ -20,6 +20,9 @@ pub mod branding {
     #[cfg(target_os = "linux")]
     pub const APP_SLUG: &str = "libregate-connect";
 
+    /// Account API of the service: sign-in and the subscription list.
+    pub const ACCOUNT_API: &str = "https://bot.libregate.xyz/cabinet";
+
     /// Схемы ссылок, которые приложение принимает.
     pub const DEEP_LINK_SCHEMES: &[&str] = &["libregate", "clash"];
 }

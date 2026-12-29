@@ -4,6 +4,7 @@ use smartstring::alias::String;
 
 pub type CmdResult<T = ()> = Result<T, String>;
 
+pub mod account;
 pub mod app;
 pub mod backup;
 pub mod clash;
@@ -22,6 +23,7 @@ pub mod uwp;
 pub mod validate;
 pub mod verge;
 
+pub use account::*;
 pub use app::*;
 pub use backup::*;
 pub use clash::*;

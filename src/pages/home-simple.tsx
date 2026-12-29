@@ -1,6 +1,9 @@
+import { ExpandLessRounded, ExpandMoreRounded } from '@mui/icons-material'
 import {
   Box,
   Button,
+  Collapse,
+  Divider,
   LinearProgress,
   Stack,
   TextField,
@@ -12,6 +15,7 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 
 import libregateLogo from '@/assets/image/libregate-logo.png'
+import { AccountLogin } from '@/components/account/account-login'
 import { CONNECT_RING, ConnectButton } from '@/components/home/connect-button'
 import { CoreStatus } from '@/components/home/core-status'
 import { FirewallStatus } from '@/components/home/firewall-status'
@@ -47,11 +51,12 @@ const HomeSimplePage = () => {
 
   const [serverOpen, setServerOpen] = useState(false)
   const [subUrl, setSubUrl] = useState('')
+  const [linkOpen, setLinkOpen] = useState(false)
   const [adding, setAdding] = useState(false)
   const { stage: addStage, reset: resetAddStage } = useAddStage()
 
-  const addSubscription = useLockFn(async () => {
-    const url = subUrl.trim()
+  const addSubscription = useLockFn(async (address: string) => {
+    const url = address.trim()
     if (!url) return
     resetAddStage()
     setAdding(true)
@@ -83,16 +88,19 @@ const HomeSimplePage = () => {
           position: 'relative',
           height: '100%',
           alignItems: 'center',
-          justifyContent: 'center',
           gap: 2,
           px: 4,
+          overflowY: 'auto',
+          // Centred by margins: `justifyContent` would cut off the top of
+          // content taller than the window, out of reach of scrolling.
+          '& > *': { flexShrink: 0 },
         }}
       >
         <Box
           component="img"
           src={libregateLogo}
           alt=""
-          sx={{ width: 80, height: 80, borderRadius: '50%' }}
+          sx={{ width: 80, height: 80, borderRadius: '50%', mt: 'auto' }}
         />
         <Garland />
         <Typography variant="h5">{t('home.pages.simple.welcome')}</Typography>
@@ -100,35 +108,56 @@ const HomeSimplePage = () => {
           {t('home.pages.simple.welcomeHint')}
         </Typography>
         <Stack sx={{ gap: 0.5, width: '100%', maxWidth: 480 }}>
-          <Stack direction="row" sx={{ gap: 1 }}>
-            <TextField
-              fullWidth
-              size="small"
-              value={subUrl}
-              onChange={(event) => setSubUrl(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === 'Enter') void addSubscription()
-              }}
-              placeholder={t('home.pages.simple.subscriptionPlaceholder')}
-              slotProps={{
-                htmlInput: {
-                  'aria-label': t('home.pages.simple.subscriptionPlaceholder'),
-                },
-                input: {
-                  endAdornment: (
-                    <PasteLinkAdornment disabled={adding} onPaste={setSubUrl} />
-                  ),
-                },
-              }}
-            />
-            <Button
-              variant="contained"
-              disabled={!subUrl.trim() || adding}
-              onClick={() => void addSubscription()}
-            >
-              {t('shared.actions.add')}
-            </Button>
-          </Stack>
+          <AccountLogin adding={adding} onSubscription={addSubscription} />
+          <Divider sx={{ my: 1 }}>
+            <Typography variant="caption" color="text.secondary">
+              {t('shared.account.or')}
+            </Typography>
+          </Divider>
+          <Button
+            size="small"
+            aria-expanded={linkOpen}
+            endIcon={linkOpen ? <ExpandLessRounded /> : <ExpandMoreRounded />}
+            onClick={() => setLinkOpen((shown) => !shown)}
+          >
+            {t('shared.account.useLink')}
+          </Button>
+          <Collapse in={linkOpen} unmountOnExit>
+            <Stack direction="row" sx={{ gap: 1, pt: 0.5 }}>
+              <TextField
+                fullWidth
+                size="small"
+                value={subUrl}
+                onChange={(event) => setSubUrl(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter') void addSubscription(subUrl)
+                }}
+                placeholder={t('home.pages.simple.subscriptionPlaceholder')}
+                slotProps={{
+                  htmlInput: {
+                    'aria-label': t(
+                      'home.pages.simple.subscriptionPlaceholder',
+                    ),
+                  },
+                  input: {
+                    endAdornment: (
+                      <PasteLinkAdornment
+                        disabled={adding}
+                        onPaste={setSubUrl}
+                      />
+                    ),
+                  },
+                }}
+              />
+              <Button
+                variant="contained"
+                disabled={!subUrl.trim() || adding}
+                onClick={() => void addSubscription(subUrl)}
+              >
+                {t('shared.actions.add')}
+              </Button>
+            </Stack>
+          </Collapse>
           {adding && (
             <Box sx={{ px: 0.5 }}>
               <LinearProgress />
@@ -146,7 +175,7 @@ const HomeSimplePage = () => {
             </Box>
           )}
         </Stack>
-        <Stack direction="row" sx={{ gap: 1 }}>
+        <Stack direction="row" sx={{ gap: 1, mb: 'auto' }}>
           <Button
             size="small"
             color="inherit"
