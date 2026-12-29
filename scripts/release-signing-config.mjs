@@ -12,6 +12,11 @@ if (
   )
 }
 
+const key = Buffer.from(decoded.split(/\r?\n/)[1], 'base64')
+if (key.length !== 42 || key.toString('latin1', 0, 2) !== 'Ed') {
+  throw new Error('LIBREGATE_UPDATER_PUBLIC_KEY is not a minisign key')
+}
+
 const config = {
   bundle: { createUpdaterArtifacts: true },
   plugins: { updater: { pubkey } },

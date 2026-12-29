@@ -10,7 +10,8 @@ on:
       - 'Cargo.lock'
       - 'src-tauri/Cargo.toml'
       - '.cargo/audit.toml'
-      - '.github/workflows/release-clod.yml'
+      - '.github/workflows/release-libregate.yml'
+      - 'scripts/release-signing-config.mjs'
       - 'src-tauri/tauri*.conf.json'
       - 'pnpm-lock.yaml'
       - 'package.json'
@@ -20,7 +21,8 @@ on:
       - 'Cargo.lock'
       - 'src-tauri/Cargo.toml'
       - '.cargo/audit.toml'
-      - '.github/workflows/release-clod.yml'
+      - '.github/workflows/release-libregate.yml'
+      - 'scripts/release-signing-config.mjs'
       - 'src-tauri/tauri*.conf.json'
       - 'pnpm-lock.yaml'
       - 'package.json'
@@ -46,7 +48,7 @@ jobs:
 
       # Заглушка в .cargo/audit.toml законна, только пока ringbuf не едет в
       # релиз. Ответ даёт сам cargo: дерево сборки с фичами по умолчанию (так
-      # собирает release-clod.yml) для всех платформ.
+      # собирает release-libregate.yml) для всех платформ.
       - name: Guard The Ignored Advisory
         shell: bash
         run: |
@@ -65,13 +67,13 @@ jobs:
 
           # Дерево ниже верно, только пока релиз собирается с фичами по
           # умолчанию: шаг tauri-action сверяется целиком, а не поиском флагов.
-          release=.github/workflows/release-clod.yml
+          release=.github/workflows/release-libregate.yml
           [ -f "$release" ] || fail "$release не найден — сторож не видит, как собирается релиз"
           args=$(grep -E '^[[:space:]]*args:' "$release" | sed 's/^[[:space:]]*//' || true)
           # Эталон собран printf: выражение GitHub в тексте шага подставилось бы
           # ещё до запуска (здесь matrix нет — осталась бы пустая строка).
-          [ "$args" = "$(printf 'args: --target $%s' '{{ matrix.target }}')" ] ||
-            fail "шаг сборки в $release передаёт не только --target: ${args//$'\n'/; }"
+          [ "$args" = "$(printf 'args: --target $%s --config src-tauri/tauri.release.generated.json' '{{ matrix.target }}')" ] ||
+            fail "шаг сборки в $release передаёт не только --target и --config с ключом обновлений: ${args//$'\n'/; }"
           if grep -nE 'tauriScript|TAURI_CONFIG' "$release"; then
             fail "$release меняет сборку в обход args — дерево ниже проверяет не ту сборку"
           fi
@@ -79,8 +81,11 @@ jobs:
             fail "скрипт tauri в package.json изменился — релиз может собираться с другими фичами"
           confs=(src-tauri/tauri*.conf.json)
           [ -f "${confs[0]}" ] || fail "src-tauri/tauri*.conf.json не найдены"
-          if grep -n '"features"' "${confs[@]}"; then
-            fail "tauri*.conf.json задаёт фичи сборки — дерево ниже проверяет не ту сборку"
+          # Конфиг для --config пишет этот скрипт уже во время релиза.
+          signing=scripts/release-signing-config.mjs
+          [ -f "$signing" ] || fail "$signing не найден"
+          if grep -nw 'features' "${confs[@]}" "$signing"; then
+            fail "конфиг Tauri задаёт фичи сборки — дерево ниже проверяет не ту сборку"
           fi
 
           tree=$(cargo tree --locked -p clash-verge -e normal,build --target all --prefix none --format '{p}')

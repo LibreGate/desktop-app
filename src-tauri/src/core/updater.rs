@@ -1323,14 +1323,19 @@ mod tests {
         assert!(verify_minisign(&wrap("garbage"), &wrap(TEST_SIGNATURE), b"test").is_err());
     }
 
+    /// The repository keeps the key empty (updates are off in local builds); the
+    /// release injects it through `scripts/release-signing-config.mjs`.
     #[test]
-    fn the_shipped_pubkey_is_a_usable_minisign_key() {
+    fn the_committed_pubkey_is_empty_or_a_usable_minisign_key() {
         use base64::Engine as _;
         let conf: serde_json::Value = serde_json::from_str(include_str!("../../tauri.conf.json")).unwrap();
         let pubkey = conf["plugins"]["updater"]["pubkey"].as_str().expect("pubkey in config");
+        if pubkey.is_empty() {
+            return;
+        }
         let decoded = base64::engine::general_purpose::STANDARD.decode(pubkey).unwrap();
         minisign_verify::PublicKey::decode(std::str::from_utf8(&decoded).unwrap())
-            .expect("the shipped pubkey must decode");
+            .expect("the committed pubkey must decode");
     }
 
     #[test]

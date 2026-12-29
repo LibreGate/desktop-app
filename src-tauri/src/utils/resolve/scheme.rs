@@ -159,7 +159,9 @@ mod tests {
     #[test]
     fn ordinary_links_still_import() {
         assert_eq!(
-            subscription_url("libregate://install-config?url=https%3A%2F%2Fpanel.example%2Fsub%2Ftoken%3Fx%3D1%26y%3D2&name=LibreGate"),
+            subscription_url(
+                "libregate://install-config?url=https%3A%2F%2Fpanel.example%2Fsub%2Ftoken%3Fx%3D1%26y%3D2&name=LibreGate"
+            ),
             Some("https://panel.example/sub/token?x=1&y=2".into())
         );
 

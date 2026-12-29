@@ -8,6 +8,8 @@ on:
 
 permissions:
   contents: read
+  # paths-filter lists the files of a pull request through the API
+  pull-requests: read
 
 env:
   HUSKY: 0

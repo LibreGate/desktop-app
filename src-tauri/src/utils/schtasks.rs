@@ -548,7 +548,7 @@ mod tests {
         let command = task_command(xml).unwrap_or_default();
         assert!(launches(
             &command,
-            Path::new("c:\\program files\\clod clash\\Clod-Clash.exe")
+            Path::new("c:\\program files\\libregate connect\\LibreGate-Connect.exe")
         ));
         assert!(!launches(
             &command,
