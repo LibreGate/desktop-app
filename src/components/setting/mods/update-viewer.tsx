@@ -534,7 +534,7 @@ export function UpdateViewer({ ref }: { ref?: Ref<DialogRef> }) {
             sx={{ whiteSpace: 'normal', textAlign: 'center' }}
             onClick={() => {
               void openWebUrl(
-                `https://github.com/LibreGate/desktop-app/releases/tag/libregate-v${updateInfo.version}`,
+                `https://github.com/LibreGate/releases/releases/tag/v${updateInfo.version}`,
               )
             }}
           >

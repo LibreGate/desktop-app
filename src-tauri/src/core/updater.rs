@@ -259,7 +259,7 @@ fn verify_minisign(pubkey_b64: &str, signature_b64: &str, bytes: &[u8]) -> Resul
 }
 
 const PRERELEASE_UPDATER_ENDPOINT: &str =
-    "https://github.com/LibreGate/desktop-app/releases/download/updater-prerelease/latest.json";
+    "https://github.com/LibreGate/releases/releases/download/updater-prerelease/latest.json";
 
 fn configured_endpoints(app_handle: &tauri::AppHandle) -> Vec<String> {
     app_handle
@@ -1391,6 +1391,18 @@ mod tests {
         assert!(!is_prerelease_version("1.0.0"));
         assert!(!is_prerelease_version("v1.0.0"));
         assert!(!is_prerelease_version("1.0.0-"));
+    }
+
+    #[test]
+    fn prereleases_are_on_by_default_only_in_a_prerelease_build() {
+        use crate::config::IVerge;
+
+        assert_eq!(
+            IVerge::DEFAULT_RECEIVE_PRERELEASES,
+            is_prerelease_version(env!("CARGO_PKG_VERSION"))
+        );
+        // The template must not freeze the default of the first installed build.
+        assert_eq!(IVerge::template().receive_prereleases, None);
     }
 
     #[test]

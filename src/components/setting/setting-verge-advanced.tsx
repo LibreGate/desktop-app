@@ -237,7 +237,7 @@ const SettingVergeAdvanced = ({ onError, variant }: Props) => {
             }
           >
             <GuardState
-              value={receive_prereleases ?? false}
+              value={receive_prereleases ?? version.includes('-')}
               valueProps="checked"
               onCatch={onError}
               onFormat={(_e: any, checked: boolean) => checked}
