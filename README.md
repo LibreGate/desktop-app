@@ -35,9 +35,9 @@
 делась: она в расширенном режиме и в продвинутых настройках.
 
 <p align="center">
-  <img src="./website/public/screenshots/ru/home-simple.png" alt="Простой режим" width="260">
-  <img src="./website/public/screenshots/ru/servers.png" alt="Выбор сервера" width="260">
-  <img src="./website/public/screenshots/ru/home-dark.png" alt="Тёмная тема" width="260">
+  <img src="./docs/screenshots/home-simple.png" alt="Простой режим" width="260">
+  <img src="./docs/screenshots/servers.png" alt="Выбор сервера" width="260">
+  <img src="./docs/screenshots/home-dark.png" alt="Тёмная тема" width="260">
 </p>
 
 ## Что умеет
