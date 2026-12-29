@@ -5,12 +5,12 @@
 # постоянные ссылки /releases/latest/download/<файл>.
 #
 # Вызов: release-assets.sh check|unversion <id релиза>
-# Окружение: GH_TOKEN, GITHUB_REPOSITORY. Запускать из корня репозитория.
+# Окружение: GH_TOKEN, RELEASES_REPO. Запускать из корня репозитория.
 set -euo pipefail
 
 COMMAND="$1"
 RELEASE_ID="$2"
-REPO="$GITHUB_REPOSITORY"
+REPO="$RELEASES_REPO"
 
 # Версию ищем по форме имени, а не по строке версии: в имени rpm сборщик может
 # записать версию с дефисом иначе (rpm не допускает «-» в version).

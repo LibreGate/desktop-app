@@ -6,14 +6,14 @@
 ## Коротко
 
 1. Поднять версию в четырёх местах и дописать `UPDATELOG.md`.
-2. Закоммитить, поставить тег `libregate-v<версия>`, запушить ветку и тег.
+2. Закоммитить, поставить тег `v<версия>`, запушить ветку и тег.
 3. Дождаться workflow «Release LibreGate Connect» (около 25 минут). Больше ничего пушить не нужно.
 
 Версия с дефисом (`0.1.11-alpha.3`) — предварительная сборка, без дефиса — стабильная.
 
 ## Каналы обновления
 
-Клиент берёт `latest.json` из служебных релизов на GitHub:
+Клиент берёт `latest.json` из служебных релизов в `LibreGate/releases`:
 
 | Релиз | Что в нём | Кто читает |
 | --- | --- | --- |
@@ -25,6 +25,8 @@
   `src-tauri/src/core/updater.rs`.
 * Клиент с выключенными «Предварительными сборками» пропускает версию с дефисом, даже если увидит
   её.
+* Пока пользователь не трогал переключатель, он следует за версией сборки: в предварительной
+  включён, в стабильной выключен.
 * Манифест, в котором уже лежит версия новее, не перезаписывается.
 * Если GitHub напрямую недоступен, проверка и скачивание повторяются через собственное ядро.
 
@@ -46,8 +48,8 @@
 
    ```bash
    git commit -am "chore(release): 0.1.12-alpha.1"
-   git tag -a libregate-v0.1.12-alpha.1 -m "0.1.12-alpha.1"
-   git push origin main libregate-v0.1.12-alpha.1
+   git tag -a v0.1.12-alpha.1 -m "0.1.12-alpha.1"
+   git push origin main v0.1.12-alpha.1
    ```
 
    Тег — на последнем коммите пуша: проверки на `main` идут только для вершины пуша, и у
@@ -66,14 +68,20 @@
 
 ## Подготовка GitHub Actions
 
+Исходники лежат в приватном `LibreGate/desktop-app`, а установщики и манифесты обновлений
+публикуются в публичном [LibreGate/releases](https://github.com/LibreGate/releases): клиент скачивает
+обновления без токена. Тег с исходниками ставится в `desktop-app`; одноимённый тег в `releases`
+создаёт workflow.
+
 Создайте окружение `release` в `LibreGate/desktop-app`. Настройте его переменные
-и секреты до первого тега `libregate-v*`.
+и секреты до первого тега `v*`.
 
 | Тип | Имя | Значение |
 | --- | --- | --- |
 | Variable | `LIBREGATE_UPDATER_PUBLIC_KEY` | Содержимое файла `.key.pub` LibreGate |
 | Secret | `LIBREGATE_UPDATER_PRIVATE_KEY` | Содержимое файла `.key` из той же пары |
 | Secret | `LIBREGATE_UPDATER_KEY_PASSWORD` | Пароль ключа |
+| Secret | `RELEASES_TOKEN` | Fine-grained токен: владелец `LibreGate`, только репозиторий `releases`, право Contents: Read and write |
 | Variable | `LIBREGATE_RELEASE_INPUTS` | Версии ядер и утверждённые SHA-256 загружаемых файлов |
 
 Сгенерируйте пару командой `pnpm tauri signer generate -w /путь/вне/репозитория/libregate.key`.
