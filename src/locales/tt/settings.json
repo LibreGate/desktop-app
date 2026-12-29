@@ -142,6 +142,7 @@
           "clashCore": "Clash ядросы",
           "openUwpTool": "UWP инструментын ачу",
           "updateGeoData": "GeoData яңарту",
+          "flushDnsCache": "Clear the DNS cache",
           "tunnels": {
             "title": "Tunnel İdäräse",
             "localAddr": "Urınçı Adres",
@@ -228,7 +229,8 @@
           "advancedMode": "Advanced mode",
           "subNotifications": "Subscription notifications",
           "deviceIdentity": "Device identification",
-          "windowFitContent": "Тәрәзәне эчтәлеккә җайлау"
+          "windowFitContent": "Тәрәзәне эчтәлеккә җайлау",
+          "newYearDecor": "New Year decorations"
         },
         "options": {
           "sysproxy": "System proxy",
@@ -237,7 +239,8 @@
         "hints": {
           "subNotifications": "Warn about the subscription running out of traffic or time. Off silences these alerts regardless of the provider settings.",
           "deviceIdentity": "Sends a hashed device id (x-hwid) with every subscription request so the provider can enforce its device limit. The raw machine id never leaves the device. Turning it off may make the provider refuse the subscription.",
-          "windowFitContent": "Тәрәзә биеклеген эчтәлеккә карап җайлый, шуңа күрә берни дә тәгәрәтү тасмасы артында калмый. Тәрәзә зурлыгын кул белән үзгәрткәч, җайлау сүнә һәм сезнең зурлык саклана."
+          "windowFitContent": "Тәрәзә биеклеген эчтәлеккә карап җайлый, шуңа күрә берни дә тәгәрәтү тасмасы артында калмый. Тәрәзә зурлыгын кул белән үзгәрткәч, җайлау сүнә һәм сезнең зурлык саклана.",
+          "newYearDecor": "From December 1 to January 31: tray icon, loading screen and home screen decorations"
         }
       },
       "advanced": {
@@ -369,6 +372,7 @@
     "clashCore": {
       "upgradeHint": "Each core updates from its own source: Mihomo from MetaCubeX, Clod Core from the clod-core releases. When the program folder is writable (usually macOS), the app downloads the core itself, checks its checksum and swaps the file, bringing the previous one back if the new core does not start. Otherwise the core updates through the service; without the service it updates together with the app.",
       "startCoreFirst": "Start the core first: only a running core can be updated.",
+      "serviceNeeded": "Here the core is updated through the background service of TUN mode. Without the service the core is updated together with the app.",
       "variants": {
         "release": "MetaCubeX, unpatched",
         "alpha": "Ours, with patches"
@@ -565,7 +569,7 @@
         "invalidRouteExcludeAddress": "Дөрес CIDR блогын кертегез",
         "routeExcludeAddressHint": "IPv4/IPv6 CIDR блоклары гына хуплана, мәсәлән 192.168.0.0/16 яки fd00::/8",
         "activeStack": "Кулланылган стек: {{stack}}",
-        "subscriptionStackCapped": "The provider asked for the {{stack}} stack; on Windows it needs the core allowed through the firewall by hand, so gvisor is used instead.",
+        "subscriptionStackCapped": "The provider asked for the {{stack}} stack; on Windows it needs the core allowed through the firewall by hand, so {{used}} is used instead.",
         "windowsStackFirewall": "Windows'та system һәм mixed стеклары өчен брандмауэрда үзәккә керүче тоташуларны рөхсәт итәргә кирәк — башкача тоннель трафигы бармаячак",
         "emptyFollowsSubscription": "An empty field follows the subscription, or the core's default when the subscription is silent (MTU 9000, name Meta, utunN on macOS)."
       },
@@ -726,7 +730,8 @@
         "upgradeNoAnswer": "The core did not answer within {{seconds}} s after the update. If it does not come back by itself, press Restart.",
         "changeSuccess": "Ядро уңышлы алыштырылды",
         "changeFailed": "Ядро алыштыру уңышсыз булды",
-        "geoDataUpdated": "Ядро GeoData яңарту соравын кабул итте"
+        "geoDataUpdated": "Ядро GeoData яңарту соравын кабул итте",
+        "dnsCacheFlushed": "DNS cache cleared"
       },
       "clashService": {
         "uninstallSuccess": "Сервис уңышлы салдырылды",

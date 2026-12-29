@@ -18,7 +18,7 @@ import {
   Zoom,
 } from '@mui/material'
 import { useLockFn } from 'ahooks'
-import { useCallback, useMemo, useRef, useState } from 'react'
+import { memo, useCallback, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { closeAllConnections } from 'tauri-plugin-mihomo-api'
 
@@ -55,12 +55,13 @@ import { connTextSx } from '@/components/connection/connection-text'
 import { CoreStatus } from '@/components/home/core-status'
 import { useConnectionData } from '@/hooks/use-connection-data'
 import { useConnectionSetting } from '@/hooks/use-connection-setting'
+import { useHeldOffScreen } from '@/hooks/use-held-off-screen'
 import { useSystemState } from '@/hooks/use-system-state'
-import { useTrafficData } from '@/hooks/use-traffic-data'
 import { useVisibility } from '@/hooks/use-visibility'
 import { NARROW_QUERY } from '@/pages/_theme'
 import { showNotice } from '@/services/notice-service'
 import { emptyState } from '@/utils/empty-state'
+import { hostForDisplay } from '@/utils/idn'
 import parseTraffic from '@/utils/parse-traffic'
 import { pressable } from '@/utils/pressable'
 
@@ -207,9 +208,19 @@ const SELECT_SX = {
 }
 
 const menuItemSx = { display: 'flex', alignItems: 'center', fontSize: 14 }
-const ConnectionsPage = () => {
+
+type ConnectionsViewProps = Pick<
+  ReturnType<typeof useConnectionData>,
+  'clearClosedConnections'
+> & {
+  connections: ReturnType<typeof useConnectionData>['response']['data']
+}
+
+const ConnectionsView = memo(function ConnectionsView({
+  connections,
+  clearClosedConnections,
+}: ConnectionsViewProps) {
   const { t } = useTranslation()
-  const pageVisible = useVisibility({ keepWhileMinimized: true })
   const [match, setMatch] = useState<(input: string) => boolean>(
     () => () => true,
   )
@@ -218,14 +229,6 @@ const ConnectionsPage = () => {
   const [connectionsType, setConnectionsType] = useState<'active' | 'closed'>(
     'active',
   )
-
-  const {
-    response: { data: connections },
-    clearClosedConnections,
-  } = useConnectionData({ enabled: pageVisible })
-  const {
-    response: { data: traffic },
-  } = useTrafficData({ enabled: pageVisible })
 
   const [setting, setSetting] = useConnectionSetting()
   const { isCoreDown } = useSystemState()
@@ -260,7 +263,10 @@ const ConnectionsPage = () => {
     const matchConns = selectedConnections.filter((conn) => {
       const { host, destinationIP, process } = conn.metadata
       return (
-        match(host || '') || match(destinationIP || '') || match(process || '')
+        match(host || '') ||
+        match(hostForDisplay(host || '')) ||
+        match(destinationIP || '') ||
+        match(process || '')
       )
     })
 
@@ -386,13 +392,13 @@ const ConnectionsPage = () => {
               <Box component="span" sx={{ color: 'text.secondary', mr: 0.75 }}>
                 {t('shared.labels.downloaded')}
               </Box>
-              <b>{parseTraffic(traffic?.downTotal || 0)}</b>
+              <b>{parseTraffic(connections.downloadTotal)}</b>
             </span>
             <span>
               <Box component="span" sx={{ color: 'text.secondary', mr: 0.75 }}>
                 {t('shared.labels.uploaded')}
               </Box>
-              <b>{parseTraffic(traffic?.upTotal || 0)}</b>
+              <b>{parseTraffic(connections.uploadTotal)}</b>
             </span>
           </Box>
           <IconButton
@@ -662,6 +668,21 @@ const ConnectionsPage = () => {
         </Fab>
       </Zoom>
     </BasePage>
+  )
+})
+
+const ConnectionsPage = () => {
+  const pageVisible = useVisibility({ keepWhileMinimized: true })
+  const { response, clearClosedConnections } = useConnectionData({
+    enabled: pageVisible,
+  })
+  const connections = useHeldOffScreen(response.data)
+
+  return (
+    <ConnectionsView
+      connections={connections}
+      clearClosedConnections={clearClosedConnections}
+    />
   )
 }
 

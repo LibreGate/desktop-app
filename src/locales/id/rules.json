@@ -4,7 +4,15 @@
       "title": "Rule sets"
     },
     "title": "Aturan",
-    "loadFailed": "Could not read the core's rules"
+    "loadFailed": "Could not read the core's rules",
+    "actions": {
+      "myRules": "My rules"
+    },
+    "list": {
+      "own": "mine",
+      "ownHint": "Your rule — click to edit",
+      "setSize": "Rules in the set"
+    }
   },
   "feedback": {
     "notifications": {
@@ -27,13 +35,17 @@
           "noResolve": "Tidak Menyelesaikan"
         },
         "actions": {
-          "add": "Tambah aturan"
+          "add": "Tambah aturan",
+          "saveEdit": "Save rule",
+          "cancelEdit": "Cancel editing"
         },
         "validation": {
           "conditionRequired": "Kondisi Aturan Diperlukan",
           "invalidRule": "Aturan Tidak Valid",
           "invalidPort": "A port, a range (8000-9000) or several separated by “/” (80/443)",
-          "duplicate": "Aturan ini sudah ada di aturan Anda"
+          "duplicate": "Aturan ini sudah ada di aturan Anda",
+          "subRuleTarget": "Pick a sub-rule from the subscription",
+          "noSubRules": "The subscription has no sub-rules"
         },
         "position": {
           "prepend": "Di awal",
@@ -43,11 +55,14 @@
         },
         "example": "Contoh: {{example}}",
         "preview": "Akan ditambahkan",
+        "previewEdit": "Will become",
         "previewValue": "nilai",
         "policyGroups": {
           "groups": "Grup langganan",
           "builtin": "Bawaan",
-          "group": "grup"
+          "subRules": "Subscription sub-rules",
+          "group": "grup",
+          "subRule": "sub-rule"
         }
       },
       "ruleGroups": {
@@ -156,7 +171,8 @@
         "actions": {
           "remove": "Lepas",
           "delete": "Hapus dari langganan",
-          "restore": "Pulihkan"
+          "restore": "Pulihkan",
+          "edit": "Edit"
         }
       },
       "footer": {

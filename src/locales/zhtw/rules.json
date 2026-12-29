@@ -4,7 +4,15 @@
       "title": "Rule sets"
     },
     "title": "規則",
-    "loadFailed": "Could not read the core's rules"
+    "loadFailed": "Could not read the core's rules",
+    "actions": {
+      "myRules": "My rules"
+    },
+    "list": {
+      "own": "mine",
+      "ownHint": "Your rule — click to edit",
+      "setSize": "Rules in the set"
+    }
   },
   "feedback": {
     "notifications": {
@@ -27,13 +35,17 @@
           "noResolve": "跳過 DNS 解析"
         },
         "actions": {
-          "add": "新增規則"
+          "add": "新增規則",
+          "saveEdit": "Save rule",
+          "cancelEdit": "Cancel editing"
         },
         "validation": {
           "conditionRequired": "規則條件為必填",
           "invalidRule": "無效規則",
           "invalidPort": "A port, a range (8000-9000) or several separated by “/” (80/443)",
-          "duplicate": "你的規則中已有此規則"
+          "duplicate": "你的規則中已有此規則",
+          "subRuleTarget": "Pick a sub-rule from the subscription",
+          "noSubRules": "The subscription has no sub-rules"
         },
         "position": {
           "prepend": "置頂",
@@ -43,11 +55,14 @@
         },
         "example": "範例：{{example}}",
         "preview": "將要新增",
+        "previewEdit": "Will become",
         "previewValue": "值",
         "policyGroups": {
           "groups": "訂閱中的群組",
           "builtin": "內建",
-          "group": "群組"
+          "subRules": "Subscription sub-rules",
+          "group": "群組",
+          "subRule": "sub-rule"
         }
       },
       "ruleGroups": {
@@ -156,7 +171,8 @@
         "actions": {
           "remove": "移除",
           "delete": "從訂閱中刪除",
-          "restore": "還原"
+          "restore": "還原",
+          "edit": "Edit"
         }
       },
       "footer": {

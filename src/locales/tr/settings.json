@@ -142,6 +142,7 @@
           "clashCore": "Clash Çekirdeği",
           "openUwpTool": "UWP Aracını Aç",
           "updateGeoData": "GeoData'yı Güncelle",
+          "flushDnsCache": "Clear the DNS cache",
           "tunnels": {
             "title": "Tünel Yönetimi",
             "localAddr": "Yerel Dinleme Adresi",
@@ -228,7 +229,8 @@
           "advancedMode": "Advanced mode",
           "subNotifications": "Subscription notifications",
           "deviceIdentity": "Device identification",
-          "windowFitContent": "Pencereyi içeriğe göre ayarla"
+          "windowFitContent": "Pencereyi içeriğe göre ayarla",
+          "newYearDecor": "New Year decorations"
         },
         "options": {
           "sysproxy": "System proxy",
@@ -237,7 +239,8 @@
         "hints": {
           "subNotifications": "Warn about the subscription running out of traffic or time. Off silences these alerts regardless of the provider settings.",
           "deviceIdentity": "Sends a hashed device id (x-hwid) with every subscription request so the provider can enforce its device limit. The raw machine id never leaves the device. Turning it off may make the provider refuse the subscription.",
-          "windowFitContent": "Pencere yüksekliğini içeriğe göre ayarlar, böylece hiçbir şey kaydırma çubuğunun arkasında kalmaz. Pencereyi elle yeniden boyutlandırmak bu ayarı kapatır ve sizin boyutunuz korunur."
+          "windowFitContent": "Pencere yüksekliğini içeriğe göre ayarlar, böylece hiçbir şey kaydırma çubuğunun arkasında kalmaz. Pencereyi elle yeniden boyutlandırmak bu ayarı kapatır ve sizin boyutunuz korunur.",
+          "newYearDecor": "From December 1 to January 31: tray icon, loading screen and home screen decorations"
         }
       },
       "advanced": {
@@ -369,6 +372,7 @@
     "clashCore": {
       "upgradeHint": "Each core updates from its own source: Mihomo from MetaCubeX, Clod Core from the clod-core releases. When the program folder is writable (usually macOS), the app downloads the core itself, checks its checksum and swaps the file, bringing the previous one back if the new core does not start. Otherwise the core updates through the service; without the service it updates together with the app.",
       "startCoreFirst": "Start the core first: only a running core can be updated.",
+      "serviceNeeded": "Here the core is updated through the background service of TUN mode. Without the service the core is updated together with the app.",
       "variants": {
         "release": "MetaCubeX, unpatched",
         "alpha": "Ours, with patches"
@@ -565,7 +569,7 @@
         "invalidRouteExcludeAddress": "Lütfen geçerli bir CIDR bloğu girin",
         "routeExcludeAddressHint": "Yalnızca IPv4/IPv6 CIDR blokları desteklenir; örneğin 192.168.0.0/16 veya fd00::/8",
         "activeStack": "Etkin yığın: {{stack}}",
-        "subscriptionStackCapped": "Sağlayıcı {{stack}} yığınını istedi; Windows’ta çekirdeğin güvenlik duvarında elle izinlenmesi gerektiği için gvisor kullanılıyor.",
+        "subscriptionStackCapped": "Sağlayıcı {{stack}} yığınını istedi; Windows’ta çekirdeğin güvenlik duvarında elle izinlenmesi gerektiği için {{used}} kullanılıyor.",
         "windowsStackFirewall": "Windows'ta system ve mixed yığınları, çekirdeğin güvenlik duvarında gelen bağlantılara izin verilmesini gerektirir — aksi hâlde tünel trafiği akmaz",
         "emptyFollowsSubscription": "An empty field follows the subscription, or the core's default when the subscription is silent (MTU 9000, name Meta, utunN on macOS)."
       },
@@ -726,7 +730,8 @@
         "upgradeNoAnswer": "The core did not answer within {{seconds}} s after the update. If it does not come back by itself, press Restart.",
         "changeSuccess": "Çekirdek başarıyla değiştirildi",
         "changeFailed": "Çekirdek değiştirilemedi",
-        "geoDataUpdated": "Çekirdek GeoData güncelleme isteğini kabul etti"
+        "geoDataUpdated": "Çekirdek GeoData güncelleme isteğini kabul etti",
+        "dnsCacheFlushed": "DNS cache cleared"
       },
       "clashService": {
         "uninstallSuccess": "Hizmet Başarıyla Kaldırıldı",

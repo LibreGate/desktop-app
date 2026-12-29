@@ -15,12 +15,14 @@ import libregateLogo from '@/assets/image/libregate-logo.png'
 import { CONNECT_RING, ConnectButton } from '@/components/home/connect-button'
 import { CoreStatus } from '@/components/home/core-status'
 import { FirewallStatus } from '@/components/home/firewall-status'
+import { Garland } from '@/components/home/new-year/decor'
 import { ProviderBanners } from '@/components/home/provider-banners'
 import { ProviderHeader } from '@/components/home/provider-header'
 import { ProviderLinksCard } from '@/components/home/provider-links'
 import { ServerSelect, ServerSelectRow } from '@/components/home/server-select'
 import { SubscriptionCard } from '@/components/home/subscription-card'
 import { TunStatus } from '@/components/home/tun-status'
+import { PasteLinkAdornment } from '@/components/profile/paste-link-button'
 import { addStageText, useAddStage } from '@/hooks/use-add-stage'
 import { useConnectButton } from '@/hooks/use-connect-button'
 import { useProfiles } from '@/hooks/use-profiles'
@@ -78,6 +80,7 @@ const HomeSimplePage = () => {
       <Stack
         ref={fitRef}
         sx={{
+          position: 'relative',
           height: '100%',
           alignItems: 'center',
           justifyContent: 'center',
@@ -91,6 +94,7 @@ const HomeSimplePage = () => {
           alt=""
           sx={{ width: 80, height: 80, borderRadius: '50%' }}
         />
+        <Garland />
         <Typography variant="h5">{t('home.pages.simple.welcome')}</Typography>
         <Typography color="text.secondary" sx={{ textAlign: 'center' }}>
           {t('home.pages.simple.welcomeHint')}
@@ -98,11 +102,6 @@ const HomeSimplePage = () => {
         <Stack sx={{ gap: 0.5, width: '100%', maxWidth: 480 }}>
           <Stack direction="row" sx={{ gap: 1 }}>
             <TextField
-              slotProps={{
-                htmlInput: {
-                  'aria-label': t('home.pages.simple.subscriptionPlaceholder'),
-                },
-              }}
               fullWidth
               size="small"
               value={subUrl}
@@ -111,6 +110,16 @@ const HomeSimplePage = () => {
                 if (event.key === 'Enter') void addSubscription()
               }}
               placeholder={t('home.pages.simple.subscriptionPlaceholder')}
+              slotProps={{
+                htmlInput: {
+                  'aria-label': t('home.pages.simple.subscriptionPlaceholder'),
+                },
+                input: {
+                  endAdornment: (
+                    <PasteLinkAdornment disabled={adding} onPaste={setSubUrl} />
+                  ),
+                },
+              }}
             />
             <Button
               variant="contained"
@@ -164,7 +173,11 @@ const HomeSimplePage = () => {
   }
 
   return (
-    <Stack ref={fitRef} sx={{ height: '100%', overflowY: 'auto' }}>
+    <Stack
+      ref={fitRef}
+      sx={{ position: 'relative', height: '100%', overflowY: 'auto' }}
+    >
+      <Garland />
       <Stack
         sx={{
           p: compact ? 1.25 : 2,

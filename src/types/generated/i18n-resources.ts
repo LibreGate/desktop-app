@@ -9,6 +9,7 @@ export interface TranslationResources {
           active: string
           closeConnection: string
           closed: string
+          makeRule: string
         }
         columnManager: {
           dragHandle: string
@@ -50,6 +51,11 @@ export interface TranslationResources {
         }
         rule: {
           fallback: string
+        }
+        ruleFrom: {
+          domain: string
+          ip: string
+          process: string
         }
         summary: {
           noProcess: string
@@ -396,6 +402,7 @@ export interface TranslationResources {
         }
         profileForm: {
           actions: {
+            pasteLink: string
             useFile: string
             useLink: string
           }
@@ -410,6 +417,7 @@ export interface TranslationResources {
             addFailed: string
             channelOff: string
             channelOn: string
+            clipboardEmpty: string
             failed: string
             fileAdded: string
             hint: string
@@ -583,6 +591,7 @@ export interface TranslationResources {
         }
         menu: {
           check: string
+          hideFailed: string
           notSet: string
           sort: string
           sortDefault: string
@@ -644,6 +653,8 @@ export interface TranslationResources {
           form: {
             actions: {
               add: string
+              cancelEdit: string
+              saveEdit: string
             }
             example: string
             labels: {
@@ -656,6 +667,8 @@ export interface TranslationResources {
               builtin: string
               group: string
               groups: string
+              subRule: string
+              subRules: string
             }
             position: {
               append: string
@@ -664,6 +677,7 @@ export interface TranslationResources {
               prependHint: string
             }
             preview: string
+            previewEdit: string
             previewValue: string
             toggles: {
               noResolve: string
@@ -673,11 +687,14 @@ export interface TranslationResources {
               duplicate: string
               invalidPort: string
               invalidRule: string
+              noSubRules: string
+              subRuleTarget: string
             }
           }
           list: {
             actions: {
               delete: string
+              edit: string
               remove: string
               restore: string
             }
@@ -787,6 +804,14 @@ export interface TranslationResources {
         }
       }
       page: {
+        actions: {
+          myRules: string
+        }
+        list: {
+          own: string
+          ownHint: string
+          setSize: string
+        }
         loadFailed: string
         provider: {
           title: string
@@ -851,6 +876,7 @@ export interface TranslationResources {
               language: string
               layoutSetting: string
               misc: string
+              newYearDecor: string
               startupScript: string
               subNotifications: string
               themeMode: string
@@ -860,6 +886,7 @@ export interface TranslationResources {
             }
             hints: {
               deviceIdentity: string
+              newYearDecor: string
               subNotifications: string
               windowFitContent: string
             }
@@ -939,6 +966,7 @@ export interface TranslationResources {
             alreadyLatestVersion: string
             changeFailed: string
             changeSuccess: string
+            dnsCacheFlushed: string
             geoDataUpdated: string
             restartSuccess: string
             upgradeFailed: string
@@ -1004,6 +1032,7 @@ export interface TranslationResources {
             message: string
             title: string
           }
+          serviceNeeded: string
           startCoreFirst: string
           upgradeHint: string
           variants: {
@@ -1354,6 +1383,7 @@ export interface TranslationResources {
               clashCore: string
               dnsOverwrite: string
               external: string
+              flushDnsCache: string
               ipv6: string
               logLevel: string
               openUwpTool: string

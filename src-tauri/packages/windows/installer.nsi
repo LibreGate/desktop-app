@@ -7,6 +7,21 @@ ManifestDPIAwareness PerMonitorV2
 !else
   SetCompressor /SOLID "{{compression}}"
 !endif
+!if "{{compression}}" == "lzma"
+  ; Два ядра почти одинаковы: второе сжимается в разы лучше, когда словарь больше
+  ; одного ядра. makensis 32-битный, и памяти на такой словарь может не хватить —
+  ; тогда сборка упала бы, поэтому сначала проба с запасом.
+  !tempfile DICT_PROBE
+  !appendfile /CHARSET=UTF8 "${DICT_PROBE}" 'SetCompressor /SOLID lzma$\nSetCompressorDictSize 96$\nOutFile "${DICT_PROBE}.exe"$\nSection$\nSectionEnd$\n'
+  !makensis '-V1 -INPUTCHARSET UTF8 "${DICT_PROBE}"' DICT_PROBE_EXIT
+  !if "${DICT_PROBE_EXIT}" == "0"
+    SetCompressorDictSize 80
+  !else
+    !warning "the build with a large LZMA dictionary failed, using the default one"
+  !endif
+  !delfile /nonfatal "${DICT_PROBE}"
+  !delfile /nonfatal "${DICT_PROBE}.exe"
+!endif
 
 !include MUI2.nsh
 !include FileFunc.nsh
@@ -476,6 +491,60 @@ Var PowerShellExe
   ${EndIf}
 !macroend
 
+; Порт и токен экземпляра — те же, что у встроенного сервера приложения.
+!define SINGLETON_PORT "33331"
+
+; Работающее приложение закрывается своим выходом: он снимает системный прокси.
+; Снятие процесса (CheckIfAppIsRunning) остаётся на случай, если оно не ответило
+; или не закрылось. Сервер приложения уже закрыт, а процесс жив — выход идёт,
+; его дожидаемся.
+!macro CloseTheRunningApp
+  Push $PassiveMode
+  !if "${INSTALLMODE}" == "currentUser"
+    nsis_tauri_utils::FindProcessCurrentUser "${MAINBINARYNAME}.exe"
+  !else
+    nsis_tauri_utils::FindProcess "${MAINBINARYNAME}.exe"
+  !endif
+  Pop $R0
+  ${If} $R0 = 0
+    ${IfNot} ${Silent}
+    ${AndIf} $PassiveMode != 1
+      ; Шаблон подставляет имя продукта на место двойных фигурных скобок, а в
+      ; строках языка заполнитель остаётся как есть.
+      StrCpy $R3 "{"
+      StrCpy $R3 "$R3$R3product_name}"
+      StrCpy $R3 "$R3}"
+      nsis_tauri_utils::StrReplace "$(appRunningOkKill)" "$R3" "${PRODUCTNAME}"
+      Pop $R1
+      nsis_tauri_utils::StrReplace "$(appRunning)" "$R3" "${PRODUCTNAME}"
+      Pop $R2
+      MessageBox MB_OKCANCEL "$R1" IDOK +2
+      Abort "$R2"
+      ; Согласие на закрытие уже дано: в пассивном режиме CheckIfAppIsRunning
+      ; не спрашивает второй раз.
+      StrCpy $PassiveMode 1
+    ${EndIf}
+    !insertmacro FindPowerShell
+    !insertmacro ExportInstallDir
+    DetailPrint "Asking ${PRODUCTNAME} to quit..."
+    nsExec::ExecToLog /TIMEOUT=40000 `"$PowerShellExe" -NoProfile -NonInteractive -Command "$$app = Get-NetTCPConnection -LocalAddress 127.0.0.1 -LocalPort ${SINGLETON_PORT} -State Listen -EA 0 | Select -First 1; if ($$app) { try { $$r = [Net.HttpWebRequest]::Create('http://127.0.0.1:${SINGLETON_PORT}/commands/quit'); $$r.Proxy = $$null; $$r.Timeout = 5000; $$r.Headers.Add('x-instance-token', (Get-Content -LiteralPath (Join-Path $$env:LOCALAPPDATA '${BUNDLEID}\instance-token') -Raw -EA Stop).Trim()); $$r.GetResponse().Close() } catch { exit 0 }; Wait-Process -Id $$app.OwningProcess -Timeout 20 -EA 0; exit 0 }; $$exe = Join-Path $$env:CLOD_CLASH_INSTDIR '${MAINBINARYNAME}.exe'; $$ours = @(Get-CimInstance Win32_Process -EA Stop | ? { $$_.ExecutablePath -eq $$exe }); if ($$ours) { Wait-Process -Id $$ours.ProcessId -Timeout 20 -EA 0 }"`
+    Pop $R0
+  ${EndIf}
+  !insertmacro CheckIfAppIsRunning "${MAINBINARYNAME}.exe" "${PRODUCTNAME}"
+  Pop $PassiveMode
+!macroend
+
+; ExecutablePath процессов всегда длинный: путь установки с короткими
+; 8.3-именами разворачивается, иначе свои процессы не совпали бы с ним.
+!macro ExportInstallDir
+  System::Call 'kernel32::GetLongPathName(t "$INSTDIR", t .R9, i ${NSIS_MAX_STRLEN}) i .R8'
+  ${If} $R8 = 0
+  ${OrIf} $R8 >= ${NSIS_MAX_STRLEN}
+    StrCpy $R9 $INSTDIR
+  ${EndIf}
+  System::Call 'kernel32::SetEnvironmentVariable(t "CLOD_CLASH_INSTDIR", t "$R9")i'
+!macroend
+
 ; Наши ядра — процессы, чей исполняемый файл лежит в папке установки
 ; (`CLOD_CLASH_INSTDIR`): одноимённое ядро есть и у других программ.
 !define OUR_CORES "$$ours = 'verge-mihomo.exe', 'verge-mihomo-alpha.exe' | ForEach-Object { Join-Path $$env:CLOD_CLASH_INSTDIR $$_ }; $$cores = @(Get-CimInstance Win32_Process -ErrorAction Stop | Where-Object { $$ours -contains $$_.ExecutablePath })"
@@ -508,14 +577,7 @@ Var LegacyServiceStopped
 
 !macro CheckAllVergeProcesses
   !insertmacro FindPowerShell
-  ; ExecutablePath процессов всегда длинный: путь установки с короткими
-  ; 8.3-именами разворачивается, иначе свои ядра не совпали бы с ним.
-  System::Call 'kernel32::GetLongPathName(t "$INSTDIR", t .R9, i ${NSIS_MAX_STRLEN}) i .R8'
-  ${If} $R8 = 0
-  ${OrIf} $R8 >= ${NSIS_MAX_STRLEN}
-    StrCpy $R9 $INSTDIR
-  ${EndIf}
-  System::Call 'kernel32::SetEnvironmentVariable(t "CLOD_CLASH_INSTDIR", t "$R9")i'
+  !insertmacro ExportInstallDir
 
   ; Прежняя служба общая с другой программой и держит ядро одной из них за раз:
   ; останавливается, только если держит наше. 10 — наше, 11 — нет, иначе
@@ -742,8 +804,13 @@ Section WebView2
   ${Else}
     ReadRegStr $4 HKLM "SOFTWARE\Microsoft\EdgeUpdate\Clients\${WEBVIEW2APPGUID}" "pv"
   ${EndIf}
+  ; Версия 0.0.0.0 значит то же, что её отсутствие: WebView2 не установлен.
   ${If} $4 == ""
+  ${OrIf} $4 == "0.0.0.0"
     ReadRegStr $4 HKCU "SOFTWARE\Microsoft\EdgeUpdate\Clients\${WEBVIEW2APPGUID}" "pv"
+  ${EndIf}
+  ${If} $4 == "0.0.0.0"
+    StrCpy $4 ""
   ${EndIf}
 
   ${If} $4 == ""
@@ -787,8 +854,8 @@ Section WebView2
         ${If} $1 = 0
           DetailPrint "$(webview2InstallSuccess)"
         ${Else}
+          ; Установку это не срывает: приложение предложит поставить WebView2 само.
           DetailPrint "$(webview2InstallError)"
-          Abort "$(webview2AbortError)"
         ${EndIf}
       webview2_done:
     ${EndIf}
@@ -843,7 +910,7 @@ Section Install
   nsExec::Exec 'netsh advfirewall firewall add rule name="LibreGate Connect core (verge-mihomo-alpha.exe)" dir=in action=allow program="$INSTDIR\verge-mihomo-alpha.exe" enable=yes'
   Pop $0
 
-  !insertmacro CheckIfAppIsRunning "${MAINBINARYNAME}.exe" "${PRODUCTNAME}"
+  !insertmacro CloseTheRunningApp
   !insertmacro CheckAllVergeProcesses
 
   CreateDirectory "C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Startup"
@@ -985,7 +1052,7 @@ Section Uninstall
     !insertmacro NSIS_HOOK_PREUNINSTALL
   !endif
 
-  !insertmacro CheckIfAppIsRunning "${MAINBINARYNAME}.exe" "${PRODUCTNAME}"
+  !insertmacro CloseTheRunningApp
   !insertmacro CheckAllVergeProcesses
   !insertmacro RemoveVergeService
 
@@ -1071,6 +1138,22 @@ Section Uninstall
 
   ${If} $UpdateMode <> 1
     DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "${PRODUCTNAME}"
+    DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run" "${PRODUCTNAME}"
+    ; Uninstall may run elevated under another account than the one whose Run entry starts the app.
+    StrCpy $R0 0
+    ${Do}
+      EnumRegKey $R1 HKU "" $R0
+      ${If} $R1 == ""
+        ${ExitDo}
+      ${EndIf}
+      StrCpy $R3 "$R1\Software\Microsoft\Windows\CurrentVersion\Run"
+      ReadRegStr $R2 HKU "$R3" "${PRODUCTNAME}"
+      ${If} $R2 == "$\"$INSTDIR\${MAINBINARYNAME}.exe$\""
+        DeleteRegValue HKU "$R3" "${PRODUCTNAME}"
+        DeleteRegValue HKU "$R1\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run" "${PRODUCTNAME}"
+      ${EndIf}
+      IntOp $R0 $R0 + 1
+    ${Loop}
     nsExec::Exec 'schtasks /Delete /TN "${PRODUCTNAME}" /F'
     Pop $0
     nsExec::Exec 'schtasks /Delete /TN "${PRODUCTNAME} (Admin)" /F'

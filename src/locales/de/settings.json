@@ -142,6 +142,7 @@
           "clashCore": "Clash-Kern",
           "openUwpTool": "UWP-Tool öffnen",
           "updateGeoData": "Geo-Daten aktualisieren",
+          "flushDnsCache": "Clear the DNS cache",
           "tunnels": {
             "title": "Tunnel-Verwaltung",
             "localAddr": "Lokale Abhöradresse",
@@ -228,7 +229,8 @@
           "advancedMode": "Advanced mode",
           "subNotifications": "Subscription notifications",
           "deviceIdentity": "Device identification",
-          "windowFitContent": "Fenster an Inhalt anpassen"
+          "windowFitContent": "Fenster an Inhalt anpassen",
+          "newYearDecor": "New Year decorations"
         },
         "options": {
           "sysproxy": "System proxy",
@@ -237,7 +239,8 @@
         "hints": {
           "subNotifications": "Warn about the subscription running out of traffic or time. Off silences these alerts regardless of the provider settings.",
           "deviceIdentity": "Sends a hashed device id (x-hwid) with every subscription request so the provider can enforce its device limit. The raw machine id never leaves the device. Turning it off may make the provider refuse the subscription.",
-          "windowFitContent": "Das Fenster passt seine Höhe an den Inhalt an, damit nichts hinter einer Bildlaufleiste verschwindet. Ändern Sie die Fenstergröße von Hand, wird die Anpassung abgeschaltet und Ihre Größe bleibt erhalten."
+          "windowFitContent": "Das Fenster passt seine Höhe an den Inhalt an, damit nichts hinter einer Bildlaufleiste verschwindet. Ändern Sie die Fenstergröße von Hand, wird die Anpassung abgeschaltet und Ihre Größe bleibt erhalten.",
+          "newYearDecor": "From December 1 to January 31: tray icon, loading screen and home screen decorations"
         }
       },
       "advanced": {
@@ -369,6 +372,7 @@
     "clashCore": {
       "upgradeHint": "Each core updates from its own source: Mihomo from MetaCubeX, Clod Core from the clod-core releases. When the program folder is writable (usually macOS), the app downloads the core itself, checks its checksum and swaps the file, bringing the previous one back if the new core does not start. Otherwise the core updates through the service; without the service it updates together with the app.",
       "startCoreFirst": "Start the core first: only a running core can be updated.",
+      "serviceNeeded": "Here the core is updated through the background service of TUN mode. Without the service the core is updated together with the app.",
       "variants": {
         "release": "MetaCubeX, unpatched",
         "alpha": "Ours, with patches"
@@ -565,7 +569,7 @@
         "invalidRouteExcludeAddress": "Bitte geben Sie einen gültigen CIDR-Block ein",
         "routeExcludeAddressHint": "Es werden nur IPv4-/IPv6-CIDR-Blöcke unterstützt, z. B. 192.168.0.0/16 oder fd00::/8",
         "activeStack": "Aktiver Stack: {{stack}}",
-        "subscriptionStackCapped": "Der Anbieter hat den Stack {{stack}} angefordert; unter Windows muss der Core dafür manuell in der Firewall freigegeben werden, daher wird gvisor verwendet.",
+        "subscriptionStackCapped": "Der Anbieter hat den Stack {{stack}} angefordert; unter Windows muss der Core dafür manuell in der Firewall freigegeben werden, daher wird {{used}} verwendet.",
         "windowsStackFirewall": "Unter Windows müssen die Stacks system und mixed für den Kern in der Firewall für eingehende Verbindungen freigegeben werden — sonst fließt kein Tunnelverkehr",
         "emptyFollowsSubscription": "An empty field follows the subscription, or the core's default when the subscription is silent (MTU 9000, name Meta, utunN on macOS)."
       },
@@ -726,7 +730,8 @@
         "upgradeNoAnswer": "The core did not answer within {{seconds}} s after the update. If it does not come back by itself, press Restart.",
         "changeSuccess": "Kern erfolgreich gewechselt",
         "changeFailed": "Kernwechsel fehlgeschlagen",
-        "geoDataUpdated": "Der Core hat die GeoData-Aktualisierung entgegengenommen"
+        "geoDataUpdated": "Der Core hat die GeoData-Aktualisierung entgegengenommen",
+        "dnsCacheFlushed": "DNS cache cleared"
       },
       "clashService": {
         "uninstallSuccess": "Service erfolgreich deinstalliert",

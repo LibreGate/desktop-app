@@ -1,7 +1,9 @@
+#[cfg(target_os = "windows")]
+use crate::utils::resolve::webview_runtime;
 use crate::{
     core::{handle, notification::NotificationSystem},
     process::AsyncHandler,
-    utils::resolve::window::build_new_window,
+    utils::resolve::{page_watch, window::build_new_window},
 };
 use clash_verge_limiter::Limiter;
 use clash_verge_logging::{Type, logging};
@@ -277,6 +279,27 @@ impl WindowManager {
 
     pub fn create_window() -> Pin<Box<dyn Future<Output = bool> + Send>> {
         Box::pin(async move {
+            #[cfg(target_os = "windows")]
+            if let Some(why) = webview_runtime::why_there_can_be_no_window() {
+                logging!(error, Type::Window, "Окно не открыть: {:?}", why);
+                webview_runtime::help_with_the_window(why);
+                return false;
+            }
+
+            match Self::build_the_window().await {
+                Ok(()) => true,
+                Err(e) => {
+                    logging!(error, Type::Window, "Не удалось создать новое окно: {}", e);
+                    #[cfg(target_os = "windows")]
+                    webview_runtime::help_with_the_window(webview_runtime::NoWindow::Refused(e));
+                    false
+                }
+            }
+        })
+    }
+
+    pub fn build_the_window() -> Pin<Box<dyn Future<Output = Result<(), String>> + Send>> {
+        Box::pin(async move {
             logging!(info, Type::Window, "Начинаю создание главного окна");
 
             // Окно строит один строитель за раз: проверка метки и вставка окна
@@ -286,27 +309,19 @@ impl WindowManager {
             let _one_builder = ONE_BUILDER.lock().await;
             if Self::get_main_window().is_some() {
                 logging!(info, Type::Window, "Главное окно уже создано другим запросом");
-                return true;
+                return Ok(());
             }
 
             #[cfg(target_os = "macos")]
             Self::set_macos_activation_policy_regular();
 
-            match build_new_window().await {
-                Ok(_) => {
-                    logging!(
-                        info,
-                        Type::Window,
-                        "Новое окно успешно создано, ожидаю отрисовки фронтенда для показа"
-                    );
-
-                    true
-                }
-                Err(e) => {
-                    logging!(error, Type::Window, "Не удалось создать новое окно: {}", e);
-                    false
-                }
-            }
+            build_new_window().await?;
+            logging!(
+                info,
+                Type::Window,
+                "Новое окно успешно создано, ожидаю отрисовки фронтенда для показа"
+            );
+            Ok(())
         })
     }
 
@@ -321,6 +336,7 @@ impl WindowManager {
     pub fn destroy_main_window() -> WindowOperationResult {
         if let Some(window) = Self::get_main_window() {
             crate::core::notification::frontend_stopped_listening();
+            page_watch::the_page_is_lost();
             let _ = window.destroy();
             logging!(info, Type::Window, "Окно уничтожено");
             // Потоки страницы (трафик, соединения, журнал) у плагина живут
@@ -336,6 +352,31 @@ impl WindowManager {
             return WindowOperationResult::Destroyed;
         }
         WindowOperationResult::Failed
+    }
+
+    /// Дождаться, пока убранное окно исчезнет совсем — вместе с вопросом о
+    /// выходе, который приложение получает после последнего окна.
+    #[cfg(target_os = "windows")]
+    pub async fn wait_until_the_window_is_gone() {
+        // Новое окно показывает `show_main_window`, а он частые показы отклоняет.
+        tokio::time::sleep(Duration::from_millis(WINDOW_OPERATION_DEBOUNCE_MS)).await;
+        for _ in 0..100 {
+            if Self::get_main_window().is_none() {
+                break;
+            }
+            tokio::time::sleep(Duration::from_millis(100)).await;
+        }
+        let (passed, main_thread_has_passed) = tokio::sync::oneshot::channel();
+        let asked = handle::Handle::app_handle().run_on_main_thread(move || {
+            let _ = passed.send(());
+        });
+        if asked.is_err()
+            || tokio::time::timeout(ACTIVATE_TIMEOUT, main_thread_has_passed)
+                .await
+                .is_err()
+        {
+            logging!(warn, Type::Window, "Прежнее окно не подтвердило закрытие");
+        }
     }
 
     fn get_window_status_info() -> String {

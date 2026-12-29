@@ -1,5 +1,5 @@
 import dayjs from 'dayjs'
-import { useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import { MihomoWebSocket, type LogLevel } from 'tauri-plugin-mihomo-api'
 
 import { getClashLogs } from '@/services/cmds'
@@ -10,7 +10,7 @@ import { useClashLog } from './use-clash-log'
 import { useMihomoWsSubscription } from './use-mihomo-ws-subscription'
 
 const MAX_LOG_NUM = 1000
-const FLUSH_DELAY_MS = 50
+const FLUSH_DELAY_MS = 200
 type LogType = ILogItem['type']
 
 const DEFAULT_LOG_TYPES: LogType[] = ['debug', 'info', 'warning', 'error']
@@ -145,12 +145,12 @@ export const useLogData = (options?: { enabled?: boolean }) => {
     if (known) refresh()
   }, [logLevel, refresh])
 
-  const clearLogs = () => {
+  const clearLogs = useCallback(() => {
     if (subscriptionCacheKey) {
       initialLogsTaken.add(subscriptionCacheKey)
       setCacheData<ILogItem[]>([subscriptionCacheKey], [])
     }
-  }
+  }, [subscriptionCacheKey])
 
   return { response, clearLogs, allowedTypes }
 }

@@ -4,7 +4,15 @@
       "title": "Rule sets"
     },
     "title": "Reglas",
-    "loadFailed": "Could not read the core's rules"
+    "loadFailed": "Could not read the core's rules",
+    "actions": {
+      "myRules": "My rules"
+    },
+    "list": {
+      "own": "mine",
+      "ownHint": "Your rule — click to edit",
+      "setSize": "Rules in the set"
+    }
   },
   "feedback": {
     "notifications": {
@@ -27,13 +35,17 @@
           "noResolve": "Omitir resolución DNS"
         },
         "actions": {
-          "add": "Añadir regla"
+          "add": "Añadir regla",
+          "saveEdit": "Save rule",
+          "cancelEdit": "Cancel editing"
         },
         "validation": {
           "conditionRequired": "Falta la condición de la regla",
           "invalidRule": "Regla no válida",
           "invalidPort": "A port, a range (8000-9000) or several separated by “/” (80/443)",
-          "duplicate": "Esta regla ya está en tus reglas"
+          "duplicate": "Esta regla ya está en tus reglas",
+          "subRuleTarget": "Pick a sub-rule from the subscription",
+          "noSubRules": "The subscription has no sub-rules"
         },
         "position": {
           "prepend": "Al principio",
@@ -43,11 +55,14 @@
         },
         "example": "Ejemplo: {{example}}",
         "preview": "Se añadirá",
+        "previewEdit": "Will become",
         "previewValue": "valor",
         "policyGroups": {
           "groups": "Grupos de la suscripción",
           "builtin": "Integradas",
-          "group": "grupo"
+          "subRules": "Subscription sub-rules",
+          "group": "grupo",
+          "subRule": "sub-rule"
         }
       },
       "ruleGroups": {
@@ -156,7 +171,8 @@
         "actions": {
           "remove": "Quitar",
           "delete": "Eliminar de la suscripción",
-          "restore": "Restaurar"
+          "restore": "Restaurar",
+          "edit": "Edit"
         }
       },
       "footer": {

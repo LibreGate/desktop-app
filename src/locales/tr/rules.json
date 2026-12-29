@@ -4,7 +4,15 @@
       "title": "Rule sets"
     },
     "title": "Kurallar",
-    "loadFailed": "Could not read the core's rules"
+    "loadFailed": "Could not read the core's rules",
+    "actions": {
+      "myRules": "My rules"
+    },
+    "list": {
+      "own": "mine",
+      "ownHint": "Your rule — click to edit",
+      "setSize": "Rules in the set"
+    }
   },
   "feedback": {
     "notifications": {
@@ -27,13 +35,17 @@
           "noResolve": "Çözümleme Yok"
         },
         "actions": {
-          "add": "Kural ekle"
+          "add": "Kural ekle",
+          "saveEdit": "Save rule",
+          "cancelEdit": "Cancel editing"
         },
         "validation": {
           "conditionRequired": "Kural Koşulu Gerekli",
           "invalidRule": "Geçersiz Kural",
           "invalidPort": "A port, a range (8000-9000) or several separated by “/” (80/443)",
-          "duplicate": "Bu kural zaten kurallarınızda var"
+          "duplicate": "Bu kural zaten kurallarınızda var",
+          "subRuleTarget": "Pick a sub-rule from the subscription",
+          "noSubRules": "The subscription has no sub-rules"
         },
         "position": {
           "prepend": "Başa",
@@ -43,11 +55,14 @@
         },
         "example": "Örnek: {{example}}",
         "preview": "Eklenecek",
+        "previewEdit": "Will become",
         "previewValue": "değer",
         "policyGroups": {
           "groups": "Abonelik grupları",
           "builtin": "Yerleşik",
-          "group": "grup"
+          "subRules": "Subscription sub-rules",
+          "group": "grup",
+          "subRule": "sub-rule"
         }
       },
       "ruleGroups": {
@@ -156,7 +171,8 @@
         "actions": {
           "remove": "Kaldır",
           "delete": "Abonelikten sil",
-          "restore": "Geri al"
+          "restore": "Geri al",
+          "edit": "Edit"
         }
       },
       "footer": {

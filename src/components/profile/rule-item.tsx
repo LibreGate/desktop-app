@@ -1,35 +1,40 @@
 import { useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 import {
-  ArrowForwardRounded,
   DeleteRounded,
   DragIndicatorRounded,
+  EditRounded,
   UndoRounded,
 } from '@mui/icons-material'
 import { alpha, Box, IconButton, Tooltip } from '@mui/material'
 import { useTranslation } from 'react-i18next'
 
 import { TypeChip } from '@/components/base'
-import { outboundClass } from '@/components/connection/connection-text'
 import { seqActionLabelKey } from '@/components/profile/seq-action-label'
-import { policyName, ruleTypeName } from '@/utils/rule-labels'
+import { RuleTarget } from '@/components/rule/rule-target'
+import { splitRule } from '@/utils/rule-edit'
+import { ruleTypeName } from '@/utils/rule-labels'
 
 interface Props {
   type: 'prepend' | 'original' | 'delete' | 'append'
   ruleRaw: string
   onDelete: () => void
+  /** Нет — правило не открывается в форме (свои правила другого вида). */
+  onEdit?: () => void
+  selected?: boolean
 }
 
 export const RuleItem = (props: Props) => {
-  const { type, ruleRaw, onDelete } = props
+  const { type, ruleRaw, onDelete, onEdit, selected = false } = props
   const { t } = useTranslation()
   const sortable = type === 'prepend' || type === 'append'
-  const noResolve = ruleRaw.endsWith(',no-resolve')
-  const rule = ruleRaw.replace(',no-resolve', '')
-
-  const ruleType = rule.match(/^[^,]+/)?.[0] ?? ''
-  const proxyPolicy = rule.match(/[^,]+$/)?.[0] ?? ''
-  const ruleContent = rule.slice(ruleType.length + 1, -proxyPolicy.length - 1)
+  const {
+    type: ruleType,
+    content: ruleContent,
+    policy: proxyPolicy,
+    noResolve,
+    flags,
+  } = splitRule(ruleRaw)
 
   const $sortable = useSortable({ id: ruleRaw })
 
@@ -52,21 +57,17 @@ export const RuleItem = (props: Props) => {
       }
 
   const deleted = type === 'delete'
-  const policyClass = outboundClass(proxyPolicy)
-  const policyColor =
-    policyClass === 'cc-direct'
-      ? 'success.main'
-      : policyClass === 'cc-reject'
-        ? 'error.main'
-        : 'text.primary'
   const actionLabel = t(seqActionLabelKey(deleted, sortable))
+  const editLabel = t('rules.modals.editor.list.actions.edit')
 
   return (
     <Box
       ref={setNodeRef}
+      data-selected={selected}
+      onClick={onEdit}
       sx={({ palette }) => ({
         display: 'grid',
-        gridTemplateColumns: '18px 136px minmax(0, 1fr) auto 34px',
+        gridTemplateColumns: `18px 136px minmax(0, 1fr) auto ${sortable ? 72 : 34}px`,
         alignItems: 'center',
         columnGap: 1.25,
         minHeight: 44,
@@ -81,7 +82,22 @@ export const RuleItem = (props: Props) => {
           ? `inset 3px 0 0 ${palette.success.main}`
           : undefined,
         transform: CSS.Transform.toString(transform),
-        transition,
+        transition: [
+          transition,
+          'background-color 120ms cubic-bezier(0.2, 0, 0, 1)',
+        ]
+          .filter(Boolean)
+          .join(', '),
+        ...(onEdit
+          ? {
+              cursor: 'pointer',
+              '&:hover': { bgcolor: alpha(palette.text.primary, 0.1) },
+            }
+          : {}),
+        '&[data-selected="true"]': {
+          bgcolor: alpha(palette.primary.main, 0.14),
+          boxShadow: `inset 3px 0 0 ${palette.primary.main}`,
+        },
         zIndex: isDragging ? 1 : undefined,
         position: 'relative',
       })}
@@ -90,6 +106,7 @@ export const RuleItem = (props: Props) => {
         <Box
           {...attributes}
           {...listeners}
+          onClick={(e) => e.stopPropagation()}
           sx={{ display: 'flex', cursor: 'grab', color: 'text.disabled' }}
         >
           <DragIndicatorRounded sx={{ fontSize: 18 }} />
@@ -147,53 +164,45 @@ export const RuleItem = (props: Props) => {
         ) : null}
       </Box>
 
-      <Box
-        title={proxyPolicy}
-        sx={{
-          justifySelf: 'end',
-          maxWidth: 200,
-          display: 'flex',
-          alignItems: 'center',
-          gap: 0.75,
-          fontSize: 13,
-          color: 'text.secondary',
-          whiteSpace: 'nowrap',
-          overflow: 'hidden',
-        }}
-      >
-        <ArrowForwardRounded sx={{ fontSize: 14, color: 'text.disabled' }} />
-        <Box
-          component="span"
-          sx={{
-            fontWeight: 600,
-            color: policyColor,
-            overflow: 'hidden',
-            textOverflow: 'ellipsis',
-          }}
-        >
-          {policyName(t, proxyPolicy)}
-        </Box>
-        {noResolve ? (
-          <Box component="span" sx={{ color: 'text.disabled', fontSize: 11.5 }}>
-            · no-resolve
-          </Box>
-        ) : null}
-      </Box>
+      <RuleTarget
+        policy={proxyPolicy}
+        flags={noResolve ? ['no-resolve', ...flags] : flags}
+      />
 
-      <Tooltip title={actionLabel}>
-        <IconButton
-          size="small"
-          aria-label={actionLabel}
-          onClick={onDelete}
-          sx={{ color: deleted ? 'error.main' : 'text.secondary' }}
-        >
-          {deleted ? (
-            <UndoRounded fontSize="small" />
-          ) : (
-            <DeleteRounded fontSize="small" />
-          )}
-        </IconButton>
-      </Tooltip>
+      <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
+        {onEdit ? (
+          <Tooltip title={editLabel}>
+            <IconButton
+              size="small"
+              aria-label={editLabel}
+              onClick={(e) => {
+                e.stopPropagation()
+                onEdit()
+              }}
+              sx={{ color: selected ? 'primary.main' : 'text.secondary' }}
+            >
+              <EditRounded fontSize="small" />
+            </IconButton>
+          </Tooltip>
+        ) : null}
+        <Tooltip title={actionLabel}>
+          <IconButton
+            size="small"
+            aria-label={actionLabel}
+            onClick={(e) => {
+              e.stopPropagation()
+              onDelete()
+            }}
+            sx={{ color: deleted ? 'error.main' : 'text.secondary' }}
+          >
+            {deleted ? (
+              <UndoRounded fontSize="small" />
+            ) : (
+              <DeleteRounded fontSize="small" />
+            )}
+          </IconButton>
+        </Tooltip>
+      </Box>
     </Box>
   )
 }

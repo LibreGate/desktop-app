@@ -11,6 +11,7 @@ import {
   useRef,
   useState,
 } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import {
   BaseEmpty,
@@ -32,7 +33,9 @@ import type { ConnectedChain } from '@/services/proxy-chain-store'
 import { debugLog } from '@/utils/debug'
 import { isCorePolicy } from '@/utils/proxy-groups'
 
+import { flashLocated } from './locate-flash'
 import { ProxyRender } from './proxy-render'
+import { filterSort } from './use-filter-sort'
 import { type IRenderItem, useRenderList } from './use-render-list'
 
 const ProxyGroupsChain = lazy(() =>
@@ -59,6 +62,7 @@ function useProxyRenderState(
   activeSelectedGroup: string | null,
 ) {
   const { verge } = useVerge()
+  const { t } = useTranslation()
   const { renderList, onProxies, onHeadState } = useRenderList(
     mode,
     isChainMode,
@@ -80,6 +84,7 @@ function useProxyRenderState(
       renderList.find((item) => item.group?.name === groupName)?.headState,
     [renderList],
   )
+  const getGroupHeadStateNow = useStableCallback(getGroupHeadState)
 
   const timeout = effectiveLatencyTimeout(verge?.default_latency_timeout)
 
@@ -104,15 +109,28 @@ function useProxyRenderState(
     // но ТОЛЬКО когда группа свёрнута. У развёрнутой пустой список строк
     // означает, что ничего не совпало с фильтром, и мерить всё подряд, включая
     // отфильтрованное и встроенные DIRECT/REJECT, человек не просил.
-    const collapsed =
-      mode === 'rule' && getGroupHeadState(groupName)?.open === false
+    const headState = getGroupHeadState(groupName)
+    const group = renderList.find((e) => e.group?.name === groupName)?.group
+    const collapsed = mode === 'rule' && headState?.open === false
+    // Спрятанные как недоступные мерятся вместе с видимыми: иначе ожившему
+    // узлу не вернуться в список.
+    const shown =
+      headState?.hideFailed && group && !collapsed
+        ? filterSort(
+            group.all,
+            groupName,
+            headState.filterText,
+            0,
+            t('shared.labels.direct'),
+            {
+              matchCase: headState.filterMatchCase,
+              matchWholeWord: headState.filterMatchWholeWord,
+              useRegularExpression: headState.filterUseRegularExpression,
+            },
+          )
+        : rendered
     const proxies = (
-      rendered.length > 0
-        ? rendered
-        : collapsed
-          ? (renderList.find((e) => e.group?.name === groupName)?.group?.all ??
-            [])
-          : []
+      shown.length > 0 ? shown : collapsed ? (group?.all ?? []) : []
     ).filter((proxy) => !isCorePolicy(proxy.name)) // DIRECT, REJECT — не узлы
 
     debugLog(`[ProxyGroups] Найдено прокси: ${proxies.length}`)
@@ -125,12 +143,7 @@ function useProxyRenderState(
       debugLog(
         `[ProxyGroups] URL теста: ${delayManager.getUrl(groupName)}, тайм-аут: ${timeout}ms`,
       )
-      await delayManager.checkListDelay(
-        proxies,
-        groupName,
-        timeout,
-        renderList.find((e) => e.group?.name === groupName)?.group?.now,
-      )
+      await delayManager.checkListDelay(proxies, groupName, timeout, group?.now)
       debugLog(
         `[ProxyGroups] Тестирование задержки завершено, группа: ${groupName}`,
       )
@@ -141,9 +154,11 @@ function useProxyRenderState(
       )
     } finally {
       checkingGroupsRef.current.delete(groupName)
-      const headState = getGroupHeadState(groupName)
-      if (headState?.sortType === 1) {
-        onHeadState(groupName, { sortType: headState.sortType })
+      // Замеры переставляют и прячут строки только при пересборке списка;
+      // состояние группы — нынешнее, его могли переключить во время проверки.
+      const latest = getGroupHeadStateNow(groupName)
+      if (latest?.sortType === 1 || latest?.hideFailed) {
+        onHeadState(groupName, {})
       }
       onProxies()
     }
@@ -336,11 +351,12 @@ function ChainProxyGroups(props: {
             item.proxyCol?.some((proxy) => proxy.name === now))),
     )
 
-    if (index >= 0) {
+    if (index >= 0 && now) {
       virtualizer.scrollToIndex(index, {
         align: 'center',
         behavior: 'smooth',
       })
+      flashLocated(name, now)
     }
   })
 
@@ -486,11 +502,12 @@ function NormalProxyGroups(props: { mode: string }) {
           (e.type === 4 && e.proxyCol?.some((p) => p.name === now))),
     )
 
-    if (index >= 0) {
+    if (index >= 0 && now) {
       stickyListRef.current?.scrollToIndex(index, {
         align: 'center',
         behavior: 'smooth',
       })
+      flashLocated(name, now)
     }
   })
 

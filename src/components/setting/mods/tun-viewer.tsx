@@ -30,19 +30,20 @@ import { areValidIpCidrs } from '@/utils/network'
 import {
   TUN_RESET,
   dnsHijackSetting,
+  mayReplaceSubscriptionStack,
   mtuIsValid,
   stackLabel,
+  stackNeedsFirewall,
   tunFieldsFrom,
   tunOverrides,
   tunSavePatch,
+  tunSaveSteps,
   tunUnsavedCount,
 } from '@/utils/tun-window'
 
 import { StackModeSwitch } from './stack-mode-switch'
 
 const OS = getSystem()
-
-const CAPPED_STACKS = ['system', 'mixed']
 
 const FRESH = {
   ...tunFieldsFrom(TUN_RESET, undefined, OS),
@@ -72,7 +73,16 @@ export function TunViewer({ ref }: { ref?: Ref<DialogRef> }) {
     runtime?.tun?.stack ??
     ''
   ).toLowerCase()
-  const stackChosenByHand = (values.stack || 'auto').toLowerCase() !== 'auto'
+  // Применён стек сохранённого выбора: снятый, но не сохранённый — ещё чужой.
+  const stackChosenByHand = [values.stack, initial.stack].some(
+    (stack) => (stack || 'auto').toLowerCase() !== 'auto',
+  )
+
+  const mayReplaceStack = mayReplaceSubscriptionStack(
+    OS,
+    stackChosenByHand,
+    effectiveStack,
+  )
 
   const { data: subscriptionStack } = useQuery({
     queryKey: ['subscriptionTunStack', current?.uid, current?.updated ?? 0],
@@ -88,21 +98,12 @@ export function TunViewer({ ref }: { ref?: Ref<DialogRef> }) {
         return null
       }
     },
-    enabled:
-      OS === 'windows' &&
-      open &&
-      Boolean(current?.uid) &&
-      !stackChosenByHand &&
-      effectiveStack === 'gvisor',
+    enabled: open && Boolean(current?.uid) && mayReplaceStack,
     staleTime: 30000,
   })
 
   const stackCapped =
-    OS === 'windows' &&
-    !stackChosenByHand &&
-    Boolean(subscriptionStack) &&
-    CAPPED_STACKS.includes(subscriptionStack as string) &&
-    effectiveStack === 'gvisor'
+    mayReplaceStack && stackNeedsFirewall(subscriptionStack ?? '')
 
   const withDraft = {
     ...values,
@@ -167,11 +168,12 @@ export function TunViewer({ ref }: { ref?: Ref<DialogRef> }) {
         return
       }
 
-      if (JSON.stringify(overrides) !== JSON.stringify(savedOverrides)) {
+      const steps = tunSaveSteps(tunToSave, savedOverrides, overrides)
+      if (steps.settings) {
         await patchVerge(overrides)
         mutateVerge({ ...verge, ...overrides })
       }
-      if (Object.keys(tunToSave).length > 0) {
+      if (steps.core) {
         await patchClash({ tun: tunToSave })
       }
       setOpen(false)
@@ -239,12 +241,11 @@ export function TunViewer({ ref }: { ref?: Ref<DialogRef> }) {
         help(
           t('settings.modals.tun.messages.subscriptionStackCapped', {
             stack: subscriptionStack,
+            used: stackLabel(effectiveStack),
           }),
         )}
       {OS === 'windows' &&
-        CAPPED_STACKS.includes(
-          (tunRuntimeStack ?? values.stack).toLowerCase(),
-        ) &&
+        stackNeedsFirewall(tunRuntimeStack ?? values.stack) &&
         help(
           t('settings.modals.tun.messages.windowsStackFirewall'),
           'warning.main',
