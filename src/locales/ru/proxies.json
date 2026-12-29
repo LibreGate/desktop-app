@@ -50,9 +50,9 @@
       "exitNode": "Выход",
       "nodeCount": "{{count}} узла",
       "nodeCount_one": "{{count}} узел",
+      "noGroups": "Нет доступных групп прокси",
       "nodeCount_few": "{{count}} узла",
-      "nodeCount_many": "{{count}} узлов",
-      "noGroups": "Нет доступных групп прокси"
+      "nodeCount_many": "{{count}} узлов"
     },
     "messages": {
       "directMode": "Прямой режим",

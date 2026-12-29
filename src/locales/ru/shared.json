@@ -229,9 +229,9 @@
     "noChanges": "Изменений нет",
     "unsaved": "Не сохранено: {{count}} изменения",
     "unsaved_one": "Не сохранено: {{count}} изменение",
+    "reset": "Сбросить",
     "unsaved_few": "Не сохранено: {{count}} изменения",
-    "unsaved_many": "Не сохранено: {{count}} изменений",
-    "reset": "Сбросить"
+    "unsaved_many": "Не сохранено: {{count}} изменений"
   },
   "options": {
     "fromSubscription": "Как в подписке",

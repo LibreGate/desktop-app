@@ -5,25 +5,25 @@ notifications:
     body: Окно приложения показано или скрыто.
   clashModeChanged:
     title: Смена режима
-    body: "Режим: {mode}."
+    body: 'Режим: {mode}.'
   systemProxyToggled:
     title: Системный прокси
     'on': Системный прокси включён.
     'off': Системный прокси выключен.
-    writeFailed: "Система не приняла настройки прокси: {reason}"
-    failed: "Системный прокси не переключён: {reason}"
-    coreNotRunning: "Системный прокси не включён: ядро не запущено."
+    writeFailed: 'Система не приняла настройки прокси: {reason}'
+    failed: 'Системный прокси не переключён: {reason}'
+    coreNotRunning: 'Системный прокси не включён: ядро не запущено.'
   tunModeToggled:
     title: Режим TUN
     'on': Режим TUN включён.
     'off': Режим TUN выключен.
   tunSetup:
-    busy: "Настройка службы уже идёт — дождитесь окончания и попробуйте ещё раз"
-    pending: "Запрос прав системы ещё открыт — подтвердите его и включите TUN ещё раз"
-    volumeWithoutRights: "TUN недоступен для копии на флешке FAT/exFAT — перенесите программу на диск NTFS"
-    rightsDeclined: "Запрос прав отклонён — без него фоновую службу не поставить, режим TUN остаётся выключенным"
-    setupFailed: "Не удалось установить фоновую службу, режим TUN остаётся выключенным"
-    serviceSilent: "Фоновая служба установлена, но не отвечает — режим TUN пока не работает. Попробуйте починить её: Настройки, значок ключа рядом с тумблером «Режим TUN»"
+    busy: Настройка службы уже идёт — дождитесь окончания и попробуйте ещё раз
+    pending: Запрос прав системы ещё открыт — подтвердите его и включите TUN ещё раз
+    volumeWithoutRights: TUN недоступен для копии на флешке FAT/exFAT — перенесите программу на диск NTFS
+    rightsDeclined: Запрос прав отклонён — без него фоновую службу не поставить, режим TUN остаётся выключенным
+    setupFailed: Не удалось установить фоновую службу, режим TUN остаётся выключенным
+    serviceSilent: 'Фоновая служба установлена, но не отвечает — режим TUN пока не работает. Попробуйте починить её: Настройки, значок ключа рядом с тумблером «Режим TUN»'
   connectMethodLocked:
     body: Способ подключения задан провайдером.
   lightweightModeEntered:
@@ -32,7 +32,7 @@ notifications:
   profilesReactivated:
     title: Подписка
     body: Подписка применена заново.
-    failed: "Подписка не применена заново: {reason}"
+    failed: 'Подписка не применена заново: {reason}'
   appQuit:
     title: Скорый выход
     body: Приложение скоро завершит работу.
@@ -40,16 +40,16 @@ notifications:
     title: Выход отменён
     body: Ядро не остановилось, приложение продолжает работать.
   sysproxyLeftBehind:
-    body: "Не удалось снять системный прокси при выходе. Он всё ещё указывает на приложение: пока вы не уберёте его в настройках системы или не запустите приложение снова, интернет через него не пойдёт."
+    body: 'Не удалось снять системный прокси при выходе. Он всё ещё указывает на приложение: пока вы не уберёте его в настройках системы или не запустите приложение снова, интернет через него не пойдёт.'
   proxyHostGone:
-    body: "Адреса {host} у компьютера сейчас нет — системный прокси указывает на 127.0.0.1. Когда адрес появится, прокси вернётся на него."
+    body: Адреса {host} у компьютера сейчас нет — системный прокси указывает на 127.0.0.1. Когда адрес появится, прокси вернётся на него.
   proxyHostRefused:
-    body: "Списки раздачи в локальную сеть не пускают адрес {host} — системный прокси указывает на 127.0.0.1. Когда списки его пустят, прокси вернётся на него."
+    body: Списки раздачи в локальную сеть не пускают адрес {host} — системный прокси указывает на 127.0.0.1. Когда списки его пустят, прокси вернётся на него.
   coreUpdateRolledBack:
     body: Новое ядро падало после обновления — возвращено прежнее.
   coreRestart:
-    done: "Ядро перезапущено."
-    failed: "Ядро не перезапустилось: {reason}"
+    done: Ядро перезапущено.
+    failed: 'Ядро не перезапустилось: {reason}'
   updateReady:
     title: Обновление приложения
     body: Новая версия (v{version}) скачана и готова к установке.
@@ -59,10 +59,11 @@ notifications:
     notInstalled: Не удалось установить обновление. Попробуем снова при следующем запуске.
     cancelledNoRights: Установка отменена — нет прав администратора. Приложение продолжает работать.
     launchFailed: Не удалось запустить установщик обновления. Приложение продолжает работать.
-    portableByHand: "Портативная версия обновляется вручную: скачайте новую портативную со страницы релизов."
+    portableByHand: 'Портативная версия обновляется вручную: скачайте новую портативную со страницы релизов.'
+    byPackageManager: 'Эту копию обновляет менеджер пакетов: установите новую версию через него, например yay -Syu.'
   logOpenFailed:
     title: Журнал
-    body: "Не удалось открыть файл журнала. Он лежит в {path}."
+    body: Не удалось открыть файл журнала. Он лежит в {path}.
   subExpired:
     title: Подписка
     body: Подписка истекла.
@@ -77,134 +78,133 @@ common:
   modeSwitching: Подписка переключается — выберите режим, когда она откроется.
   updateInProgress: Эта подписка уже обновляется — дождитесь окончания.
   configApplying: Конфигурация сейчас применяется — попробуйте через пару секунд.
-  exitInProgress: "Приложение завершает работу: действие отклонено, пока идёт выход."
-  restoreNotApplied: "Копия восстановлена, но применить её настройки не удалось. Перезапустите приложение. Причина: {reason}"
+  exitInProgress: 'Приложение завершает работу: действие отклонено, пока идёт выход.'
+  restoreNotApplied: 'Копия восстановлена, но применить её настройки не удалось. Перезапустите приложение. Причина: {reason}'
 core:
-  updateAlreadyRunning: "обновление ядра уже идёт"
-  switchInProgress: "идёт смена ядра — обновите ядро, когда она закончится"
-  noBuildInRelease: "в релизе нет сборки {base}"
-  writeFailed: "не удалось записать {path}"
-  spareCopyNotRemoved: "не удалось убрать лишнюю копию ядра {path}"
-  foreignBackup: "рядом с ядром лежит копия прежнего ядра, отличная от работающего ({path}): верните её на место или удалите"
-  notRunningForUpdate: "ядро не запущено — запустите его и повторите обновление"
-  serviceBusyForUpgrade: "служба или ядро сейчас заняты — повторите обновление через несколько секунд"
-  serviceUnavailableForUpgrade: "фоновая служба сейчас недоступна — ядро работает как прежде"
-  notHandedToService: "ядро не удалось перевести под службу — причина в журнале приложения"
-  configNotForService: "с текущей конфигурацией ядро не перевести под службу: {reason}"
-  fileNotReplaceable: "файл ядра этой установки приложению не заменить"
-  noBuildForPlatform: "для этой платформы сборки ядра нет"
-  stoppedDuringUpdate: "ядро остановили, пока шло обновление — обновление отменено"
-  switchedDuringUpdate: "ядро сменили, пока шло обновление — обновление отменено"
-  newCoreDoesNotRun: "скачанное ядро не запускается"
-  previousNotRestored: "не удалось вернуть прежнее ядро"
-  previousNotSaved: "не удалось сохранить прежнее ядро"
-  newNotPlaced: "не удалось поставить новое ядро на место"
-  noSelfUpdate: "ядро этой установки само себя не обновляет"
-  notAnswering: "ядро не отвечает — обновлять нечего"
-  updateInProgress: "идёт обновление ядра — смените ядро, когда оно закончится"
-  previousStillRunning: "ядро прежнего запуска не остановилось — перезапуск отменён, оно продолжает работать"
-  previousNotStopped: "ядро прежнего запуска не остановилось — второй процесс не поднимаем"
-  refusedAtStartup: "ядро не запускается: конфиг отвергнут при запуске приложения — {reason}"
-  exitedWithoutAnswer: "ядро завершилось, не ответив"
-  notRunningProxyKept: "ядро не запущено — системный прокси оставлен как был"
-  portNotConfirmed: "ядро не подтвердило порт {port} — системный прокси оставлен как был"
-  queueClosed: "очередь применения конфига закрыта"
-  noAcceptedConfig: "принятого конфига ядра нет — конфиг ещё не собран или отвергнут ядром"
-  noFileName: "у пути ядра нет имени файла: {path}"
-  noAnswerInTime: "ядро не ответило за отведённое время"
-  reasonUnknown: "причина неизвестна"
-  noStopAnswer: "нет ответа за {secs} с"
-  diedWhileStarting: "процесс ядра {pid} завершился во время проверки готовности"
-  stillRunning: "процесс ядра {pid} не остановлен: он всё ещё в таблице процессов"
-  emptyBuild: "собранный конфиг пуст"
-  configNotApplied: "Конфигурация не применена: {reason}"
-  newCoreFailed: "новое ядро не запустилось — прежнее возвращено"
-  previousAlsoFailed: "и прежнее ядро тоже не поднялось: {reason}"
-  rollbackWriteFailed: "прежнее ядро не вернулось на место ({reason}), но ядро снова работает"
-  rollbackAndRestartFailed: "прежнее ядро не вернулось на место ({reason}), и ядро не поднялось: {restart}"
-  sourceNotSaved: "ядро приняло конфиг, но записать его источник не удалось: {reason}"
-  checkTimedOut: "Проверка конфига ядром не уложилась в {secs} с (таймаут)"
-  checkCrashed: "Процесс проверки завершился аварийно, код выхода: {code}"
-  checkInterrupted: "Процесс проверки был прерван"
+  updateAlreadyRunning: обновление ядра уже идёт
+  switchInProgress: идёт смена ядра — обновите ядро, когда она закончится
+  noBuildInRelease: в релизе нет сборки {base}
+  writeFailed: не удалось записать {path}
+  spareCopyNotRemoved: не удалось убрать лишнюю копию ядра {path}
+  foreignBackup: 'рядом с ядром лежит копия прежнего ядра, отличная от работающего ({path}): верните её на место или удалите'
+  notRunningForUpdate: ядро не запущено — запустите его и повторите обновление
+  serviceBusyForUpgrade: служба или ядро сейчас заняты — повторите обновление через несколько секунд
+  serviceUnavailableForUpgrade: фоновая служба сейчас недоступна — ядро работает как прежде
+  notHandedToService: ядро не удалось перевести под службу — причина в журнале приложения
+  configNotForService: 'с текущей конфигурацией ядро не перевести под службу: {reason}'
+  fileNotReplaceable: файл ядра этой установки приложению не заменить
+  noBuildForPlatform: для этой платформы сборки ядра нет
+  stoppedDuringUpdate: ядро остановили, пока шло обновление — обновление отменено
+  switchedDuringUpdate: ядро сменили, пока шло обновление — обновление отменено
+  newCoreDoesNotRun: скачанное ядро не запускается
+  previousNotRestored: не удалось вернуть прежнее ядро
+  previousNotSaved: не удалось сохранить прежнее ядро
+  newNotPlaced: не удалось поставить новое ядро на место
+  noSelfUpdate: ядро этой установки само себя не обновляет
+  notAnswering: ядро не отвечает — обновлять нечего
+  updateInProgress: идёт обновление ядра — смените ядро, когда оно закончится
+  previousStillRunning: ядро прежнего запуска не остановилось — перезапуск отменён, оно продолжает работать
+  previousNotStopped: ядро прежнего запуска не остановилось — второй процесс не поднимаем
+  refusedAtStartup: 'ядро не запускается: конфиг отвергнут при запуске приложения — {reason}'
+  exitedWithoutAnswer: ядро завершилось, не ответив
+  notRunningProxyKept: ядро не запущено — системный прокси оставлен как был
+  portNotConfirmed: ядро не подтвердило порт {port} — системный прокси оставлен как был
+  queueClosed: очередь применения конфига закрыта
+  noAcceptedConfig: принятого конфига ядра нет — конфиг ещё не собран или отвергнут ядром
+  noFileName: 'у пути ядра нет имени файла: {path}'
+  noAnswerInTime: ядро не ответило за отведённое время
+  reasonUnknown: причина неизвестна
+  noStopAnswer: нет ответа за {secs} с
+  diedWhileStarting: процесс ядра {pid} завершился во время проверки готовности
+  stillRunning: 'процесс ядра {pid} не остановлен: он всё ещё в таблице процессов'
+  emptyBuild: собранный конфиг пуст
+  configNotApplied: 'Конфигурация не применена: {reason}'
+  newCoreFailed: новое ядро не запустилось — прежнее возвращено
+  previousAlsoFailed: 'и прежнее ядро тоже не поднялось: {reason}'
+  rollbackWriteFailed: прежнее ядро не вернулось на место ({reason}), но ядро снова работает
+  rollbackAndRestartFailed: 'прежнее ядро не вернулось на место ({reason}), и ядро не поднялось: {restart}'
+  sourceNotSaved: 'ядро приняло конфиг, но записать его источник не удалось: {reason}'
+  checkTimedOut: Проверка конфига ядром не уложилась в {secs} с (таймаут)
+  checkCrashed: 'Процесс проверки завершился аварийно, код выхода: {code}'
+  checkInterrupted: Процесс проверки был прерван
 service:
   adminInstallPrompt: Для установки системной службы требуются права администратора.
   adminUninstallPrompt: Для удаления системной службы требуются права администратора.
-  selinuxBlocked: >-
-    SELinux не дал запустить фоновую службу. Выполните: sudo chcon -t bin_t /var/lib/clod-clash-service/bin/clod-clash-service
+  selinuxBlocked: 'SELinux не дал запустить фоновую службу. Выполните: sudo chcon -t bin_t /var/lib/clod-clash-service/bin/clod-clash-service'
   translocatedCorePath: Приложение запущено из временного пути (App Translocation) и не может найти ядро. Переместите его в папку «Программы» и откройте заново.
-  noChannel: "служба не отвечает: её канала нет"
-  uninstallDeclined: "Удаление службы отменено — нет прав администратора. Служба и способ подключения остались как были."
-  uninstallFailed: "Не удалось удалить службу — подробности в журнале приложения."
-  connectFailed: "Не удалось подключиться к службе"
-  noStagingAnswer: "служба не вернула результат подмены рантайма"
-  noSessionAnswer: "служба не вернула сведения о сессии"
-  noStatusAnswer: "служба не вернула своё состояние"
-  unavailable: "Служба недоступна: {reason}"
+  noChannel: 'служба не отвечает: её канала нет'
+  uninstallDeclined: Удаление службы отменено — нет прав администратора. Служба и способ подключения остались как были.
+  uninstallFailed: Не удалось удалить службу — подробности в журнале приложения.
+  connectFailed: Не удалось подключиться к службе
+  noStagingAnswer: служба не вернула результат подмены рантайма
+  noSessionAnswer: служба не вернула сведения о сессии
+  noStatusAnswer: служба не вернула своё состояние
+  unavailable: 'Служба недоступна: {reason}'
 errors:
-  subscriptionNotImported: "Не удалось импортировать подписку: {reason}"
-  reorderFailed: "Не удалось изменить порядок подписок: {reason}"
-  onlyYamlFiles: "Импортировать можно только файлы .yaml или .yml"
-  notAFile: "Выбранный путь — не файл"
-  fileTooLarge: "Файл слишком большой"
-  subscriptionNotAdded: "Не удалось добавить подписку: {reason}"
-  secureChannelNeedsRemote: "Защищённый канал бывает только у подписки по ссылке"
-  noSubscriptionSelected: "Подписка не выбрана — настраивать DNS не для чего"
-  dnsPageNotMapping: "Страница DNS — не таблица YAML"
-  dnsPageUnparsable: "Страница DNS {path} не читается как YAML — исправьте или удалите файл"
-  dnsPageUnreadable: "Страницу DNS {path} не удалось прочитать: {reason}"
-  dnsPageUnusable: "Файл DNS {path} не подходит: {reason}"
-  subscriptionAddressChanged: "Адрес подписки изменился, пока шло обновление"
-  subscriptionArrivedEmpty: "Подписка пришла без содержимого"
-  subscriptionRemovedMeanwhile: "Подписку удалили, пока шла проверка — файл не заменён"
-  subscriptionMergedWithContent: "Содержимое подписки принимается до слияния в список, а не вместе с ним"
-  budgetSpent: "на этот адрес подписки отведённое время уже вышло"
-  budgetTimeout: "адрес подписки не ответил за отведённое время"
-  subscriptionUrlUnreadable: "Адрес подписки не читается ({reason}): {url}"
-  subscriptionUrlNoHost: "В адресе подписки нет сервера: {url}"
-  panelRefusedDevice: "Панель не пустила это устройство"
-  legacyTls: "Сервер подписки знает только устаревший TLS 1.0/1.1 — нужен TLS 1.2 или 1.3"
-  responseTooLarge: "Ответ больше {mib} МБ"
-  backupDamaged: "Настройки в копии повреждены"
-  backupNotFound: "Копия не найдена: {name}"
-  backupOnlyZip: "Подходят только копии .zip"
-  backupBadName: "Недопустимое имя копии: {name}"
-  backupExists: "Копия с таким именем уже есть: {name}"
-  backupNotImported: "Не удалось добавить копию: {reason}"
-  backupNotExported: "Не удалось сохранить копию: {reason}"
-  backupNotMoved: "Не удалось перенести копию: {reason}"
-  urlNotAllowed: "Такую ссылку приложение не открывает"
-  autostartNotChanged: "Не удалось изменить автозапуск: {reason}"
-  firewallNoCore: "Рядом с приложением нет файлов ядра"
-  firewallRuleNotAdded: "Не удалось добавить правило брандмауэра (код {code})"
-  uwpToolMissing: "Не найден инструмент снятия ограничений UWP"
-  proxyNotAccepted: "Система не приняла настройки прокси: {detail}"
-  proxyNotAcceptedDetail: "нужно {wanted}, в системе {actual}"
-  geoNotADatabase: "Скачанный {file} не похож на гео-базу"
-  fileNotCreated: "Не удалось создать {path}"
-  clipboardNotWritten: "Не удалось записать в буфер обмена: {reason}"
-  fileNotFound: "Файл не найден"
-  updateNoAnswer: "Нет ответа за {secs} с"
-  updateStalled: "Загрузка v{version} не получала данных {secs} с"
-  updateAlreadyInstalling: "Другое обновление уже устанавливается"
-  updateAlreadyDownloading: "Обновление уже загружается"
-  updateNotInstaller: "Скачанное обновление — не установщик Windows"
-  trayIconSizeMismatch: "Размер значка трея не совпадает с его данными"
-  trayIconEmpty: "Значок трея пустой"
-  connectionsSilent: "Поток соединений ядра не ответил за {timeout}"
-  dirNotADirectory: "{path} занят не каталогом"
-  dirOfAnotherUser: "{path} принадлежит другому пользователю"
-  socketPathTooLong: "Путь сокета {path} длиннее допустимого"
-  chainNodesMissing: "Узлов цепочки нет среди узлов подписки"
-  noCurrentSubscription: "Подписка не выбрана"
-  emptyChain: "Цепочка пустая"
-  retryAlsoFailed: "{first}; повтор: {again}"
-  chanRefused: "прослойка не приняла защищённый запрос ({status})"
-  settingsNotSaved: "и настройки не сохранились: {reason}"
+  subscriptionNotImported: 'Не удалось импортировать подписку: {reason}'
+  reorderFailed: 'Не удалось изменить порядок подписок: {reason}'
+  onlyYamlFiles: Импортировать можно только файлы .yaml или .yml
+  notAFile: Выбранный путь — не файл
+  fileTooLarge: Файл слишком большой
+  subscriptionNotAdded: 'Не удалось добавить подписку: {reason}'
+  secureChannelNeedsRemote: Защищённый канал бывает только у подписки по ссылке
+  noSubscriptionSelected: Подписка не выбрана — настраивать DNS не для чего
+  dnsPageNotMapping: Страница DNS — не таблица YAML
+  dnsPageUnparsable: Страница DNS {path} не читается как YAML — исправьте или удалите файл
+  dnsPageUnreadable: 'Страницу DNS {path} не удалось прочитать: {reason}'
+  dnsPageUnusable: 'Файл DNS {path} не подходит: {reason}'
+  subscriptionAddressChanged: Адрес подписки изменился, пока шло обновление
+  subscriptionArrivedEmpty: Подписка пришла без содержимого
+  subscriptionRemovedMeanwhile: Подписку удалили, пока шла проверка — файл не заменён
+  subscriptionMergedWithContent: Содержимое подписки принимается до слияния в список, а не вместе с ним
+  budgetSpent: на этот адрес подписки отведённое время уже вышло
+  budgetTimeout: адрес подписки не ответил за отведённое время
+  subscriptionUrlUnreadable: 'Адрес подписки не читается ({reason}): {url}'
+  subscriptionUrlNoHost: 'В адресе подписки нет сервера: {url}'
+  panelRefusedDevice: Панель не пустила это устройство
+  legacyTls: Сервер подписки знает только устаревший TLS 1.0/1.1 — нужен TLS 1.2 или 1.3
+  responseTooLarge: Ответ больше {mib} МБ
+  backupDamaged: Настройки в копии повреждены
+  backupNotFound: 'Копия не найдена: {name}'
+  backupOnlyZip: Подходят только копии .zip
+  backupBadName: 'Недопустимое имя копии: {name}'
+  backupExists: 'Копия с таким именем уже есть: {name}'
+  backupNotImported: 'Не удалось добавить копию: {reason}'
+  backupNotExported: 'Не удалось сохранить копию: {reason}'
+  backupNotMoved: 'Не удалось перенести копию: {reason}'
+  urlNotAllowed: Такую ссылку приложение не открывает
+  autostartNotChanged: 'Не удалось изменить автозапуск: {reason}'
+  firewallNoCore: Рядом с приложением нет файлов ядра
+  firewallRuleNotAdded: Не удалось добавить правило брандмауэра (код {code})
+  uwpToolMissing: Не найден инструмент снятия ограничений UWP
+  proxyNotAccepted: 'Система не приняла настройки прокси: {detail}'
+  proxyNotAcceptedDetail: нужно {wanted}, в системе {actual}
+  geoNotADatabase: Скачанный {file} не похож на гео-базу
+  fileNotCreated: Не удалось создать {path}
+  clipboardNotWritten: 'Не удалось записать в буфер обмена: {reason}'
+  fileNotFound: Файл не найден
+  updateNoAnswer: Нет ответа за {secs} с
+  updateStalled: Загрузка v{version} не получала данных {secs} с
+  updateAlreadyInstalling: Другое обновление уже устанавливается
+  updateAlreadyDownloading: Обновление уже загружается
+  updateNotInstaller: Скачанное обновление — не установщик Windows
+  trayIconSizeMismatch: Размер значка трея не совпадает с его данными
+  trayIconEmpty: Значок трея пустой
+  connectionsSilent: Поток соединений ядра не ответил за {timeout}
+  dirNotADirectory: '{path} занят не каталогом'
+  dirOfAnotherUser: '{path} принадлежит другому пользователю'
+  socketPathTooLong: Путь сокета {path} длиннее допустимого
+  chainNodesMissing: Узлов цепочки нет среди узлов подписки
+  noCurrentSubscription: Подписка не выбрана
+  emptyChain: Цепочка пустая
+  retryAlsoFailed: '{first}; повтор: {again}'
+  chanRefused: прослойка не приняла защищённый запрос ({status})
+  settingsNotSaved: 'и настройки не сохранились: {reason}'
 tray:
   dashboard: Открыть окно
-  ruleMode: "Режим: По правилам"
-  globalMode: "Режим: Глобальный"
-  directMode: "Режим: Прямой"
+  ruleMode: 'Режим: По правилам'
+  globalMode: 'Режим: Глобальный'
+  directMode: 'Режим: Прямой'
   outboundModes: Режим
   rule: По правилам
   direct: Прямой
@@ -238,22 +238,28 @@ tray:
     'off': выкл.
     noProfile: нет
 dns:
-  missingProxies: "В подписке нет узла или группы {names} — ядро примет адрес, но сочтёт имя сетевым интерфейсом, и запросы к этому серверу не пройдут."
-  missingRuleSets: "В подписке нет набора правил {names} — ядро откажется загрузить такой конфиг."
-  subscriptionChanged: "Пока сохранялась страница, подписка сменилась. Откройте страницу DNS заново."
+  missingProxies: В подписке нет узла или группы {names} — ядро примет адрес, но сочтёт имя сетевым интерфейсом, и запросы к этому серверу не пройдут.
+  missingRuleSets: В подписке нет набора правил {names} — ядро откажется загрузить такой конфиг.
+  subscriptionChanged: Пока сохранялась страница, подписка сменилась. Откройте страницу DNS заново.
 windowTrouble:
   missing:
-    body: "Окно программы рисует Microsoft Edge WebView2 — компонент Windows, и на этом компьютере его нет. Пока его нет, программа работает только из трея.\n\nУстановить его? Понадобится интернет, после установки программа перезапустится."
+    body: |-
+      Окно программы рисует Microsoft Edge WebView2 — компонент Windows, и на этом компьютере его нет. Пока его нет, программа работает только из трея.
+
+      Установить его? Понадобится интернет, после установки программа перезапустится.
     agree: Установить
   installed:
-    body: "Microsoft Edge WebView2 установлен. Чтобы открыть окно, программу нужно перезапустить."
+    body: Microsoft Edge WebView2 установлен. Чтобы открыть окно, программу нужно перезапустить.
     agree: Перезапустить
   refused:
-    body: "Окно программы не открывается: {reason}\n\nПрограмма продолжает работать в трее. Установить Microsoft Edge WebView2 заново? Понадобится интернет."
+    body: |-
+      Окно программы не открывается: {reason}
+
+      Программа продолжает работать в трее. Установить Microsoft Edge WebView2 заново? Понадобится интернет.
     agree: Установить
   byHand:
-    body: "Окно по-прежнему не открыть: Microsoft Edge WebView2 не работает. Его можно установить со страницы Microsoft, а потом открыть окно из трея."
+    body: 'Окно по-прежнему не открыть: Microsoft Edge WebView2 не работает. Его можно установить со страницы Microsoft, а потом открыть окно из трея.'
     agree: Открыть страницу
   closed:
-    body: "Окно программы несколько раз переставало работать и закрыто. Программа продолжает работать в трее."
+    body: Окно программы несколько раз переставало работать и закрыто. Программа продолжает работать в трее.
     agree: Открыть окно
