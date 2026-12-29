@@ -10,7 +10,6 @@ on:
       - 'Cargo.lock'
       - 'src-tauri/Cargo.toml'
       - '.cargo/audit.toml'
-      - '.github/workflows/release-libregate.yml'
       - 'scripts/release-signing-config.mjs'
       - 'src-tauri/tauri*.conf.json'
       - 'pnpm-lock.yaml'
@@ -21,7 +20,6 @@ on:
       - 'Cargo.lock'
       - 'src-tauri/Cargo.toml'
       - '.cargo/audit.toml'
-      - '.github/workflows/release-libregate.yml'
       - 'scripts/release-signing-config.mjs'
       - 'src-tauri/tauri*.conf.json'
       - 'pnpm-lock.yaml'
@@ -48,7 +46,7 @@ jobs:
 
       # Заглушка в .cargo/audit.toml законна, только пока ringbuf не едет в
       # релиз. Ответ даёт сам cargo: дерево сборки с фичами по умолчанию (так
-      # собирает release-libregate.yml) для всех платформ.
+      # собирает release.yml в LibreGate/releases) для всех платформ.
       - name: Guard The Ignored Advisory
         shell: bash
         run: |
@@ -67,8 +65,10 @@ jobs:
 
           # Дерево ниже верно, только пока релиз собирается с фичами по
           # умолчанию: шаг tauri-action сверяется целиком, а не поиском флагов.
-          release=.github/workflows/release-libregate.yml
-          [ -f "$release" ] || fail "$release не найден — сторож не видит, как собирается релиз"
+          release=$RUNNER_TEMP/release.yml
+          curl -fsSL --retry 3 -o "$release" \
+            https://raw.githubusercontent.com/LibreGate/releases/main/.github/workflows/release.yml ||
+            fail "release.yml в LibreGate/releases не скачался — сторож не видит, как собирается релиз"
           args=$(grep -E '^[[:space:]]*args:' "$release" | sed 's/^[[:space:]]*//' || true)
           # Эталон собран printf: выражение GitHub в тексте шага подставилось бы
           # ещё до запуска (здесь matrix нет — осталась бы пустая строка).
