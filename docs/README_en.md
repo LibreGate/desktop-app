@@ -27,7 +27,8 @@
 
 ## What this is
 
-Paste a subscription link, press one button, and the computer is connected. Whatever the panel
+Sign in to your LibreGate account (by email or through Telegram) or paste a subscription link,
+press one button, and the computer is connected. Whatever the panel
 says about the subscription (plan, expiry, traffic, logo, announcements, links to the account
 page and support) is shown on the home screen.
 

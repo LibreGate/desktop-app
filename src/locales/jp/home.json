@@ -150,7 +150,7 @@
   "pages": {
     "simple": {
       "welcome": "Add your subscription",
-      "welcomeHint": "Paste the link your provider gave you. You can connect right after that.",
+      "welcomeHint": "Sign in to your LibreGate account or paste a subscription link.",
       "renewSubscription": "サブスクリプションを更新",
       "subscriptionPlaceholder": "https://…",
       "toAdvanced": "Advanced mode →"

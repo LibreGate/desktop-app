@@ -10,6 +10,7 @@ import {
   forgetLegacyConnections,
   legacyConnectedChains,
 } from '@/services/proxy-chain-store'
+import type { AccountSignIn, AccountTelegramStart } from '@/utils/account-login'
 import { enumText } from '@/utils/plugin-enum'
 import type { ProviderPicture } from '@/utils/provider-image'
 import type {
@@ -88,6 +89,18 @@ export async function saveProfileFile(index: string, fileData: string) {
 /** `false` — подписка с этим адресом уже была, второй не добавлено. */
 export async function importProfile(url: string, option?: IProfileOption) {
   return invoke<boolean>('import_profile', { url, option })
+}
+
+export async function accountLogin(email: string, password: string) {
+  return invoke<AccountSignIn>('account_login', { email, password })
+}
+
+export async function accountTelegramStart() {
+  return invoke<AccountTelegramStart>('account_telegram_start')
+}
+
+export async function accountTelegramPoll(token: string, pollSecret: string) {
+  return invoke<AccountSignIn>('account_telegram_poll', { token, pollSecret })
 }
 
 /** clod:chan — включить (с пробой) или выключить защищённый канал подписки. */

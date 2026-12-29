@@ -2,16 +2,22 @@
 
 Languages: **English** · [Русский](./PRIVACY_POLICY.ru.md)
 
-Effective: 31 October 2026. Applies to LibreGate Connect for Windows, macOS and Linux.
+Effective: 29 December 2026. Applies to LibreGate Connect for Windows, macOS and Linux.
 
 LibreGate Connect is a VPN client based on the open source projects Clash Verge Rev and Clod Clash. It is provided free of charge and as is.
 
-The app has no accounts of its own, shows no advertising, and contains no analytics or
-crash-reporting code. The authors run no server that receives data from the app. Everything
-described below covers the requests this app makes itself.
+The app shows no advertising and contains no analytics or crash-reporting code. Signing in to a
+LibreGate account is optional; apart from that sign-in, the authors run no server that receives
+data from the app. Everything described below covers the requests this app makes itself.
 
 **What the app sends, and where**
 
+*   **To the LibreGate account server, only when you sign in.** If you sign in with your email,
+    the app sends the email and password to `bot.libregate.xyz` over HTTPS. If you sign in
+    through Telegram, it asks the same server for a one-time code, opens the LibreGate bot, and
+    checks every few seconds whether you have confirmed. It then reads the list of your
+    subscriptions and ends the session. The password and session keys are not stored on the
+    computer. If you add a subscription by link, this server is not contacted.
 *   **To the subscription address you entered.** When the app downloads or refreshes a
     subscription, it requests the URL you entered with a `User-Agent` of the form
     `LibreGateConnect/<version>` (or the value you typed into the subscription's "User Agent" field)
@@ -104,7 +110,7 @@ described below covers the requests this app makes itself.
     servers listed in your subscription. The app does not inspect, store or forward that
     traffic anywhere else; where it ends up is defined by the configuration you supplied.
 
-Nothing else is transmitted. The app has no server of its own.
+Nothing else is transmitted.
 
 **What stays on the computer**
 
@@ -128,7 +134,8 @@ The app does not read the Wi-Fi name, location, camera, microphone or contacts.
 
 **Who is responsible for the data**
 
-The authors of LibreGate Connect do not receive, store or process the personal data of users and are
+Apart from the sign-in to a LibreGate account, which the LibreGate service is responsible for, the
+authors of LibreGate Connect do not receive, store or process the personal data of users and are
 therefore not the controller (operator) of it. The data that leaves your computer goes to:
 
 *   your subscription provider (LibreGate, if LibreGate issued the subscription) — it is the controller for the subscription requests, device

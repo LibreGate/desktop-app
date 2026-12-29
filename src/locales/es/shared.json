@@ -235,5 +235,40 @@
     "fromSubscription": "Como en la suscripción",
     "on": "Activada",
     "off": "Desactivada"
+  },
+  "account": {
+    "email": "Email",
+    "password": "Password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "login": "Sign in",
+    "loginTelegram": "Sign in with Telegram",
+    "noAccount": "No account?",
+    "registerWeb": "Sign up on the website",
+    "registerBot": "in the Telegram bot",
+    "forgotPassword": "Forgot password?",
+    "or": "or",
+    "useLink": "Paste a subscription link",
+    "useAccount": "Sign in to LibreGate",
+    "telegramWaiting": "Confirm the sign-in in the LibreGate bot, then come back here.",
+    "openTelegramApp": "Open the Telegram app",
+    "openTelegramWeb": "Open in the browser",
+    "choose": "Choose a subscription to add",
+    "unnamed": "Subscription No. {{id}}",
+    "until": "until {{date}}",
+    "inactive": "inactive",
+    "back": "Back to sign-in",
+    "problems": {
+      "credentials": "Wrong email or password. If you signed up through Telegram, sign in with Telegram.",
+      "emailFormat": "Check the email address: it looks mistyped.",
+      "unverified": "This email is not confirmed yet. Follow the link in the email from LibreGate and sign in again.",
+      "refused": "The server refused to sign in to this account. Try another way to sign in or paste a subscription link.",
+      "tooManyAttempts": "Too many attempts. Wait a little and try again.",
+      "server": "The LibreGate server is having trouble. Try again later or paste a subscription link.",
+      "unreachable": "Could not reach the LibreGate server. Check the internet connection or paste a subscription link.",
+      "expired": "The sign-in was not confirmed in time. Try again.",
+      "empty": "This account has no subscriptions. Get one on the website or in the Telegram bot.",
+      "withheld": "The server did not provide the subscription link. Copy it from your account page and paste it here."
+    }
   }
 }
