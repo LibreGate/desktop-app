@@ -85,13 +85,14 @@ export const pollSignIn = async ({
   now,
   deadline,
 }: PollOptions): Promise<AccountSignIn | undefined> => {
-  while (!stopped()) {
-    if (now() >= deadline) return { state: 'expired' }
+  while (now() < deadline) {
     await pause()
     if (stopped()) return undefined
+    // The link may have expired during the pause: nothing left to ask about.
+    if (now() >= deadline) break
     const answer = await poll()
     if (stopped()) return undefined
     if (answer.state !== 'waiting') return answer
   }
-  return undefined
+  return { state: 'expired' }
 }

@@ -73,4 +73,9 @@ describe('waiting for Telegram', () => {
   it('gives up at the deadline', async () => {
     assert.deepEqual(await run([], Infinity, 3), { state: 'expired' })
   })
+
+  it('does not ask once the deadline passed during the pause', async () => {
+    const answer = await run([{ state: 'waiting' }, signedIn(1)], Infinity, 2)
+    assert.deepEqual(answer, { state: 'expired' })
+  })
 })
