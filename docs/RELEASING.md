@@ -64,8 +64,8 @@
    * публикует, только когда проверки того же коммита на `main` (Clippy Lint с тестами Rust и
      Frontend Check) прошли; тег на коммите, которого нет на `main` или который не был вершиной
      пуша, не публикуется;
-   * прикладывает архив исходников тега без истории git: этого требует GPL-3.0, а `desktop-app`
-     приватный. Всё, что закоммичено, становится публичным;
+   * прикладывает архив исходников тега без истории git: по GPL-3.0 у тех, кто
+     скачивает сборку, должен быть доступ к её исходникам;
    * проверяет, что все ассеты на месте, и публикует релиз: галка pre-release ставится сама,
      если в версии есть дефис; тело — секция из `UPDATELOG.md` (без неё выпуск не начнётся);
    * раскладывает `latest.json`: в `updater-prerelease` всегда, в `updater` — только для версии
@@ -73,14 +73,16 @@
 
 ## Подготовка GitHub Actions
 
-Исходники лежат в приватном `LibreGate/desktop-app`. Сборка и публикация идут в публичном
-[LibreGate/releases](https://github.com/LibreGate/releases): раннеры там бесплатны, а клиент скачивает
-обновления без токена. Код `desktop-app` при этом не открывается, но журналы сборки видны всем.
+Исходники лежат в `LibreGate/desktop-app`, публичном форке
+[Clod Clash](https://github.com/Mrvibecodic/clod-clash). Сборка и публикация идут в
+[LibreGate/releases](https://github.com/LibreGate/releases), откуда клиент скачивает обновления. Оба
+репозитория публичные: раннеры бесплатны, а код и журналы сборки видны всем. Код `desktop-app` сборка
+читает встроенным `GITHUB_TOKEN`, отдельный токен не нужен.
 
 Тег `v*` в `desktop-app` запускает `release-libregate.yml`, а тот — `release.yml` в `releases`. Упавшую
 сборку перезапускайте в `releases`; там же её можно начать вручную по имени тега.
 
-В `LibreGate/desktop-app`, окружение `release`:
+В `LibreGate/desktop-app`, окружение `release` (доступно только тегам `v*`):
 
 | Тип | Имя | Значение |
 | --- | --- | --- |
@@ -90,7 +92,6 @@
 
 | Тип | Имя | Значение |
 | --- | --- | --- |
-| Secret | `SOURCE_TOKEN` | Fine-grained токен: владелец `LibreGate`, только репозиторий `desktop-app`, права Contents: Read-only и Actions: Read-only |
 | Secret | `LIBREGATE_UPDATER_PRIVATE_KEY` | Содержимое файла `.key` LibreGate |
 | Secret | `LIBREGATE_UPDATER_KEY_PASSWORD` | Пароль ключа |
 | Variable | `LIBREGATE_UPDATER_PUBLIC_KEY` | Содержимое файла `.key.pub` из той же пары |
