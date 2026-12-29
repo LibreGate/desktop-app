@@ -4,11 +4,14 @@ import { describe, it } from 'node:test'
 import {
   TUN_RESET,
   dnsHijackSetting,
+  mayReplaceSubscriptionStack,
   mtuIsValid,
+  stackNeedsFirewall,
   tunFieldsFrom,
   tunOverrides,
   tunPatch,
   tunSavePatch,
+  tunSaveSteps,
   tunUnsavedCount,
 } from './tun-window.ts'
 
@@ -24,6 +27,20 @@ const TEMPLATE = {
 const RUNTIME = { ...TEMPLATE, mtu: 1280, device: 'from-subscription' }
 
 describe('окно TUN', () => {
+  it('подмена стека подписки видна при любом стеке по умолчанию', () => {
+    for (const stack of ['mips', 'Mips', 'gvisor', 'gVisor']) {
+      assert.equal(mayReplaceSubscriptionStack('windows', false, stack), true)
+      assert.equal(stackNeedsFirewall(stack), false)
+    }
+    for (const stack of ['system', 'Mixed', '']) {
+      assert.equal(mayReplaceSubscriptionStack('windows', false, stack), false)
+    }
+    assert.equal(mayReplaceSubscriptionStack('windows', true, 'mips'), false)
+    assert.equal(mayReplaceSubscriptionStack('linux', false, 'mips'), false)
+    assert.equal(stackNeedsFirewall('System'), true)
+    assert.equal(stackNeedsFirewall(''), false)
+  })
+
   it('открыли и сохранили без изменений — в файл ничего не пишется', () => {
     for (const os of ['windows', 'linux', 'macos']) {
       const initial = tunFieldsFrom(TEMPLATE, RUNTIME, os)
@@ -160,6 +177,31 @@ describe('окно TUN', () => {
         tunOverrides({ ...defaults, dnsHijack: ' , ' }),
       ),
       0,
+    )
+  })
+
+  it('смена одного стека, strict-route или перехвата DNS тоже доходит до ядра', () => {
+    const saved = { stack: 'auto', strictRoute: 'auto', dnsHijack: 'auto' }
+    const initial = tunFieldsFrom(TEMPLATE, RUNTIME, 'windows')
+    const untouched = tunSavePatch(initial, initial, null, 'windows')
+    assert.deepEqual(untouched, {})
+    for (const changed of [
+      { ...saved, stack: 'system' },
+      { ...saved, strictRoute: 'on' },
+      { ...saved, dnsHijack: 'any:53' },
+    ]) {
+      assert.deepEqual(
+        tunSaveSteps(untouched, tunOverrides(saved), tunOverrides(changed)),
+        { settings: true, core: true },
+      )
+    }
+    assert.deepEqual(
+      tunSaveSteps(untouched, tunOverrides(saved), tunOverrides(saved)),
+      { settings: false, core: false },
+    )
+    assert.deepEqual(
+      tunSaveSteps({ mtu: 1400 }, tunOverrides(saved), tunOverrides(saved)),
+      { settings: false, core: true },
     )
   })
 })

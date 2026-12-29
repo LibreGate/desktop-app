@@ -4,7 +4,15 @@
       "title": "Rule sets"
     },
     "title": "규칙",
-    "loadFailed": "Could not read the core's rules"
+    "loadFailed": "Could not read the core's rules",
+    "actions": {
+      "myRules": "My rules"
+    },
+    "list": {
+      "own": "mine",
+      "ownHint": "Your rule — click to edit",
+      "setSize": "Rules in the set"
+    }
   },
   "feedback": {
     "notifications": {
@@ -27,13 +35,17 @@
           "noResolve": "해석 안함"
         },
         "actions": {
-          "add": "규칙 추가"
+          "add": "규칙 추가",
+          "saveEdit": "Save rule",
+          "cancelEdit": "Cancel editing"
         },
         "validation": {
           "conditionRequired": "규칙 조건 필요",
           "invalidRule": "잘못된 규칙",
           "invalidPort": "A port, a range (8000-9000) or several separated by “/” (80/443)",
-          "duplicate": "이미 추가된 규칙입니다"
+          "duplicate": "이미 추가된 규칙입니다",
+          "subRuleTarget": "Pick a sub-rule from the subscription",
+          "noSubRules": "The subscription has no sub-rules"
         },
         "position": {
           "prepend": "맨 앞",
@@ -43,11 +55,14 @@
         },
         "example": "예: {{example}}",
         "preview": "추가될 규칙",
+        "previewEdit": "Will become",
         "previewValue": "값",
         "policyGroups": {
           "groups": "구독 그룹",
           "builtin": "기본 제공",
-          "group": "그룹"
+          "subRules": "Subscription sub-rules",
+          "group": "그룹",
+          "subRule": "sub-rule"
         }
       },
       "ruleGroups": {
@@ -156,7 +171,8 @@
         "actions": {
           "remove": "빼기",
           "delete": "구독에서 삭제",
-          "restore": "복원"
+          "restore": "복원",
+          "edit": "Edit"
         }
       },
       "footer": {

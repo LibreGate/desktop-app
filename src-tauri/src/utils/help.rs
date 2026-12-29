@@ -581,6 +581,33 @@ mod tests {
     }
 
     #[test]
+    fn nobody_waits_for_what_the_window_or_the_core_can_do_alongside() {
+        use crate::utils::source_scan::{fn_body, production_code};
+
+        let lightweight = production_code(include_str!("../module/lightweight.rs"));
+        let open = fn_body(lightweight, "pub async fn wake_or_show()").unwrap_or_default();
+        let shown = open.find("show_main_window()");
+        let menu = open.find("refresh_lightweight_tray_state()");
+        assert!(
+            shown.zip(menu).is_some_and(|(shown, menu)| shown < menu),
+            "окно ждёт меню трея: {open}"
+        );
+
+        let resolve = production_code(include_str!("resolve/mod.rs"));
+        let setup = fn_body(resolve, "pub fn resolve_setup_async").unwrap_or_default();
+        assert!(
+            setup.contains("AsyncHandler::spawn(|| async { init_window().await })"),
+            "ядро ждёт окно: {setup}"
+        );
+        let built = setup.find("window.await");
+        let listens = setup.find("init_auto_lightweight_boot().await");
+        assert!(
+            built.zip(listens).is_some_and(|(built, listens)| built < listens),
+            "лёгкий режим слушает окно, которого ещё нет: {setup}"
+        );
+    }
+
+    #[test]
     fn small_duplicates_live_in_one_place() {
         use crate::utils::source_scan::{fn_body, production_code};
 
@@ -631,7 +658,7 @@ mod tests {
 
         let clash = production_code(include_str!("../cmd/clash.rs"));
         let apply = fn_body(clash, "pub async fn apply_dns_config(").unwrap_or_default();
-        assert_eq!(apply.matches("update_config_checked()").count(), 1, "{apply}");
+        assert_eq!(apply.matches("update_config_unless_unchanged()").count(), 1, "{apply}");
         assert!(!clash.contains("dns_page::PAGE_HEADER"));
 
         let init = production_code(include_str!("init.rs"));

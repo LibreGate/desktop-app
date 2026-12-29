@@ -142,6 +142,7 @@
           "clashCore": "Clashコア",
           "openUwpTool": "UWPツールを開く",
           "updateGeoData": "GeoDataを更新",
+          "flushDnsCache": "Clear the DNS cache",
           "tunnels": {
             "title": "トンネル管理",
             "localAddr": "ローカル待受アドレス",
@@ -228,7 +229,8 @@
           "advancedMode": "Advanced mode",
           "subNotifications": "Subscription notifications",
           "deviceIdentity": "Device identification",
-          "windowFitContent": "ウィンドウを内容に合わせる"
+          "windowFitContent": "ウィンドウを内容に合わせる",
+          "newYearDecor": "New Year decorations"
         },
         "options": {
           "sysproxy": "System proxy",
@@ -237,7 +239,8 @@
         "hints": {
           "subNotifications": "Warn about the subscription running out of traffic or time. Off silences these alerts regardless of the provider settings.",
           "deviceIdentity": "Sends a hashed device id (x-hwid) with every subscription request so the provider can enforce its device limit. The raw machine id never leaves the device. Turning it off may make the provider refuse the subscription.",
-          "windowFitContent": "内容の高さに合わせてウィンドウの大きさを調整し、スクロールバーに隠れる部分をなくします。手動でサイズを変更すると調整はオフになり、その大きさが保たれます。"
+          "windowFitContent": "内容の高さに合わせてウィンドウの大きさを調整し、スクロールバーに隠れる部分をなくします。手動でサイズを変更すると調整はオフになり、その大きさが保たれます。",
+          "newYearDecor": "From December 1 to January 31: tray icon, loading screen and home screen decorations"
         }
       },
       "advanced": {
@@ -369,6 +372,7 @@
     "clashCore": {
       "upgradeHint": "Each core updates from its own source: Mihomo from MetaCubeX, Clod Core from the clod-core releases. When the program folder is writable (usually macOS), the app downloads the core itself, checks its checksum and swaps the file, bringing the previous one back if the new core does not start. Otherwise the core updates through the service; without the service it updates together with the app.",
       "startCoreFirst": "Start the core first: only a running core can be updated.",
+      "serviceNeeded": "Here the core is updated through the background service of TUN mode. Without the service the core is updated together with the app.",
       "variants": {
         "release": "MetaCubeX, unpatched",
         "alpha": "Ours, with patches"
@@ -565,7 +569,7 @@
         "invalidRouteExcludeAddress": "有効な CIDR ブロックを入力してください",
         "routeExcludeAddressHint": "IPv4/IPv6 の CIDR のみ対応しています。例: 192.168.0.0/16、fd00::/8",
         "activeStack": "適用中のスタック: {{stack}}",
-        "subscriptionStackCapped": "プロバイダーは {{stack}} スタックを要求しましたが、Windows ではファイアウォールでコアを手動で許可する必要があるため、gvisor を使用します。",
+        "subscriptionStackCapped": "プロバイダーは {{stack}} スタックを要求しましたが、Windows ではファイアウォールでコアを手動で許可する必要があるため、{{used}} を使用します。",
         "windowsStackFirewall": "Windows では system と mixed スタックはファイアウォールでコアの受信接続を許可する必要があります。許可がないとトンネルの通信は流れません",
         "emptyFollowsSubscription": "An empty field follows the subscription, or the core's default when the subscription is silent (MTU 9000, name Meta, utunN on macOS)."
       },
@@ -726,7 +730,8 @@
         "upgradeNoAnswer": "The core did not answer within {{seconds}} s after the update. If it does not come back by itself, press Restart.",
         "changeSuccess": "コアの切り替えに成功しました。",
         "changeFailed": "コアの切り替えに失敗しました。",
-        "geoDataUpdated": "コアが GeoData の更新要求を受け付けました"
+        "geoDataUpdated": "コアが GeoData の更新要求を受け付けました",
+        "dnsCacheFlushed": "DNS cache cleared"
       },
       "clashService": {
         "uninstallSuccess": "サービスのアンインストールに成功しました。",

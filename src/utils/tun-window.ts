@@ -123,6 +123,16 @@ export const tunOverrides = (fields: TunOverrideFields) => ({
 const sameValue = (left: unknown, right: unknown) =>
   JSON.stringify(left ?? null) === JSON.stringify(right ?? null)
 
+/** Сами по себе настройки приложения конфиг не пересобирают — ядру нужен и второй шаг. */
+export const tunSaveSteps = (
+  patch: Record<string, unknown>,
+  savedOverrides: Record<string, unknown>,
+  overrides: Record<string, unknown>,
+) => {
+  const settings = !sameValue(savedOverrides, overrides)
+  return { settings, core: settings || Object.keys(patch).length > 0 }
+}
+
 /** Сколько записей поменяет «Сохранить» — счёт от сохранённого на диске, а не
  * от формы: форма не отличает снятое закрепление от закреплённого умолчания. */
 export function tunUnsavedCount(
@@ -147,6 +157,24 @@ export const STACKS = [
   { value: 'mixed', label: 'Mixed' },
   { value: 'mips', label: 'MIPS' },
 ]
+
+const CAPPED_STACKS = ['system', 'mixed']
+
+/** Стекам `system` и `mixed` на Windows нужно разрешение в брандмауэре. */
+export const stackNeedsFirewall = (stack: string) =>
+  CAPPED_STACKS.includes(stack.toLowerCase())
+
+/** Клиент мог заменить стек подписки: на Windows, при «Auto», применён не
+ * `system` и не `mixed`. Какой стек умолчание — знает только бэкенд. */
+export const mayReplaceSubscriptionStack = (
+  os: string,
+  chosenByHand: boolean,
+  effectiveStack: string,
+) =>
+  os === 'windows' &&
+  !chosenByHand &&
+  effectiveStack !== '' &&
+  !stackNeedsFirewall(effectiveStack)
 
 export const stackLabel = (value: string) =>
   STACKS.find((stack) => stack.value === value.toLowerCase())?.label ?? value

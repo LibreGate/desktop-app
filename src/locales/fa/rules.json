@@ -4,7 +4,15 @@
       "title": "Rule sets"
     },
     "title": "قوانین",
-    "loadFailed": "Could not read the core's rules"
+    "loadFailed": "Could not read the core's rules",
+    "actions": {
+      "myRules": "My rules"
+    },
+    "list": {
+      "own": "mine",
+      "ownHint": "Your rule — click to edit",
+      "setSize": "Rules in the set"
+    }
   },
   "feedback": {
     "notifications": {
@@ -27,13 +35,17 @@
           "noResolve": "بدون حل"
         },
         "actions": {
-          "add": "افزودن قانون"
+          "add": "افزودن قانون",
+          "saveEdit": "Save rule",
+          "cancelEdit": "Cancel editing"
         },
         "validation": {
           "conditionRequired": "شرط قانون الزامی است",
           "invalidRule": "قانون نامعتبر",
           "invalidPort": "A port, a range (8000-9000) or several separated by “/” (80/443)",
-          "duplicate": "این قانون از قبل در قوانین شما هست"
+          "duplicate": "این قانون از قبل در قوانین شما هست",
+          "subRuleTarget": "Pick a sub-rule from the subscription",
+          "noSubRules": "The subscription has no sub-rules"
         },
         "position": {
           "prepend": "ابتدا",
@@ -43,11 +55,14 @@
         },
         "example": "نمونه: {{example}}",
         "preview": "افزوده می‌شود",
+        "previewEdit": "Will become",
         "previewValue": "مقدار",
         "policyGroups": {
           "groups": "گروه‌های اشتراک",
           "builtin": "داخلی",
-          "group": "گروه"
+          "subRules": "Subscription sub-rules",
+          "group": "گروه",
+          "subRule": "sub-rule"
         }
       },
       "ruleGroups": {
@@ -156,7 +171,8 @@
         "actions": {
           "remove": "برداشتن",
           "delete": "حذف از اشتراک",
-          "restore": "بازگرداندن"
+          "restore": "بازگرداندن",
+          "edit": "Edit"
         }
       },
       "footer": {

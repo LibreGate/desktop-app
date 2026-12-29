@@ -23,7 +23,7 @@ clippy = ["tauri/test"]
 tracing = []
 
 [build-dependencies]
-tauri-build = { version = "2.7.0", features = [] }
+tauri-build = { version = "2.8.0", features = [] }
 
 [dependencies]
 clash-verge-draft = { workspace = true }
@@ -68,13 +68,16 @@ sysproxy = { git = "https://github.com/clash-verge-rev/sysproxy-rs", rev = "89ad
 network-interface = { version = "2.0.5", features = ["serde"] }
 netdev = { version = "0.46.3", default-features = false, features = ["gateway"] }
 tauri-plugin-shell = "2.3.5"
-tauri-plugin-dialog = "2.7.1"
+tauri-plugin-dialog = "2.9.0"
 tauri-plugin-deep-link = "2.4.9"
 tauri-plugin-window-state = "2.4.1"
 tauri-plugin-autostart = "2.5.1"
 tauri-plugin-global-shortcut = "2.3.2"
 tauri-plugin-updater = "2.14.1"
-zip = "9.0.5"
+zip = { version = "9.0.5", default-features = false, features = [
+  "deflate-flate2-zlib-rs",
+  "time",
+] }
 flate2 = "1.1"
 # Путь файла провайдера узлов у ядра: `proxies/<md5 адреса>`.
 md-5 = "0.10"
@@ -100,7 +103,7 @@ dark-light = { git = "https://github.com/rust-dark-light/dark-light", rev = "0f1
 windows-sys.workspace = true
 tokio-util = { version = "0.7.18", features = ["time"] }
 sha2 = "0.10.9"
-x25519-dalek = { version = "2.0.1", features = ["static_secrets"] }
+x25519-dalek = { version = "3.0.0", features = ["static_secrets"] }
 chacha20poly1305 = "0.10.1"
 hkdf = "0.12.4"
 hmac = "0.12.1"
@@ -142,6 +145,9 @@ objc2-app-kit = { version = "0.3.2", features = [
 deelevate = { workspace = true }
 runas = "=1.2.0"
 winreg = "0.56.0"
+# Те же версии, что у Tauri: сбои движка окна слушаются у его же объектов.
+webview2-com = "0.39.1"
+windows-core = "0.62.2"
 
 [lints]
 workspace = true

@@ -142,6 +142,7 @@
           "clashCore": "هسته Clash",
           "openUwpTool": "باز کردن ابزار UWP",
           "updateGeoData": "به‌روزرسانی GeoData",
+          "flushDnsCache": "Clear the DNS cache",
           "tunnels": {
             "title": "مدیریت تونل‌ها",
             "localAddr": "آدرس شنود محلی",
@@ -228,7 +229,8 @@
           "advancedMode": "Advanced mode",
           "subNotifications": "Subscription notifications",
           "deviceIdentity": "Device identification",
-          "windowFitContent": "تنظیم اندازه پنجره با محتوا"
+          "windowFitContent": "تنظیم اندازه پنجره با محتوا",
+          "newYearDecor": "New Year decorations"
         },
         "options": {
           "sysproxy": "System proxy",
@@ -237,7 +239,8 @@
         "hints": {
           "subNotifications": "Warn about the subscription running out of traffic or time. Off silences these alerts regardless of the provider settings.",
           "deviceIdentity": "Sends a hashed device id (x-hwid) with every subscription request so the provider can enforce its device limit. The raw machine id never leaves the device. Turning it off may make the provider refuse the subscription.",
-          "windowFitContent": "پنجره ارتفاع خود را با محتوا تنظیم می‌کند تا چیزی پشت نوار پیمایش پنهان نشود. اگر اندازه پنجره را دستی تغییر دهید، این تنظیم خاموش می‌شود و اندازه شما باقی می‌ماند."
+          "windowFitContent": "پنجره ارتفاع خود را با محتوا تنظیم می‌کند تا چیزی پشت نوار پیمایش پنهان نشود. اگر اندازه پنجره را دستی تغییر دهید، این تنظیم خاموش می‌شود و اندازه شما باقی می‌ماند.",
+          "newYearDecor": "From December 1 to January 31: tray icon, loading screen and home screen decorations"
         }
       },
       "advanced": {
@@ -369,6 +372,7 @@
     "clashCore": {
       "upgradeHint": "Each core updates from its own source: Mihomo from MetaCubeX, Clod Core from the clod-core releases. When the program folder is writable (usually macOS), the app downloads the core itself, checks its checksum and swaps the file, bringing the previous one back if the new core does not start. Otherwise the core updates through the service; without the service it updates together with the app.",
       "startCoreFirst": "Start the core first: only a running core can be updated.",
+      "serviceNeeded": "Here the core is updated through the background service of TUN mode. Without the service the core is updated together with the app.",
       "variants": {
         "release": "MetaCubeX, unpatched",
         "alpha": "Ours, with patches"
@@ -565,7 +569,7 @@
         "invalidRouteExcludeAddress": "لطفاً یک محدوده CIDR معتبر وارد کنید",
         "routeExcludeAddressHint": "فقط CIDRهای IPv4/IPv6 پشتیبانی می‌شوند، مانند 192.168.0.0/16 یا fd00::/8",
         "activeStack": "پشتهٔ فعال: {{stack}}",
-        "subscriptionStackCapped": "The provider asked for the {{stack}} stack; on Windows it needs the core allowed through the firewall by hand, so gvisor is used instead.",
+        "subscriptionStackCapped": "The provider asked for the {{stack}} stack; on Windows it needs the core allowed through the firewall by hand, so {{used}} is used instead.",
         "windowsStackFirewall": "در ویندوز پشته‌های system و mixed نیاز دارند هسته در فایروال برای اتصال‌های ورودی مجاز شود — بدون آن ترافیک تونل عبور نمی‌کند",
         "emptyFollowsSubscription": "An empty field follows the subscription, or the core's default when the subscription is silent (MTU 9000, name Meta, utunN on macOS)."
       },
@@ -726,7 +730,8 @@
         "upgradeNoAnswer": "The core did not answer within {{seconds}} s after the update. If it does not come back by itself, press Restart.",
         "changeSuccess": "هسته با موفقیت تغییر کرد",
         "changeFailed": "تغییر هسته ناموفق بود",
-        "geoDataUpdated": "هسته درخواست به‌روزرسانی GeoData را پذیرفت"
+        "geoDataUpdated": "هسته درخواست به‌روزرسانی GeoData را پذیرفت",
+        "dnsCacheFlushed": "DNS cache cleared"
       },
       "clashService": {
         "uninstallSuccess": "سرویس با موفقیت حذف نصب شد",

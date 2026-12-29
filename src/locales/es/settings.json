@@ -142,6 +142,7 @@
           "clashCore": "Núcleo de Clash",
           "openUwpTool": "Abrir herramienta UWP",
           "updateGeoData": "Actualizar GeoData",
+          "flushDnsCache": "Clear the DNS cache",
           "tunnels": {
             "title": "Gestión de Túneles",
             "localAddr": "Dirección de Escucha Local",
@@ -228,7 +229,8 @@
           "advancedMode": "Advanced mode",
           "subNotifications": "Subscription notifications",
           "deviceIdentity": "Device identification",
-          "windowFitContent": "Ajustar la ventana al contenido"
+          "windowFitContent": "Ajustar la ventana al contenido",
+          "newYearDecor": "New Year decorations"
         },
         "options": {
           "sysproxy": "System proxy",
@@ -237,7 +239,8 @@
         "hints": {
           "subNotifications": "Warn about the subscription running out of traffic or time. Off silences these alerts regardless of the provider settings.",
           "deviceIdentity": "Sends a hashed device id (x-hwid) with every subscription request so the provider can enforce its device limit. The raw machine id never leaves the device. Turning it off may make the provider refuse the subscription.",
-          "windowFitContent": "La ventana ajusta su altura al contenido para que nada quede detrás de una barra de desplazamiento. Si cambias el tamaño de la ventana a mano, el ajuste se desactiva y se conserva tu tamaño."
+          "windowFitContent": "La ventana ajusta su altura al contenido para que nada quede detrás de una barra de desplazamiento. Si cambias el tamaño de la ventana a mano, el ajuste se desactiva y se conserva tu tamaño.",
+          "newYearDecor": "From December 1 to January 31: tray icon, loading screen and home screen decorations"
         }
       },
       "advanced": {
@@ -369,6 +372,7 @@
     "clashCore": {
       "upgradeHint": "Each core updates from its own source: Mihomo from MetaCubeX, Clod Core from the clod-core releases. When the program folder is writable (usually macOS), the app downloads the core itself, checks its checksum and swaps the file, bringing the previous one back if the new core does not start. Otherwise the core updates through the service; without the service it updates together with the app.",
       "startCoreFirst": "Start the core first: only a running core can be updated.",
+      "serviceNeeded": "Here the core is updated through the background service of TUN mode. Without the service the core is updated together with the app.",
       "variants": {
         "release": "MetaCubeX, unpatched",
         "alpha": "Ours, with patches"
@@ -565,7 +569,7 @@
         "invalidRouteExcludeAddress": "Introduce un bloque CIDR válido",
         "routeExcludeAddressHint": "Solo se admiten bloques CIDR de IPv4/IPv6, como 192.168.0.0/16 o fd00::/8",
         "activeStack": "Pila activa: {{stack}}",
-        "subscriptionStackCapped": "El proveedor pidió la pila {{stack}}; en Windows requiere permitir manualmente el núcleo en el cortafuegos, por eso se usa gvisor.",
+        "subscriptionStackCapped": "El proveedor pidió la pila {{stack}}; en Windows requiere permitir manualmente el núcleo en el cortafuegos, por eso se usa {{used}}.",
         "windowsStackFirewall": "En Windows las pilas system y mixed requieren permitir al núcleo las conexiones entrantes en el firewall; sin esto el tráfico del túnel no fluirá",
         "emptyFollowsSubscription": "An empty field follows the subscription, or the core's default when the subscription is silent (MTU 9000, name Meta, utunN on macOS)."
       },
@@ -726,7 +730,8 @@
         "upgradeNoAnswer": "The core did not answer within {{seconds}} s after the update. If it does not come back by itself, press Restart.",
         "changeSuccess": "Núcleo cambiado con éxito",
         "changeFailed": "No se pudo cambiar el núcleo",
-        "geoDataUpdated": "El núcleo aceptó la solicitud de actualización de GeoData"
+        "geoDataUpdated": "El núcleo aceptó la solicitud de actualización de GeoData",
+        "dnsCacheFlushed": "DNS cache cleared"
       },
       "clashService": {
         "uninstallSuccess": "Servicio desinstalado con éxito",

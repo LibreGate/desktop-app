@@ -24,6 +24,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { CountryFlag } from '@/components/home/country-flag'
+import { SnowCap } from '@/components/home/new-year/decor'
 import { NoServersStatus } from '@/components/home/no-servers-status'
 import { FreezeMark } from '@/components/proxy/freeze-mark'
 import { useDrawerCapHeight } from '@/hooks/use-drawer-cap-height'
@@ -36,7 +37,7 @@ import { useProxySelection } from '@/hooks/use-proxy-selection'
 import { useServerDescriptions } from '@/hooks/use-server-descriptions'
 import { useVerge } from '@/hooks/use-verge'
 import { useVisibility } from '@/hooks/use-visibility'
-import { SHAPE, TINT } from '@/pages/_theme'
+import { SHAPE, SURFACE, TINT } from '@/pages/_theme'
 import {
   useAppRefreshers,
   useClashConfigData,
@@ -922,6 +923,7 @@ export const ServerSelectRow = ({ onOpen, connected }: RowProps) => {
       onClick={direct ? undefined : onOpen}
       {...(direct ? {} : pressable(onOpen))}
       sx={{
+        position: 'relative',
         alignItems: 'center',
         gap: 1.5,
         px: 1.75,
@@ -930,7 +932,7 @@ export const ServerSelectRow = ({ onOpen, connected }: RowProps) => {
         boxSizing: 'border-box',
         borderRadius: SHAPE.surface,
         cursor: direct ? 'default' : 'pointer',
-        bgcolor: 'background.paper',
+        ...SURFACE,
         boxShadow: 'var(--card-shadow)',
         transition: (theme) =>
           theme.transitions.create(
@@ -961,6 +963,7 @@ export const ServerSelectRow = ({ onOpen, connected }: RowProps) => {
         '&:hover': direct ? {} : { borderColor: 'primary.main' },
       }}
     >
+      <SnowCap kind="card" border={1} />
       {flagName ? <CountryFlag name={flagName} size={26} /> : null}
       <Box sx={{ flex: 1, minWidth: 0 }}>
         <Typography noWrap sx={{ fontSize: 14, fontWeight: 700 }}>

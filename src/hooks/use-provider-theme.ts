@@ -3,6 +3,7 @@ import useSWR from 'swr'
 import { useProfiles } from '@/hooks/use-profiles'
 import { useVerge } from '@/hooks/use-verge'
 import { getProfileBackground } from '@/services/cmds'
+import { PICTURE_FRESH_MS } from '@/utils/provider-image'
 
 export const useProviderTheme = () => {
   const { verge } = useVerge()
@@ -16,15 +17,21 @@ export const useProviderTheme = () => {
   const { data: background } = useSWR(
     uid ? ['profileBackground', uid] : null,
     ([, id]) => getProfileBackground(id as string),
-    { revalidateOnFocus: false },
+    { revalidateOnFocus: false, dedupingInterval: PICTURE_FRESH_MS },
   )
 
   if (!enabled) {
-    return { accent: undefined, mode: undefined, background: undefined }
+    return {
+      accent: undefined,
+      mode: undefined,
+      background: undefined,
+      hasBackground: false,
+    }
   }
   return {
     accent: current?.theme_accent,
     mode: current?.theme_mode,
     background: uid ? (background ?? undefined) : undefined,
+    hasBackground: uid !== undefined,
   }
 }

@@ -14,7 +14,7 @@ export default defineConfig({
     legacy({
       modernTargets: ['edge>=109', 'safari>=14'],
       renderLegacyChunks: false,
-      modernPolyfills: ['es.object.has-own', 'web.structured-clone'],
+      modernPolyfills: true,
       additionalModernPolyfills: [
         path.resolve('./src/polyfills/WeakRef.js'),
         path.resolve('./src/polyfills/RegExp.js'),
@@ -25,6 +25,11 @@ export default defineConfig({
     outDir: '../dist',
     emptyOutDir: true,
     chunkSizeWarningLimit: 4000,
+  },
+  css: {
+    preprocessorOptions: {
+      scss: { additionalData: `$os: '${process.platform}';\n` },
+    },
   },
   resolve: {
     alias: {

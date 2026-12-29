@@ -615,16 +615,27 @@ export const stopListeningNotices = async () => {
   return invoke<void>('stop_listening_notices')
 }
 
+/** Интерфейс показан; не дождавшись этого, бэкенд чинит окно. */
+export const pageIsUp = async () => {
+  return invoke<void>('page_is_up')
+}
+
 export const getConnectSessionStart = async () => {
   return invoke<number | null>('get_connect_session_start')
 }
 
-export const saveWindowSizeForMode = async (simple: boolean) => {
-  return invoke<void>('save_window_size_for_mode', { simple })
+export const saveWindowSizeForMode = async (
+  simple: boolean,
+  onHome: boolean,
+) => {
+  return invoke<void>('save_window_size_for_mode', { simple, onHome })
 }
 
-export const applyWindowSizeForMode = async (simple: boolean) => {
-  return invoke<void>('apply_window_size_for_mode', { simple })
+export const applyWindowSizeForMode = async (
+  simple: boolean,
+  onHome: boolean,
+) => {
+  return invoke<void>('apply_window_size_for_mode', { simple, onHome })
 }
 
 export const patchSelectedNode = async (group: string, node: string) => {
@@ -696,6 +707,7 @@ export interface CoreUpdaterStatus {
   core_running: boolean
   running?: string
   updating: boolean
+  service_would_help: boolean
 }
 
 export interface BundledCoreUpdate {

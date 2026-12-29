@@ -192,6 +192,9 @@ pub struct IVerge {
     pub tun_window_defaults_unpinned: Option<bool>,
 
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub tun_stack_unpinned: Option<bool>,
+
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub core_default_moved: Option<bool>,
 
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -214,6 +217,9 @@ pub struct IVerge {
 
     #[serde(skip_serializing_if = "Option::is_none")]
     pub enable_sub_notifications: Option<bool>,
+
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub enable_new_year_decor: Option<bool>,
 }
 
 #[derive(Default, Debug, Clone, Deserialize, Serialize)]
@@ -484,6 +490,7 @@ impl IVerge {
         patch!(env_type);
         patch!(core_log_keys_unpinned);
         patch!(tun_window_defaults_unpinned);
+        patch!(tun_stack_unpinned);
         patch!(core_default_moved);
         patch!(startup_script);
         patch!(enable_group_icon);
@@ -570,6 +577,7 @@ impl IVerge {
         patch!(window_fit_content);
         patch!(home_tool_shortcuts);
         patch!(enable_sub_notifications);
+        patch!(enable_new_year_decor);
     }
 
     pub const fn get_singleton_port() -> u16 {
