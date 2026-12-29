@@ -364,6 +364,12 @@ impl SilentUpdater {
             Err(_) => return false,
         };
 
+        // The cache may come from the deb the package has replaced.
+        if manual_update().is_some() {
+            Self::delete_cache();
+            return false;
+        }
+
         let cached_version = &meta.version;
 
         if !Self::cache_still_wanted(cached_version, current_version).await {
@@ -568,20 +574,54 @@ const fn after_the_launch(launch: std::result::Result<(), u32>) -> AfterTheLaunc
     }
 }
 
-pub fn this_copy_is_portable() -> bool {
-    *dirs::PORTABLE_FLAG.get().unwrap_or(&false)
+/// Why this copy must not install updates by itself.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+pub enum ManualUpdate {
+    /// The installer puts the app into the system folder and starts it from there,
+    /// so the portable copy would stay as it was.
+    Portable,
+    /// The files belong to a package manager. The binary is taken from the deb, so
+    /// the updater would run `dpkg -i` over them.
+    PackageManager,
 }
 
-/// Установщик ставит программу в системную папку и запускает уже её, а
-/// портативная копия осталась бы прежней: её обновляют вручную.
-fn refuse_for_a_portable_copy(portable: bool) -> Result<()> {
+/// Shipped by repackaged builds such as the AUR one.
+const PACKAGE_MANAGER_MARKER: &str = "/usr/lib/LibreGate Connect/package-managed";
+
+fn managed_by_a_package_manager() -> bool {
+    cfg!(target_os = "linux") && std::path::Path::new(PACKAGE_MANAGER_MARKER).exists()
+}
+
+const fn manual_update_reason(portable: bool, package_managed: bool) -> Option<ManualUpdate> {
     if portable {
-        return Err(anyhow!(
+        Some(ManualUpdate::Portable)
+    } else if package_managed {
+        Some(ManualUpdate::PackageManager)
+    } else {
+        None
+    }
+}
+
+pub fn manual_update() -> Option<ManualUpdate> {
+    manual_update_reason(
+        *dirs::PORTABLE_FLAG.get().unwrap_or(&false),
+        managed_by_a_package_manager(),
+    )
+}
+
+fn refuse_a_manual_update(reason: Option<ManualUpdate>) -> Result<()> {
+    match reason {
+        None => Ok(()),
+        Some(ManualUpdate::Portable) => Err(anyhow!(
             "{}",
             clash_verge_i18n::t!("notifications.updateReady.portableByHand")
-        ));
+        )),
+        Some(ManualUpdate::PackageManager) => Err(anyhow!(
+            "{}",
+            clash_verge_i18n::t!("notifications.updateReady.byPackageManager")
+        )),
     }
-    Ok(())
 }
 
 /// Установщик, который так и не запустили, больше никому не нужен: каталог
@@ -989,7 +1029,7 @@ impl SilentUpdater {
     /// Запустить установщик. Одновременно — только один: признак снимается
     /// там же, где установщик вернулся, а не там, где его перестали ждать.
     async fn install(update: Update, bytes: Vec<u8>) -> Result<()> {
-        refuse_for_a_portable_copy(this_copy_is_portable())?;
+        refuse_a_manual_update(manual_update())?;
         let Some(running) = InstallerRunning::claim() else {
             return Err(anyhow!("{}", clash_verge_i18n::t!("errors.updateAlreadyInstalling")));
         };
@@ -1020,7 +1060,7 @@ impl SilentUpdater {
         update: Update,
         on_event: impl Fn(DownloadEvent) + Send + Sync,
     ) -> Result<bool> {
-        refuse_for_a_portable_copy(this_copy_is_portable())?;
+        refuse_a_manual_update(manual_update())?;
         // Установщик уже работает (например, тот, что ставят на старте) —
         // отказ сразу, а не после загрузки.
         if INSTALLING.load(Ordering::Acquire) {
@@ -1099,8 +1139,8 @@ impl SilentUpdater {
     }
 
     async fn check_and_download(&self, app_handle: &tauri::AppHandle) -> Result<()> {
-        if this_copy_is_portable() {
-            logging!(debug, Type::System, "Silent update skipped: portable build");
+        if let Some(reason) = manual_update() {
+            logging!(debug, Type::System, "Silent update skipped: {reason:?} build");
             return Ok(());
         }
 
@@ -1550,22 +1590,30 @@ mod tests {
     }
 
     #[test]
-    fn a_portable_copy_is_never_handed_to_the_installer() {
-        assert!(super::refuse_for_a_portable_copy(false).is_ok());
-        let refusal = super::refuse_for_a_portable_copy(true)
-            .err()
-            .map(|error| error.to_string());
-        assert!(refusal.is_some_and(|text| !text.trim().is_empty()));
+    fn a_copy_updated_by_hand_is_never_handed_to_the_installer() {
+        use super::{ManualUpdate, manual_update_reason, refuse_a_manual_update};
+
+        assert_eq!(manual_update_reason(false, false), None);
+        assert_eq!(manual_update_reason(true, false), Some(ManualUpdate::Portable));
+        assert_eq!(manual_update_reason(false, true), Some(ManualUpdate::PackageManager));
+
+        assert!(refuse_a_manual_update(None).is_ok());
+        for reason in [ManualUpdate::Portable, ManualUpdate::PackageManager] {
+            let refusal = refuse_a_manual_update(Some(reason))
+                .err()
+                .map(|error| error.to_string());
+            assert!(refusal.is_some_and(|text| !text.trim().is_empty()));
+        }
 
         let source = crate::utils::source_scan::production_code(include_str!("updater.rs"));
         let manual = crate::utils::source_scan::fn_body(source, "pub async fn install_manually(").unwrap_or_default();
-        let refused = manual.find("refuse_for_a_portable_copy(").unwrap_or(usize::MAX);
+        let refused = manual.find("refuse_a_manual_update(").unwrap_or(usize::MAX);
         assert!(
             refused < manual.find("bytes_to_install").unwrap_or_default(),
             "{manual}"
         );
         let install = crate::utils::source_scan::fn_body(source, "async fn install(update").unwrap_or_default();
-        let refused = install.find("refuse_for_a_portable_copy(").unwrap_or(usize::MAX);
+        let refused = install.find("refuse_a_manual_update(").unwrap_or(usize::MAX);
         assert!(
             refused < install.find("InstallerRunning::claim()").unwrap_or_default(),
             "{install}"

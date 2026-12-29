@@ -1334,6 +1334,7 @@ export interface TranslationResources {
           }
           messages: {
             breakChangeError: string
+            byPackageManager: string
             cancelled: string
             noData: string
             noNotes: string

@@ -16,7 +16,7 @@ import type { Options as ReactMarkdownOptions } from 'react-markdown'
 import { BaseDialog, DialogRef } from '@/components/base'
 import {
   cancelAppUpdate,
-  getPortableFlag,
+  getManualUpdate,
   installAppUpdate,
   openWebUrl,
 } from '@/services/cmds'
@@ -197,9 +197,9 @@ export function UpdateViewer({ ref }: { ref?: Ref<DialogRef> }) {
     refetchOnWindowFocus: false,
   })
 
-  const { data: portable } = useQuery({
-    queryKey: ['getPortableFlag'],
-    queryFn: getPortableFlag,
+  const { data: manualUpdate } = useQuery({
+    queryKey: ['getManualUpdate'],
+    queryFn: getManualUpdate,
     enabled: open,
     revalidateIfStale: false,
     refetchOnWindowFocus: false,
@@ -316,11 +316,13 @@ export function UpdateViewer({ ref }: { ref?: Ref<DialogRef> }) {
                 total: parseTraffic(total),
               })
             : ''
-          : portable && updateInfo
-            ? t('settings.modals.update.messages.portableByHand')
+          : manualUpdate && updateInfo
+            ? manualUpdate === 'portable'
+              ? t('settings.modals.update.messages.portableByHand')
+              : t('settings.modals.update.messages.byPackageManager')
             : undefined
       }
-      disableOk={!updateInfo || portable === true}
+      disableOk={!updateInfo || !!manualUpdate}
       cancelBtn={t('shared.actions.cancel')}
       onClose={() => setOpen(false)}
       onCancel={() => {

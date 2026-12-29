@@ -13,13 +13,13 @@
       },
       "selected": "Выбрано: {{count}} подписки",
       "selected_one": "Выбрано: {{count}} подписка",
-      "selected_few": "Выбрано: {{count}} подписки",
-      "selected_many": "Выбрано: {{count}} подписок",
+      "title": "Пакетные операции",
       "confirmDelete": "Удалить {{count}} подписки? Это действие необратимо",
       "confirmDelete_one": "Удалить {{count}} подписку? Это действие необратимо",
       "confirmDelete_few": "Удалить {{count}} подписки? Это действие необратимо",
       "confirmDelete_many": "Удалить {{count}} подписок? Это действие необратимо",
-      "title": "Пакетные операции"
+      "selected_few": "Выбрано: {{count}} подписки",
+      "selected_many": "Выбрано: {{count}} подписок"
     },
     "importForm": {
       "actions": {

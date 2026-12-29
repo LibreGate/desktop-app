@@ -497,7 +497,8 @@
         "noNotes": "A new version is available",
         "progress": "{{downloaded}} of {{total}}",
         "cancelled": "Update download cancelled",
-        "portableByHand": "The portable version is updated by hand: download the new portable build from the release page."
+        "portableByHand": "The portable version is updated by hand: download the new portable build from the release page.",
+        "byPackageManager": "This copy is updated by the package manager: install the new version with it, for example yay -Syu."
       },
       "alerts": {
         "note": "Note",
