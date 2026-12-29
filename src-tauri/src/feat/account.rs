@@ -5,6 +5,7 @@
 use crate::constants::branding::ACCOUNT_API;
 use crate::utils::network::{HttpResponse, NetworkManager, ProxyType};
 use clash_verge_logging::{Type, logging};
+use parking_lot::Mutex;
 use reqwest::{
     StatusCode,
     header::{AUTHORIZATION, CONTENT_TYPE, HeaderMap, HeaderValue},
@@ -15,6 +16,10 @@ use serde_json::{Value, json};
 const TIMEOUT_SECS: u64 = 15;
 /// Revoking the session is best effort and must not hold the window for long.
 const LOGOUT_TIMEOUT_SECS: u64 = 5;
+
+/// The route that answered last in the current Telegram sign-in. Every poll is a
+/// separate command; without this each would wait out the dead routes again.
+static TELEGRAM_ROUTE: Mutex<Option<ProxyType>> = Mutex::new(None);
 
 /// Why the sign-in failed. The window has its own text for each.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
@@ -115,6 +120,7 @@ struct Api {
     base: String,
     /// Routes left to try; once one has answered, the rest of the sign-in uses it.
     routes: Vec<ProxyType>,
+    answered: Option<ProxyType>,
 }
 
 impl Api {
@@ -122,7 +128,13 @@ impl Api {
         Self {
             base: ACCOUNT_API.into(),
             routes: crate::config::default_routes().await,
+            answered: None,
         }
+    }
+
+    /// Try this route first. The others stay: it may have stopped working since.
+    fn prefer(&mut self, route: Option<ProxyType>) {
+        self.routes.sort_by_key(|candidate| Some(*candidate) != route);
     }
 
     async fn post(&mut self, path: &str, body: &Value) -> Result<Answer, Fault> {
@@ -156,6 +168,7 @@ impl Api {
                     // Not JSON is not our server: a provider's block page, a gateway stub.
                     if let Ok(body) = serde_json::from_str(response.text_with_charset()) {
                         self.routes = vec![route];
+                        self.answered = Some(route);
                         return Ok(Answer { status, body });
                     }
                     logging!(
@@ -329,12 +342,20 @@ pub async fn login(email: &str, password: &str) -> SignIn {
 }
 
 pub async fn telegram_start() -> TelegramStart {
-    let started = Api::new().await.telegram_start().await;
+    let mut api = Api::new().await;
+    let started = api.telegram_start().await;
+    *TELEGRAM_ROUTE.lock() = api.answered;
     started.unwrap_or_else(|fault| TelegramStart::Failed { fault })
 }
 
 pub async fn telegram_poll(token: &str, poll_secret: &str) -> SignIn {
-    Api::new().await.telegram_poll(token, poll_secret).await
+    let mut api = Api::new().await;
+    api.prefer(*TELEGRAM_ROUTE.lock());
+    let signed = api.telegram_poll(token, poll_secret).await;
+    if api.answered.is_some() {
+        *TELEGRAM_ROUTE.lock() = api.answered;
+    }
+    signed
 }
 
 #[allow(clippy::unwrap_used)]
@@ -376,7 +397,12 @@ mod tests {
             }
         });
         let routes = vec![ProxyType::None];
-        (Api { base, routes }, seen)
+        let api = Api {
+            base,
+            routes,
+            answered: None,
+        };
+        (api, seen)
     }
 
     fn is_complete(raw: &[u8]) -> bool {
@@ -462,6 +488,34 @@ mod tests {
         assert_eq!(api.login("a@b.c", "p").await.unwrap_err(), Fault::Credentials);
         assert_eq!(seen.lock().unwrap().len(), 2);
         assert_eq!(api.routes.len(), 1, "the route that answered is kept");
+        assert_eq!(api.answered, Some(ProxyType::None));
+    }
+
+    #[tokio::test]
+    async fn a_block_page_is_not_a_route_that_answered() {
+        let (mut api, _) = api(&[(200, "<html>blocked</html>")]).await;
+        assert_eq!(api.telegram_poll("t", "s").await, SignIn::Waiting);
+        assert_eq!(api.answered, None);
+    }
+
+    #[tokio::test]
+    async fn the_preferred_route_goes_first_and_the_others_stay() {
+        use ProxyType::{Localhost, None as Direct, System};
+        let (mut api, _) = api(&[]).await;
+        for (ladder, preferred, expected) in [
+            (
+                vec![Direct, Localhost, System],
+                Some(Localhost),
+                vec![Localhost, Direct, System],
+            ),
+            (vec![Direct, Localhost, System], None, vec![Direct, Localhost, System]),
+            // The system proxy is gone since: it must not come back into the ladder.
+            (vec![Direct, Localhost], Some(System), vec![Direct, Localhost]),
+        ] {
+            api.routes = ladder;
+            api.prefer(preferred);
+            assert_eq!(api.routes, expected);
+        }
     }
 
     #[tokio::test]
