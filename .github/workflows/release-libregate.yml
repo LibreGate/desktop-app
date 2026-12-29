@@ -259,6 +259,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
+      # GPL-3.0: whoever gets the builds must be able to get their source, and this repository is private.
+      - name: Upload the source archive
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+        run: |
+          name="LibreGate.Connect_${GITHUB_REF_NAME#v}_source"
+          git archive --format=tar.gz --prefix="$name/" -o "$name.tar.gz" "$GITHUB_SHA"
+          gh release upload "$GITHUB_REF_NAME" "$name.tar.gz" --repo "$RELEASES_REPO" --clobber
+
       - name: Publish the draft as a release
         id: publish
         env:
