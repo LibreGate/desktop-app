@@ -762,8 +762,8 @@ export async function cancelAppUpdate() {
   return invoke<void>('cancel_app_update')
 }
 
-export async function getPortableFlag() {
-  return invoke<boolean>('get_portable_flag')
+export async function getManualUpdate() {
+  return invoke<'portable' | 'packageManager' | null>('get_manual_update')
 }
 
 // Итог обновления ядром самого себя — по версии ядра, ответившего после.

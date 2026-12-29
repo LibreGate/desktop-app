@@ -258,7 +258,9 @@ impl IVerge {
 
     pub const DEFAULT_CLASH_CORE: &'static str = "verge-mihomo-alpha";
 
-    pub const DEFAULT_RECEIVE_PRERELEASES: bool = false;
+    /// Follows the running build: on in a pre-release, off in a stable one. Left out of
+    /// the template, so testers return to stable updates once a stable version arrives.
+    pub const DEFAULT_RECEIVE_PRERELEASES: bool = !env!("CARGO_PKG_VERSION_PRE").is_empty();
 
     pub const DEFAULT_ENABLE_HWID: bool = true;
 
@@ -442,7 +444,6 @@ impl IVerge {
             proxy_guard_duration: Some(30),
             auto_close_connection: Some(Self::DEFAULT_AUTO_CLOSE_CONNECTION),
             auto_check_update: Some(true),
-            receive_prereleases: Some(Self::DEFAULT_RECEIVE_PRERELEASES),
             enable_builtin_enhanced: Some(true),
             auto_log_clean: Some(2),
             enable_auto_backup_schedule: Some(false),

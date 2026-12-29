@@ -854,6 +854,7 @@ export const translationKeys = [
   'settings.modals.update.messages.progress',
   'settings.modals.update.messages.cancelled',
   'settings.modals.update.messages.portableByHand',
+  'settings.modals.update.messages.byPackageManager',
   'settings.modals.update.alerts.note',
   'settings.modals.update.alerts.tip',
   'settings.modals.update.alerts.important',

@@ -69,10 +69,11 @@ pub async fn install_app_update(
     Ok(installed)
 }
 
-/// Портативную копию окно обновления не ставит, а отправляет на страницу релиза.
+/// Портативную копию и копию из менеджера пакетов окно обновления не ставит, а
+/// объясняет, как их обновить.
 #[tauri::command]
-pub fn get_portable_flag() -> bool {
-    updater::this_copy_is_portable()
+pub fn get_manual_update() -> Option<updater::ManualUpdate> {
+    updater::manual_update()
 }
 
 #[tauri::command]

@@ -2,9 +2,9 @@
 
 Languages: **English** · [Русский](./PRIVACY_POLICY.ru.md)
 
-Effective: 29 December 2026. Applies to Clod Clash for Windows, macOS and Linux.
+Effective: 29 December 2026. Applies to LibreGate Connect for Windows, macOS and Linux.
 
-Clod Clash is an open source VPN client. It is provided free of charge and as is.
+LibreGate Connect is a VPN client based on the open source projects Clash Verge Rev and Clod Clash. It is provided free of charge and as is.
 
 The app shows no advertising and contains no analytics or crash-reporting code. Signing in to a
 LibreGate account is optional; apart from that sign-in, the authors run no server that receives
@@ -20,7 +20,7 @@ data from the app. Everything described below covers the requests this app makes
     computer. If you add a subscription by link, this server is not contacted.
 *   **To the subscription address you entered.** When the app downloads or refreshes a
     subscription, it requests the URL you entered with a `User-Agent` of the form
-    `ClodClash/<version>` (or the value you typed into the subscription's "User Agent" field)
+    `LibreGateConnect/<version>` (or the value you typed into the subscription's "User Agent" field)
     and, if the address contains a user name and password, with those credentials. If the
     "Device identification" setting is enabled (it is by default), the request also carries
     four headers: `x-hwid`, `x-device-os` (Windows, macOS or Linux), `x-ver-os` (the system
@@ -95,7 +95,7 @@ data from the app. Everything described below covers the requests this app makes
     `94.140.14.140`; queries addressed to it go into the tunnel, and the previous
     setting is restored when TUN mode is turned off or the app exits.
 *   **To the update and routing-data endpoints.** Checking for an app update and downloading
-    it (GitHub, `Mrvibecodic/clod-clash`; at start and every 24 hours while automatic checks
+    it (GitHub, `LibreGate/releases`; at start and every 24 hours while automatic checks
     are on), updating the core when you ask for it (GitHub, `MetaCubeX/mihomo` or
     `Mrvibecodic/clod-core`), fetching routing databases (GeoIP, GeoSite, ASN — from the
     address in your configuration or from GitHub, `MetaCubeX/meta-rules-dat`), and loading a
@@ -116,7 +116,7 @@ Nothing else is transmitted.
 
 Subscriptions, profiles, configuration files, credentials contained in them, selected
 servers, settings, logs, unsent report measurements and "16–20" results are stored in the
-app's data folder (`io.clodclash.app` in the system's application data folder, or next to the
+app's data folder (`com.libregate.connect` in the system's application data folder, or next to the
 program in portable mode). Apart from the report measurements, the app does not upload them anywhere.
 Local automatic backups are off by default. Logs are written locally with subscription tokens,
 secrets and destination hosts masked. The support report is copied to the clipboard and the log
@@ -135,10 +135,10 @@ The app does not read the Wi-Fi name, location, camera, microphone or contacts.
 **Who is responsible for the data**
 
 Apart from the sign-in to a LibreGate account, which the LibreGate service is responsible for, the
-authors of Clod Clash do not receive, store or process the personal data of users and are
+authors of LibreGate Connect do not receive, store or process the personal data of users and are
 therefore not the controller (operator) of it. The data that leaves your computer goes to:
 
-*   your subscription provider — it is the controller for the subscription requests, device
+*   your subscription provider (LibreGate, if LibreGate issued the subscription) — it is the controller for the subscription requests, device
     values and quality reports it receives, and its own privacy policy governs how long it
     keeps them, what it uses them for and how you can exercise your rights;
 *   the third parties named above (GitHub, Cloudflare, ipify, the operators of addresses in

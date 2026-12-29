@@ -6,14 +6,14 @@
 ## Коротко
 
 1. Поднять версию в четырёх местах и дописать `UPDATELOG.md`.
-2. Закоммитить, поставить тег `libregate-v<версия>`, запушить ветку и тег.
+2. Закоммитить, поставить тег `v<версия>`, запушить ветку и тег.
 3. Дождаться workflow «Release LibreGate Connect» (около 25 минут). Больше ничего пушить не нужно.
 
 Версия с дефисом (`0.1.11-alpha.3`) — предварительная сборка, без дефиса — стабильная.
 
 ## Каналы обновления
 
-Клиент берёт `latest.json` из служебных релизов на GitHub:
+Клиент берёт `latest.json` из служебных релизов в `LibreGate/releases`:
 
 | Релиз | Что в нём | Кто читает |
 | --- | --- | --- |
@@ -25,8 +25,13 @@
   `src-tauri/src/core/updater.rs`.
 * Клиент с выключенными «Предварительными сборками» пропускает версию с дефисом, даже если увидит
   её.
+* Пока пользователь не трогал переключатель, он следует за версией сборки: в предварительной
+  включён, в стабильной выключен.
 * Манифест, в котором уже лежит версия новее, не перезаписывается.
 * Если GitHub напрямую недоступен, проверка и скачивание повторяются через собственное ядро.
+
+Пакеты, пересобранные из `.deb` для других менеджеров пакетов (AUR), кладут пустой файл
+`/usr/lib/LibreGate Connect/package-managed`: с ним приложение не скачивает и не ставит обновления само.
 
 Фоновый апдейтер проверяет обновления при запуске и раз в сутки, скачивает в фоне и предлагает
 «Установить сейчас» или «Позже». Портативная сборка сама не обновляется — новую версию берите со
@@ -46,34 +51,49 @@
 
    ```bash
    git commit -am "chore(release): 0.1.12-alpha.1"
-   git tag -a libregate-v0.1.12-alpha.1 -m "0.1.12-alpha.1"
-   git push origin main libregate-v0.1.12-alpha.1
+   git tag -a v0.1.12-alpha.1 -m "0.1.12-alpha.1"
+   git push origin main v0.1.12-alpha.1
    ```
 
    Тег — на последнем коммите пуша: проверки на `main` идут только для вершины пуша, и у
    коммита под ней их нет — такой релиз не опубликуется.
 
-4. **Дальше CI сам** (`.github/workflows/release-libregate.yml`):
+4. **Дальше CI сам** (тег запускает `release.yml` в [LibreGate/releases](https://github.com/LibreGate/releases/actions)):
    * собирает Windows x64 (установщик и портативный zip), macOS arm64 и x64, Linux x64 (deb и
      rpm) и подписывает артефакты апдейтера;
    * публикует, только когда проверки того же коммита на `main` (Clippy Lint с тестами Rust и
      Frontend Check) прошли; тег на коммите, которого нет на `main` или который не был вершиной
      пуша, не публикуется;
+   * прикладывает архив исходников тега без истории git: этого требует GPL-3.0, а `desktop-app`
+     приватный. Всё, что закоммичено, становится публичным;
    * проверяет, что все ассеты на месте, и публикует релиз: галка pre-release ставится сама,
-     если в версии есть дефис; тело — секция из `UPDATELOG.md` (если её нет — сообщение тега);
+     если в версии есть дефис; тело — секция из `UPDATELOG.md` (без неё выпуск не начнётся);
    * раскладывает `latest.json`: в `updater-prerelease` всегда, в `updater` — только для версии
      без дефиса.
 
 ## Подготовка GitHub Actions
 
-Создайте окружение `release` в `LibreGate/desktop-app`. Настройте его переменные
-и секреты до первого тега `libregate-v*`.
+Исходники лежат в приватном `LibreGate/desktop-app`. Сборка и публикация идут в публичном
+[LibreGate/releases](https://github.com/LibreGate/releases): раннеры там бесплатны, а клиент скачивает
+обновления без токена. Код `desktop-app` при этом не открывается, но журналы сборки видны всем.
+
+Тег `v*` в `desktop-app` запускает `release-libregate.yml`, а тот — `release.yml` в `releases`. Упавшую
+сборку перезапускайте в `releases`; там же её можно начать вручную по имени тега.
+
+В `LibreGate/desktop-app`, окружение `release`:
 
 | Тип | Имя | Значение |
 | --- | --- | --- |
-| Variable | `LIBREGATE_UPDATER_PUBLIC_KEY` | Содержимое файла `.key.pub` LibreGate |
-| Secret | `LIBREGATE_UPDATER_PRIVATE_KEY` | Содержимое файла `.key` из той же пары |
+| Secret | `RELEASES_TOKEN` | Fine-grained токен: владелец `LibreGate`, только репозиторий `releases`, право Contents: Read and write |
+
+В `LibreGate/releases`, окружение `release` (доступно только ветке `main`):
+
+| Тип | Имя | Значение |
+| --- | --- | --- |
+| Secret | `SOURCE_TOKEN` | Fine-grained токен: владелец `LibreGate`, только репозиторий `desktop-app`, права Contents: Read-only и Actions: Read-only |
+| Secret | `LIBREGATE_UPDATER_PRIVATE_KEY` | Содержимое файла `.key` LibreGate |
 | Secret | `LIBREGATE_UPDATER_KEY_PASSWORD` | Пароль ключа |
+| Variable | `LIBREGATE_UPDATER_PUBLIC_KEY` | Содержимое файла `.key.pub` из той же пары |
 | Variable | `LIBREGATE_RELEASE_INPUTS` | Версии ядер и утверждённые SHA-256 загружаемых файлов |
 
 Сгенерируйте пару командой `pnpm tauri signer generate -w /путь/вне/репозитория/libregate.key`.
