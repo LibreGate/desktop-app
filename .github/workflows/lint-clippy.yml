@@ -13,6 +13,8 @@ env:
   CARGO_PROFILE_TEST_DEBUG: 0
 permissions:
   contents: read
+  # paths-filter lists the files of a pull request through the API
+  pull-requests: read
 concurrency:
   # На main — своя группа у каждого коммита: следующий пуш не отменяет
   # ожидающую проверку, которой ждёт релиз.
